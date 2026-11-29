@@ -589,7 +589,7 @@ h1 {
       <p class="eyebrow">HSK 2 · LEARNING JOURNEY</p>
       <h1>성장 마을</h1>
       <p class="subtitle">
-        15개 레슨에서 단어를 익히고 게임으로 복습하세요.
+        하나씩 레슨을 완료하고 새로운 구역을 열어보세요.
       </p>
     </div>
 
@@ -636,7 +636,7 @@ h1 {
   <div class="area-list" id="areaList"></div>
 
   <p class="footnote">
-    모든 구역에서 원하는 레슨을 학습할 수 있어요.<br>
+    각 구역의 레슨 5개를 완료하면 다음 구역이 열립니다.<br>
     학습 기록은 로그인한 계정에 급수별로 저장됩니다.
   </p>
 </section>
@@ -679,7 +679,7 @@ h1 {
   <div class="area-finish" id="areaFinish"></div>
 
   <p class="footnote">
-    단어 학습과 게임을 자유롭게 이용하세요. 평가는 준비 중입니다.
+    별 1개 이상을 획득하면 해당 레슨이 완료됩니다.
   </p>
 </section>
 
@@ -755,7 +755,7 @@ async function refreshAdminAccess(){
 function countCompleted(start,end){return progress.range(start,end).completed;}
 function countStars(start,end){return progress.range(start,end).stars;}
 function isAreaUnlocked(id){const a=areas.find(x=>x.id===id);return !!a&&isLessonUnlocked(a.start);}
-function isLessonUnlocked(n){return !!progress&&availableLessons.has(n)&&true;}
+function isLessonUnlocked(n){return !!progress&&availableLessons.has(n)&&progress.isLessonUnlocked(n,{admin:isAdmin});}
 
 function iconSvg(name) {
   const common = `fill="none" stroke="currentColor"
@@ -1080,13 +1080,13 @@ container.appendChild(path);
       finish.append(heading, message);
     }
   } else {
-    heading.textContent = "다음 구역 학습";
+    heading.textContent = "다음 구역 잠금 해제";
     message.textContent =
-      "다음 구역도 지금 학습할 수 있어요.";
+      `이 구역에서 ${5 - completed}개 레슨을 더 완료하면 다음 구역으로 나아갈 수 있어요.`;
     if (area.id === 3) {
       heading.textContent = "HSK 2급 최종 목표";
       message.textContent =
-        "15개 레슨을 복습하며 HSK 2급 어휘를 익혀보세요.";
+        "5개 레슨을 모두 완료하면 HSK 2급 학습 여정이 완성됩니다.";
     }
     finish.append(heading, message);
   }

@@ -2704,7 +2704,7 @@ async function initializeLesson() {
   setLessonLabels();
 
   // 학습 지도의 잠금 상태 확인
-  if (COURSE !== 'hsk2' && !assessmentProgress.isLessonUnlocked(lessonNumber,{admin})) {
+  if (!assessmentProgress.isLessonUnlocked(lessonNumber,{admin})) {
       el("unavailableEyebrow").textContent =
         `HSK ${COURSE_LEVEL}급 · 제${lessonNumber}과`;
 
