@@ -542,6 +542,12 @@
       area.appendChild(progressLink);
     }
 
+    const accountLink = document.createElement("a");
+    accountLink.href = "account.html";
+    accountLink.className = "auth-link";
+    accountLink.textContent = currentLanguage === "en" ? "Change password" : "비밀번호 변경";
+    area.appendChild(accountLink);
+
     // 로그아웃 버튼
     const logout = document.createElement("button");
 
