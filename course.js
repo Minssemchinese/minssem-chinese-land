@@ -2,8 +2,10 @@
 (() => {
   'use strict';
   const value = new URLSearchParams(location.search).get('course');
-  const id = value === 'hsk2' || (!value && /\/hsk2\.html$/.test(location.pathname)) ? 'hsk2' : 'hsk1';
-  const level = id === 'hsk2' ? 2 : 1;
+  const pathnameCourse = location.pathname.match(/\/(hsk[123])\.html$/)?.[1];
+  const id = ['hsk1','hsk2','hsk3'].includes(value) ? value : pathnameCourse || 'hsk1';
+  const level = Number(id.slice(3));
+  const lessonCount = level === 3 ? 18 : 15;
   function url(path) {
     const u = new URL(path, location.href);
     u.searchParams.set('course', id);
@@ -16,11 +18,11 @@
     const row = document.createElement('div'); row.className = 'course-picker';
     const label = document.createElement('label'); label.textContent = '코스 / Course ';
     const select = document.createElement('select'); select.setAttribute('aria-label', '코스 / Course');
-    ['hsk1','hsk2'].forEach((v,i) => { const o = document.createElement('option'); o.value=v; o.textContent=`HSK ${i+1}`; select.append(o); });
+    ['hsk1','hsk2','hsk3'].forEach((v,i) => { const o = document.createElement('option'); o.value=v; o.textContent=`HSK ${i+1}`; select.append(o); });
     select.value=id;
     select.onchange=()=>{const u=new URL(location.href);u.searchParams.set('course',select.value);location.href=u.href;};
     label.append(select); row.append(label); host.prepend(row);
   }
-  window.MinssemCourse = Object.freeze({id,level,url,countsFile:`mypage-counts-hsk${level}.json`,map:`hsk${level}.html`,reviewTable:level===2?'hsk2_vocabulary_reviews':'vocabulary_reviews'});
+  window.MinssemCourse = Object.freeze({id,level,lessonCount,url,countsFile:`mypage-counts-hsk${level}.json`,map:`hsk${level}.html`,reviewTable:level===1?'vocabulary_reviews':`hsk${level}_vocabulary_reviews`});
   document.addEventListener('DOMContentLoaded', mountSelector);
 })();

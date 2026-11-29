@@ -2,8 +2,8 @@
 (() => {
   'use strict';
   const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
-  const level=params.get('course')==='hsk2'?2:1;
-  const requested=Number(params.get('lesson')||1),lesson=Number.isInteger(requested)&&requested>=1&&requested<=15?requested:1;
+  const level=window.MinssemCourse?.level || (params.get('course')==='hsk2'?2:1);
+  const requested=Number(params.get('lesson')||1),lesson=Number.isInteger(requested)&&requested>=1&&requested<=(level===3?18:15)?requested:1;
   let lang=localStorage.getItem('minssem-language')==='en'?'en':'ko';
   function render(){
     const en=lang==='en';document.documentElement.lang=lang;

@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script src="course.js?v=consistent-2"></script>
+<script src="course.js?v=hsk3-1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>제1과 단어 학습 | 민쌤중국어 어휘랜드</title>
@@ -1392,6 +1392,7 @@ h1 {
 
 <script src="data/hsk1-vocabulary.js?v=consistent-2"></script>
 <script src="data/hsk2-vocabulary.js?v=consistent-2"></script>
+<script src="data/hsk3-vocabulary.js?v=hsk3-1"></script>
 <script src="audio.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="progress.js?v=1"></script>
@@ -1417,7 +1418,7 @@ function currentMeaning(word) {
 
 const COURSE = window.MinssemCourse.id;
 const COURSE_LEVEL = window.MinssemCourse.level;
-const TOTAL_LESSONS = 15;
+const TOTAL_LESSONS = window.MinssemCourse.lessonCount;
 const MAX_STARS = 3;
 
 const params = new URLSearchParams(window.location.search);
@@ -1430,7 +1431,7 @@ const lessonNumber =
     ? requestedLesson
     : null;
 
-const lessonData = COURSE === 'hsk2' ? window.MinssemHSK2Vocabulary : window.MinssemHSK1Vocabulary;
+const lessonData = window[`MinssemHSK${COURSE_LEVEL}Vocabulary`];
 
 const lesson = lessonNumber
   ? lessonData[lessonNumber]
@@ -2694,7 +2695,7 @@ el("retryWrongBtn").addEventListener(
 
 async function initializeLesson() {
   let admin=false;
-  try {const {data,error}=await window.MinssemAuth.getUser();if(error||!data?.user){location.replace('login.html');return;}const p=await window.MinssemAuth.getProfile(data.user.id);if(p.error||!p.data)throw p.error||Error('Profile missing');admin=p.data.role==='admin';assessmentProgress=await window.MinssemProgress.load({userId:data.user.id,course:COURSE});}catch(e){console.error(e);el('unavailableTitle').textContent='진행률 조회 실패 / Unable to load progress';el('unavailableDescription').textContent='새로고침해 주세요 / Please refresh';showStage('unavailableSection');return;}
+  try {const {data,error}=await window.MinssemAuth.getUser();if(error||!data?.user){location.replace('login.html');return;}const p=await window.MinssemAuth.getProfile(data.user.id);if(p.error||!p.data)throw p.error||Error('Profile missing');admin=p.data.role==='admin';assessmentProgress=await window.MinssemProgress.load({userId:data.user.id,course:COURSE,lessonCount:TOTAL_LESSONS});}catch(e){console.error(e);el('unavailableTitle').textContent='진행률 조회 실패 / Unable to load progress';el('unavailableDescription').textContent='새로고침해 주세요 / Please refresh';showStage('unavailableSection');return;}
   if (!lesson || !words.length) {
     showUnavailableLesson();
     return;
@@ -2742,6 +2743,6 @@ initializeLesson();
 <script src="word-match.js?v=consistent-2"></script>
 <script src="listening-quiz.js?v=consistent-2"></script>
 <script src="character-builder.js?v=consistent-2"></script>
-<script src="i18n.js?v=hsk2-1"></script>
+<script src="i18n.js?v=hsk3-1"></script>
 </body>
 </html>

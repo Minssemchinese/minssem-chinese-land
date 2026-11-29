@@ -162,6 +162,14 @@
 });
   DICT["학습 기록을 저장했습니다."] = "Learning record saved.";
   DICT["학습 기록 저장 실패. 로그인 및 연결을 확인하세요."] = "Record not saved. Check your login and connection.";
+  Object.assign(DICT, {
+    "HSK 3급": "HSK Level 3",
+    "도약 마을": "Leap Village",
+    "각 구역의 레슨 6개를 완료하면 다음 구역이 열립니다.": "Complete all 6 lessons in an area to unlock the next area.",
+    "HSK 3급의 모든 구역을 완료했어요!": "You completed all HSK Level 3 areas!",
+    "HSK 3급 최종 목표": "HSK Level 3 Final Goal",
+    "6개 레슨을 모두 완료하면 HSK 3급 학습 여정이 완성됩니다.": "Complete all 6 lessons to finish your HSK Level 3 journey."
+  });
   let language = localStorage.getItem(KEY) === "en" ? "en" : "ko";
   const original = new WeakMap();
   function translateText(text) {

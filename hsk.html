@@ -195,12 +195,12 @@ footer {
       <div class="status" id="status2">학습 시작하기 →</div>
     </a>
 
-    <div class="card locked">
+    <a class="card active" href="hsk3.html">
       <div class="icon">🌳</div>
       <h2 id="level3">HSK 3급</h2>
       <p id="desc3">다양한 상황에서 사용하는 어휘를 배워요.</p>
-      <div class="status coming-soon">준비 중</div>
-    </div>
+      <div class="status" id="status3">학습 시작하기 →</div>
+    </a>
 
     <div class="card locked">
       <div class="icon">⛰️</div>
@@ -302,6 +302,7 @@ function setLanguage(language) {
   document.getElementById("pageIntro").innerHTML = t.pageIntro;
   document.getElementById("status1").textContent = t.start;
   document.getElementById("status2").textContent = t.start;
+  document.getElementById("status3").textContent = t.start;
   document.getElementById("footer").textContent = t.footer;
 
   for (let n = 1; n <= 6; n++) {
