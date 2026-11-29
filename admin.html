@@ -191,7 +191,7 @@
 .grid .card {padding:24px;} .invite-message:empty {display:none;}
 </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
-<link rel="stylesheet" href="ui.css?v=ux-3">
+<link rel="stylesheet" href="ui.css?v=access-1">
 <script defer src="icons.js"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
 <style>
@@ -199,6 +199,7 @@
 .grid{gap:24px;margin:24px 0}.card,.grid .card{padding:24px;border-radius:16px}.card h2{font-size:18px;font-weight:600;margin:0 0 16px}.admin-filters{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 20px;align-items:center}.search-field{position:relative;flex:1;min-width:160px}.search-field svg{position:absolute;left:14px;top:13px;width:18px;height:18px;color:#74877F;pointer-events:none}.admin-filters input,.admin-filters select{height:44px;border:1px solid #DDE7E2;border-radius:10px;background:white;color:#243B34;font-size:14px}.admin-filters input{width:100%;padding:0 12px 0 42px}.admin-filters select{width:170px;padding:0 12px}.admin-filters input:focus,.admin-filters select:focus{outline:2px solid #A9CDBD;outline-offset:1px;border-color:#417C69}.manage-actions{gap:12px}.manage-actions button,.manage-actions .detail-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 12px;font-size:13px;font-weight:600;white-space:nowrap}.manage-actions button{background:white;color:#417C69;border:1px solid #DDE7E2}.manage-actions .detail-link{background:#417C69;color:white;border:1px solid #417C69}.manage-actions button:hover{background:#F0F5F2}.manage-actions .detail-link:hover{background:#356856}#listNote:empty,#editMessage:empty{display:none}#listNote,#editMessage{margin:12px 0 0}th,td{padding:12px;font-size:14px}.table-wrap table{min-width:660px}.muted{font-size:13px}.grid .card p:last-child{margin-bottom:0}@media(max-width:700px){.grid{gap:16px}.card,.grid .card{padding:16px}.admin-filters select{width:100%}.search-field{flex-basis:100%}}
 </style><link rel="stylesheet" href="meaning.css?v=consistent-2">
 <script src="meaning.js?v=consistent-2"></script>
+<script src="admin-course-access.js?v=access-1"></script>
 </head>
 
 <body>
@@ -297,7 +298,7 @@
           <thead>
             <tr>
               <th id="nameHeading">이름</th>
-              <th id="roleHeading" hidden>역할</th><th id="studentProgressHeading">학습 진도</th>
+              <th id="courseHeading">학습 급수</th><th id="roleHeading" hidden>역할</th><th id="studentProgressHeading">학습 진도</th>
               <th id="accuracyHeading"></th><th id="recentHeading"></th><th id="manageHeading">관리</th>
             </tr>
           </thead>
@@ -471,7 +472,7 @@ function renderStudents() {
   const search=document.getElementById('studentSearch'),sort=document.getElementById('studentSort');search.placeholder=bi('학생 이름 검색','Search student name');search.setAttribute('aria-label',search.placeholder);sort.setAttribute('aria-label',bi('정렬','Sort'));const selected=sort.value||'name';sort.replaceChildren();for(const [v,k,e] of [['name','이름순','Name'],['progress','학습 진도순','Progress'],['accuracy','정답률순','Accuracy'],['recent','최근 학습순','Recent activity']]){const o=document.createElement('option');o.value=v;o.textContent=bi(k,e);sort.append(o);}sort.value=selected;document.getElementById('accuracyHeading').textContent=bi('정답률','Accuracy');document.getElementById('recentHeading').textContent=bi('최근 학습','Last activity');
 
   const tbody = document.getElementById("students");
-  tbody.replaceChildren();
+  tbody.replaceChildren();document.getElementById("courseHeading").textContent=bi("학습 급수","Assigned course");
 
   document.getElementById("studentCount").textContent =
     listError ? "—" : String(studentRows.length);
@@ -499,7 +500,7 @@ function renderStudents() {
     detail.className = "detail-link";
     actions.appendChild(detail);
     const progress=document.createElement("td");const stats=overviewData?.get(student.id);progress.textContent=stats?stats.done+" / "+window.MinssemCourse.lessonCount:"—";if(stats)progress.append(bar(stats.done/window.MinssemCourse.lessonCount*100));
-    const accuracy=document.createElement('td'),recent=document.createElement('td');accuracy.textContent=stats?.questions?Math.round(stats.correct/stats.questions*100)+'%':'—';recent.textContent=stats?.last?dayKey(new Date(stats.last)):'—';row.append(name,progress,accuracy,recent,manage);
+    const accuracy=document.createElement('td'),recent=document.createElement('td');accuracy.textContent=stats?.questions?Math.round(stats.correct/stats.questions*100)+'%':'—';recent.textContent=stats?.last?dayKey(new Date(stats.last)):'—';const assigned=document.createElement("td");window.MinssemAdminCourses.mount(assigned,student,detail);row.append(name,assigned,progress,accuracy,recent,manage);
     tbody.appendChild(row);
   }
 
@@ -554,6 +555,7 @@ async function loadStudents() {
 
   listError = Boolean(error);
   studentRows = error ? [] : (data || []);
+  if(!error)await window.MinssemAdminCourses.load();
 
   if (error) {
     console.error("Student list error:", error);

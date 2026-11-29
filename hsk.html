@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ko">
+<html class="course-access-pending" lang="ko">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -149,9 +149,10 @@ footer {
 }
 </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
-<link rel="stylesheet" href="ui.css?v=ux-3">
+<link rel="stylesheet" href="ui.css?v=access-1">
 <script defer src="icons.js"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
+<style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=access-1"></script>
 </head>
 <body>
 
@@ -330,5 +331,6 @@ document.getElementById("minssemLanguage")
 setLanguage(getSavedLanguage());
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script>
 </body>
 </html>

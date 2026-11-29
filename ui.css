@@ -84,3 +84,12 @@ header .brand,header #brand{display:inline-flex!important;align-items:center;gap
 .review-filters select{flex:0 0 132px;width:132px;min-width:132px}
 
 .review-filters select#filter{padding-right:32px}
+
+#course-access-notice{max-width:620px;margin:10vh auto;padding:28px 20px;background:white;border:1px solid var(--ui-line);border-radius:16px;color:var(--ui-text)}
+#course-access-notice h1{font-size:24px;line-height:1.4}#course-access-notice p{font-size:16px;line-height:1.7;color:var(--ui-muted)}
+#course-access-notice a,#course-access-notice button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;font:inherit;font-size:14px;text-decoration:none;margin:8px 8px 0 0;border:1px solid var(--ui-primary);color:var(--ui-primary);background:white;cursor:pointer}
+#course-access-notice a{background:var(--ui-primary);color:white}.assigned-student .course-picker select:disabled{opacity:1;color:var(--ui-text);background-image:none;padding-inline:12px;cursor:default}
+.assignment-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:186px}.assignment-status{flex-basis:100%;font-size:13px;white-space:normal;color:var(--ui-muted)}
+.assignment-select{height:44px;width:104px;border:1px solid var(--ui-line);border-radius:10px;padding:0 10px;font:inherit;font-size:14px;background:white;color:var(--ui-text)}.assignment-control button{min-height:44px;padding:8px 12px;font-size:14px}
+.assigned-student .grid>.card[hidden]{display:none!important}
+.assignment-select{appearance:none;-webkit-appearance:none;padding:0 32px 0 12px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23417c69' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center}
