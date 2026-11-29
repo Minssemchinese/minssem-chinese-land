@@ -26,7 +26,11 @@
     ['hsk1','hsk2','hsk3'].forEach((v,i) => { const o = document.createElement('option'); o.value=v; o.textContent=`HSK ${i+1}`; select.append(o); });
     select.value=id;
     select.onchange=()=>{const u=new URL(location.href);u.searchParams.set('course',select.value);location.href=u.href;};
-    row.append(label,select); host.prepend(row);
+    row.append(label,select);
+    const back = host.querySelector('#back');
+    const tools = document.createElement('div'); tools.className = 'page-tools';
+    if (back) tools.append(back);
+    tools.append(row); host.prepend(tools);
   }
   window.MinssemCourse = Object.freeze({id,level,lessonCount,url,countsFile:`mypage-counts-hsk${level}.json`,map:`hsk${level}.html`,reviewTable:level===1?'vocabulary_reviews':`hsk${level}_vocabulary_reviews`});
   document.addEventListener('DOMContentLoaded', mountSelector);

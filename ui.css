@@ -41,3 +41,40 @@ header .brand,header #brand{display:inline-flex!important;align-items:center;gap
 .flash-sound:active{background:#cee7da}
 .flash-actions .nav-btn{padding:12px 8px;min-height:48px;font-size:14px;white-space:nowrap}
 @media(max-width:640px){.topbar{column-gap:12px;padding-block:10px}.topbar>.brand{flex-basis:156px}.topbar-actions{gap:12px}.topbar-actions .top-link,.topbar-actions .exit{font-size:14px;padding-inline:4px}.flash-sound{padding-inline:12px}}
+
+/* Back navigation and course selection belong to one compact context bar. */
+.page-tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.page-tools>.course-picker{margin:0;margin-inline-start:auto}
+.page-tools>a{display:inline-flex;align-items:center;min-height:44px;line-height:1.5;font-size:14px}
+.keyboard-hint{font-size:14px;line-height:1.5;color:var(--ui-muted);text-align:center;margin:20px 0 0}
+#main:not(.container){max-width:960px;padding:28px 20px 48px}
+#main>#title{margin:8px 0 10px;line-height:1.35}
+#main>#status{margin:0 0 20px;color:var(--ui-muted);font-size:15px;line-height:1.6}
+#metrics{gap:12px;margin-bottom:8px}
+#metrics .review-metric{margin:0;min-width:0;min-height:104px;padding:16px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;color:var(--ui-text);font-size:14px;line-height:1.5}
+#metrics .review-metric .metric{display:block;font-size:28px;line-height:1.3;font-variant-numeric:tabular-nums}
+#metrics .review-metric[aria-pressed=true]{border-color:var(--ui-primary);background:#edf6f0;box-shadow:inset 0 0 0 1px var(--ui-primary)}
+.review-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0;background:var(--ui-bg);position:sticky;top:0;z-index:3}
+.review-filters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:1;min-width:0}
+.review-filters select,.review-filters input,.review-filters button,.review-toolbar #start{box-sizing:border-box;min-height:44px;font:inherit;font-size:15px;line-height:1.5;border:1px solid var(--ui-line);border-radius:10px;padding:10px 12px;color:var(--ui-text);background:white}
+.review-filters select{flex:0 0 124px;max-width:100%;cursor:pointer}
+.review-filters input{flex:1 1 180px;min-width:0;width:100%;appearance:none}
+.review-filters input::placeholder{color:#657970;opacity:1}
+.review-toolbar #start{background:var(--ui-primary);border-color:var(--ui-primary);color:white;font-weight:600;white-space:nowrap}
+.review-toolbar #start:disabled{background:#e6eeea;border-color:#dce6e0;color:#60746b;opacity:1}
+.review-count{margin:2px 0 12px;color:var(--ui-muted);font-size:14px;line-height:1.5}
+.review-word-card{margin:0 0 12px;padding:18px}
+.review-word-card .word{font-size:28px;margin:0 0 4px;line-height:1.4}
+.review-word-card .row>div{flex:1;min-width:0}
+.review-word-card .muted{font-size:16px;overflow-wrap:anywhere;line-height:1.6}
+.review-meta,.review-word-card>.good{font-size:14px;margin-top:8px;color:var(--ui-muted)}
+.review-word-card>.good{color:var(--ui-primary)}
+.review-word-card .source-caption{margin-top:10px}
+.review-empty{padding:28px 18px;text-align:center;border:1px dashed #c7d9cf;border-radius:14px;background:white}
+.review-empty h2{font-size:19px;margin:0 0 8px}.review-empty p{font-size:15px;margin:0;color:var(--ui-muted)}
+.review-learn-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;margin-top:16px;border-radius:10px;background:var(--ui-primary);color:white;font-size:15px}
+.review-retry{display:block;margin-top:12px;min-height:44px}
+@media(max-width:600px){#main:not(.container){padding:20px 14px 36px}.page-tools{margin-bottom:14px;gap:8px}.page-tools>.course-picker{gap:8px}.page-tools .course-picker select{min-width:112px}#metrics{gap:8px}#metrics .review-metric{min-height:94px;padding:12px 10px;font-size:14px}#metrics .review-metric .metric{font-size:26px}.review-toolbar{position:static;gap:8px}.review-filters{flex-basis:100%}.review-filters select{flex-basis:112px}.review-filters input{flex-basis:140px}.review-toolbar #start{width:100%}.review-word-card{padding:16px}.review-word-card .muted{font-size:15px}}
+@media(hover:none){.keyboard-hint{display:none}}
+
+#quiz .quiz-options input{box-sizing:border-box;width:100%;min-height:48px;font:inherit;font-size:18px;line-height:1.5;padding:12px;border:1px solid var(--ui-line);border-radius:10px;background:white;color:var(--ui-text)}
