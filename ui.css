@@ -25,7 +25,7 @@ header .brand,header #brand{display:inline-flex!important;align-items:center;gap
 
 .course-picker{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin:0 0 20px;font-size:1rem}
 .course-picker label{font-size:14px;font-weight:500;color:var(--ui-muted);line-height:1.5}
-.course-picker select{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-height:44px;min-width:126px;max-width:100%;font:inherit;font-size:16px;line-height:1.5;padding:9px 38px 9px 14px;border:1px solid #c7ddd2;border-radius:10px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23417c69' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ui-text);cursor:pointer}
+.course-picker select{appearance:none;-webkit-appearance:none;box-sizing:border-box;min-height:44px;width:104px;min-width:104px;max-width:104px;height:44px;font:inherit;font-size:14px;line-height:1.5;padding:0 32px 0 12px;border:1px solid #c7ddd2;border-radius:10px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23417c69' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ui-text);cursor:pointer}
 .review-meaning,.vocab-meaning{overflow-wrap:anywhere}
 
 /* Shared navigation and pronunciation controls across all three courses. */
@@ -74,7 +74,13 @@ header .brand,header #brand{display:inline-flex!important;align-items:center;gap
 .review-empty h2{font-size:19px;margin:0 0 8px}.review-empty p{font-size:15px;margin:0;color:var(--ui-muted)}
 .review-learn-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;margin-top:16px;border-radius:10px;background:var(--ui-primary);color:white;font-size:15px}
 .review-retry{display:block;margin-top:12px;min-height:44px}
-@media(max-width:600px){#main:not(.container){padding:20px 14px 36px}.page-tools{margin-bottom:14px;gap:8px}.page-tools>.course-picker{gap:8px}.page-tools .course-picker select{min-width:112px}#metrics{gap:8px}#metrics .review-metric{min-height:94px;padding:12px 10px;font-size:14px}#metrics .review-metric .metric{font-size:26px}.review-toolbar{position:static;gap:8px}.review-filters{flex-basis:100%}.review-filters select{flex-basis:112px}.review-filters input{flex-basis:140px}.review-toolbar #start{width:100%}.review-word-card{padding:16px}.review-word-card .muted{font-size:15px}}
+@media(max-width:600px){#main:not(.container){padding:20px 14px 36px}.page-tools{margin-bottom:14px;gap:8px}.page-tools>.course-picker{gap:8px}.page-tools .course-picker select{min-width:104px}#metrics{gap:8px}#metrics .review-metric{min-height:94px;padding:12px 10px;font-size:14px}#metrics .review-metric .metric{font-size:26px}.review-toolbar{position:static;gap:8px}.review-filters{flex-basis:100%}.review-filters select{flex-basis:112px}.review-filters input{flex-basis:140px}.review-toolbar #start{width:100%}.review-word-card{padding:16px}.review-word-card .muted{font-size:15px}}
 @media(hover:none){.keyboard-hint{display:none}}
 
 #quiz .quiz-options input{box-sizing:border-box;width:100%;min-height:48px;font:inherit;font-size:18px;line-height:1.5;padding:12px;border:1px solid var(--ui-line);border-radius:10px;background:white;color:var(--ui-text)}
+
+/* Select specification: 44px high, 14px copy, chevron inset 12px. */
+.review-filters select,select.mp-select{appearance:none;-webkit-appearance:none;box-sizing:border-box;height:44px;min-height:44px;font-size:14px;line-height:1.5;padding:0 32px 0 12px;border-radius:10px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23417c69' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;cursor:pointer}
+.review-filters select{flex:0 0 132px;width:132px;min-width:132px}
+
+.review-filters select#filter{padding-right:32px}
