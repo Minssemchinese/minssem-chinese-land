@@ -187,6 +187,7 @@
       </button>
     </form>
 
+    <a href="forgot-password.html" class="back" id="forgotLink">비밀번호를 잊으셨나요?</a>
     <div
       id="message"
       class="message"
@@ -218,6 +219,7 @@
       password: "비밀번호",
       login: "로그인",
       loading: "로그인 중...",
+      forgot: "비밀번호를 잊으셨나요?",
       back: "← 메인 화면으로 돌아가기",
       success: "로그인 성공! 메인 화면으로 이동합니다.",
       invalid: "이메일 또는 비밀번호를 확인해 주세요.",
@@ -231,6 +233,7 @@
       password: "Password",
       login: "Log In",
       loading: "Logging in...",
+      forgot: "Forgot your password?",
       back: "← Back to Home",
       success: "Login successful! Redirecting...",
       invalid: "Please check your email or password.",
@@ -270,6 +273,7 @@
     document.getElementById("emailLabel").textContent = t("email");
     document.getElementById("passwordLabel").textContent = t("password");
     document.getElementById("backLink").textContent = t("back");
+    document.getElementById("forgotLink").textContent = t("forgot");
 
     if (!loginButton.disabled) {
       loginButton.textContent = t("login");

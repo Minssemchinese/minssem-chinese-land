@@ -12,7 +12,7 @@
     return u.pathname.split('/').pop() + u.search + u.hash;
   }
   function mountSelector() {
-    if (!/\/(mypage|wrong-notes|student-detail|admin)\.html$/.test(location.pathname)) return;
+    if (!/\/(mypage|wrong-notes)\.html$/.test(location.pathname)) return;
     const host = document.querySelector('main');
     if (!host) return;
     const row = document.createElement('div'); row.className = 'course-picker';
