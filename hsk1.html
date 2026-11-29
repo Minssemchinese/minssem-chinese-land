@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<script src="course.js?v=hsk3-1"></script>
+<script src="course.js?v=ux-1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HSK 1급 · 새싹 마을 | 민쌤중국어 어휘랜드</title>
@@ -568,8 +568,8 @@ h1 {
   * { transition: none !important; }
 }
 </style>
-<link rel="stylesheet" href="language.css">
-<link rel="stylesheet" href="ui.css?v=hsk2-1">
+<link rel="stylesheet" href="language.css?v=ux-1">
+<link rel="stylesheet" href="ui.css?v=ux-1">
 <script defer src="icons.js"></script>
 </head>
 
@@ -628,7 +628,7 @@ h1 {
       <div class="progress-fill" id="totalProgressFill"></div>
     </div>
     <div class="progress-caption">
-      레슨마다 최대 3개의 별을 획득할 수 있어요.
+      평가는 준비 중이며, 별은 평가가 열린 후 획득할 수 있어요.
     </div>
   </div>
 
@@ -637,7 +637,7 @@ h1 {
 
   <p class="footnote">
     각 구역의 레슨 5개를 완료하면 다음 구역이 열립니다.<br>
-    학습 기록은 현재 브라우저에 저장됩니다.
+    학습 기록은 로그인한 계정에 급수별로 저장됩니다.
   </p>
 </section>
 
@@ -1105,6 +1105,6 @@ el("backButton").addEventListener("click", goBack);
 window.addEventListener('pageshow',refreshAdminAccess);
 roleClient.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN')setTimeout(refreshAdminAccess,0);});
 </script>
-<script src="i18n.js?v=hsk3-1"></script>
+<script src="i18n.js?v=ux-1"></script>
 </body>
 </html>

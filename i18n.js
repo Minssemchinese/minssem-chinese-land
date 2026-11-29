@@ -242,8 +242,16 @@
       select.id = 'minssemLanguage'; select.setAttribute('aria-label','Language / 언어');
       select.innerHTML = '<option value="ko">한국어</option><option value="en">English</option>';
       select.value = language; select.addEventListener('change', e => setLanguage(e.target.value));
-      select.style.cssText = 'margin-left:auto;margin-right:0';
       bar.insertBefore(select,bar.lastElementChild);
+    }
+    // Keep the language control and navigation together with a real layout gap.
+    if (bar && !bar.querySelector('.topbar-actions')) {
+      const select = bar.querySelector('#minssemLanguage');
+      const navigation = bar.querySelector('.top-link,.exit');
+      if (select && navigation) {
+        const actions = document.createElement('div'); actions.className = 'topbar-actions';
+        bar.append(actions); actions.append(select,navigation);
+      }
     }
     apply();
     const observer = new MutationObserver(() => {

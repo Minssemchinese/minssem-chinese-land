@@ -16,12 +16,17 @@
     const host = document.querySelector('main');
     if (!host) return;
     const row = document.createElement('div'); row.className = 'course-picker';
-    const label = document.createElement('label'); label.textContent = '코스 / Course ';
-    const select = document.createElement('select'); select.setAttribute('aria-label', '코스 / Course');
+    const label = document.createElement('label'); label.htmlFor = 'minssemCourse';
+    const select = document.createElement('select'); select.id = 'minssemCourse';
+    function setLabel(language) { label.textContent = language === 'en' ? 'Course' : '코스'; }
+    setLabel(localStorage.getItem('minssem-language'));
+    document.addEventListener('change', event => {
+      if (event.target.matches('#lang,#language,#languageSelect,#minssemLanguage')) setLabel(event.target.value);
+    });
     ['hsk1','hsk2','hsk3'].forEach((v,i) => { const o = document.createElement('option'); o.value=v; o.textContent=`HSK ${i+1}`; select.append(o); });
     select.value=id;
     select.onchange=()=>{const u=new URL(location.href);u.searchParams.set('course',select.value);location.href=u.href;};
-    label.append(select); row.append(label); host.prepend(row);
+    row.append(label,select); host.prepend(row);
   }
   window.MinssemCourse = Object.freeze({id,level,lessonCount,url,countsFile:`mypage-counts-hsk${level}.json`,map:`hsk${level}.html`,reviewTable:level===1?'vocabulary_reviews':`hsk${level}_vocabulary_reviews`});
   document.addEventListener('DOMContentLoaded', mountSelector);
