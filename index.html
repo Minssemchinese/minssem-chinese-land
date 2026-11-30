@@ -505,6 +505,7 @@
       login.textContent = t("login");
 
       area.appendChild(login);
+      const signup = document.createElement("a");signup.href="signup.html";signup.className="auth-link";signup.textContent=currentLanguage==='en'?'Create account':'회원가입';area.appendChild(signup);
       return;
     }
 

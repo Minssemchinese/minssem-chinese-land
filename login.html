@@ -161,7 +161,7 @@
 
     <p class="intro" id="intro">
       민쌤중국어 어휘랜드에 오신 것을 환영합니다.
-      선생님이 등록한 계정으로 로그인해 주세요.
+      가입한 계정 또는 선생님이 초대한 계정으로 로그인해 주세요.
     </p>
 
     <form id="loginForm">
@@ -187,6 +187,7 @@
       </button>
     </form>
 
+    <a href="signup.html" class="back" id="signupLink" style="color:var(--green);font-weight:600">처음 오셨나요? 학생 회원가입</a>
     <a href="forgot-password.html" class="back" id="forgotLink">비밀번호를 잊으셨나요?</a>
     <div
       id="message"
@@ -214,11 +215,13 @@
   const translations = {
     ko: {
       title: "로그인",
-      intro: "민쌤중국어 어휘랜드에 오신 것을 환영합니다. 선생님이 등록한 계정으로 로그인해 주세요.",
+      intro: "민쌤중국어 어휘랜드에 오신 것을 환영합니다. 가입한 계정 또는 선생님이 초대한 계정으로 로그인해 주세요.",
       email: "이메일",
       password: "비밀번호",
       login: "로그인",
       loading: "로그인 중...",
+      signup: "처음 오셨나요? 학생 회원가입",
+      unconfirmed: "이메일 인증 후 로그인해 주세요. 가입 메일의 인증 링크를 확인해 주세요.",
       forgot: "비밀번호를 잊으셨나요?",
       back: "← 메인 화면으로 돌아가기",
       success: "로그인 성공! 메인 화면으로 이동합니다.",
@@ -228,11 +231,13 @@
     },
     en: {
       title: "Log In",
-      intro: "Welcome to Minssem Chinese Vocabulary Land. Please log in with the account provided by your teacher.",
+      intro: "Welcome to Minssem Chinese Vocabulary Land. Log in with your registered account or the account invited by your teacher.",
       email: "Email",
       password: "Password",
       login: "Log In",
       loading: "Logging in...",
+      signup: "New here? Create a student account",
+      unconfirmed: "Confirm your email before logging in. Check the link in your signup email.",
       forgot: "Forgot your password?",
       back: "← Back to Home",
       success: "Login successful! Redirecting...",
@@ -274,6 +279,7 @@
     document.getElementById("passwordLabel").textContent = t("password");
     document.getElementById("backLink").textContent = t("back");
     document.getElementById("forgotLink").textContent = t("forgot");
+    document.getElementById("signupLink").textContent = t("signup");
 
     if (!loginButton.disabled) {
       loginButton.textContent = t("login");
@@ -312,7 +318,7 @@
         });
 
       if (error) {
-        showMessage(t("invalid"));
+        showMessage(t(error.code === "email_not_confirmed" ? "unconfirmed" : "invalid"));
         return;
       }
 
