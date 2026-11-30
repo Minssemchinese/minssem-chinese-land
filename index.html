@@ -242,7 +242,7 @@
     }
   </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
-<link rel="stylesheet" href="ui.css?v=finish-1">
+<link rel="stylesheet" href="ui.css?v=new-students-1">
 <script defer src="icons.js"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1"><style>header .header-right,header .auth-area{gap:12px!important}header .auth-area .auth-link,header .auth-area .auth-name{min-width:0!important;width:auto!important;padding-inline:4px!important;white-space:nowrap} @media(max-width:600px){header .header-right,header .auth-area{gap:8px!important}}</style>
 <style id="course-spacing-update">
@@ -353,7 +353,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script>
+<script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="admin-notifications.js?v=new-students-1"></script>
 
 <script>
   "use strict";
@@ -527,6 +527,7 @@
       adminLink.textContent = t("adminPage");
 
       area.appendChild(adminLink);
+      window.MinssemAdminNotifications?.attach(adminLink);
     }
 
     // 학생 계정
