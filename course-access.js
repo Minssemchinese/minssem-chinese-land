@@ -20,7 +20,7 @@
       const {data,error}=await window.MinssemAuth.getUser();if(error)throw error;
       if(!data?.user){location.replace('login.html');return;}
       const profile=await window.MinssemAuth.getProfile(data.user.id);if(profile.error||!profile.data)throw profile.error||Error('Profile unavailable');
-      if(profile.data.role==='admin'){allow();return;}
+      if(profile.data.role==='admin'){window.MinssemCourse?.setAllowedCourses?.(['hsk1','hsk2','hsk3']);allow();return;}
       const result=await window.MinssemBackend.client.from('student_course_access').select('course').eq('user_id',data.user.id);
       if(result.error)throw result.error;
       const courses=[...new Set((result.data||[]).map(r=>r.course).filter(c=>['hsk1','hsk2','hsk3'].includes(c)))].sort();
@@ -38,8 +38,7 @@
         notice(english()?'This course is not assigned to you':'지정되지 않은 급수예요',english()?'Choose one of the HSK levels assigned by your teacher.':'관리자가 부여한 급수 중에서 선택해 학습해 주세요.',course);return;
       }
       document.documentElement.classList.add('assigned-student');
-      const picker=document.getElementById('minssemCourse');
-      if(picker){for(const o of [...picker.options])if(!courses.includes(o.value))o.remove();picker.value=window.MinssemCourse.id;picker.disabled=courses.length===1;}
+      window.MinssemCourse?.setAllowedCourses?.(courses);
       if(path==='hsk.html'){
         document.querySelectorAll('.grid>.card').forEach(card=>{card.hidden=!courses.some(c=>card.getAttribute('href')===c+'.html');});
         document.getElementById('pageIntro').textContent=english()?'Choose a course from your assigned HSK levels.':'관리자가 지정한 급수에서 학습을 시작하세요.';

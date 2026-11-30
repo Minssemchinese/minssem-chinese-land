@@ -11,27 +11,23 @@
     u.searchParams.set('course', id);
     return u.pathname.split('/').pop() + u.search + u.hash;
   }
+  let allowedCourses=[];
   function mountSelector() {
     if (!/\/(mypage|wrong-notes)\.html$/.test(location.pathname)) return;
-    const host = document.querySelector('main');
-    if (!host) return;
-    const row = document.createElement('div'); row.className = 'course-picker';
-    const label = document.createElement('label'); label.htmlFor = 'minssemCourse';
-    const select = document.createElement('select'); select.id = 'minssemCourse';
-    function setLabel(language) { label.textContent = language === 'en' ? 'Course' : '코스'; }
-    setLabel(localStorage.getItem('minssem-language'));
-    document.addEventListener('change', event => {
-      if (event.target.matches('#lang,#language,#languageSelect,#minssemLanguage')) setLabel(event.target.value);
-    });
-    ['hsk1','hsk2','hsk3'].forEach((v,i) => { const o = document.createElement('option'); o.value=v; o.textContent=`HSK ${i+1}`; select.append(o); });
-    select.value=id;
-    select.onchange=()=>{const u=new URL(location.href);u.searchParams.set('course',select.value);location.href=u.href;};
-    row.append(label,select);
-    const back = host.querySelector('#back');
-    const tools = document.createElement('div'); tools.className = 'page-tools';
-    if (back) tools.append(back);
-    tools.append(row); host.prepend(tools);
+    const heading=document.querySelector('main #title');
+    if(!heading||!allowedCourses.length)return;
+    let titleRow=document.getElementById('course-title-row');
+    if(!titleRow){titleRow=document.createElement('div');titleRow.id='course-title-row';titleRow.className='course-title-row';heading.before(titleRow);titleRow.append(heading);}
+    document.getElementById('course-level-badge')?.remove();
+    let navigation=document.getElementById('course-level-navigation');
+    if(allowedCourses.length===1){
+      navigation?.remove();const badge=document.createElement('span');badge.id='course-level-badge';badge.className='course-level-badge';badge.textContent='HSK '+level;badge.setAttribute('aria-label',(localStorage.getItem('minssem-language')==='en'?'Current level: ':'현재 급수: ')+badge.textContent);titleRow.append(badge);return;
+    }
+    if(!navigation){navigation=document.createElement('nav');navigation.id='course-level-navigation';navigation.className='course-level-navigation';const intro=document.getElementById('intro');(intro||titleRow).after(navigation);}
+    navigation.setAttribute('aria-label',localStorage.getItem('minssem-language')==='en'?'Learning record level':'학습 기록 급수');navigation.replaceChildren();
+    allowedCourses.forEach(course=>{const link=document.createElement('a');link.textContent='HSK '+course.slice(3);link.className='course-level-tab';const target=new URL(location.href);target.searchParams.set('course',course);if(course!==id)target.searchParams.delete('lesson');link.href=target.href;if(course===id){link.classList.add('is-current');link.setAttribute('aria-current','page');}navigation.append(link);});
   }
-  window.MinssemCourse = Object.freeze({id,level,lessonCount,url,countsFile:`mypage-counts-hsk${level}.json`,map:`hsk${level}.html`,reviewTable:level===1?'vocabulary_reviews':`hsk${level}_vocabulary_reviews`});
+  function setAllowedCourses(courses){allowedCourses=['hsk1','hsk2','hsk3'].filter(c=>courses.includes(c));mountSelector();}
+  window.MinssemCourse = Object.freeze({id,level,lessonCount,url,setAllowedCourses,countsFile:`mypage-counts-hsk${level}.json`,map:`hsk${level}.html`,reviewTable:level===1?'vocabulary_reviews':`hsk${level}_vocabulary_reviews`});
   document.addEventListener('DOMContentLoaded', mountSelector);
 })();
