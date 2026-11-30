@@ -89,6 +89,7 @@
   "편안하게 문제를 풀어보세요.": "Answer at your own pace.",
   "별은 지급되지 않아요.": "No stars are awarded.",
   "문제당 15초": "15 Seconds per Question",
+  "문제당 10초": "10 Seconds per Question",
   "제한 시간 안에 정답을 선택하세요.": "Choose the correct answer before time runs out.",
   "점수에 따라 최대 별 3개!": "Earn up to 3 stars based on your score!",
   "남은 시간": "Time Remaining",

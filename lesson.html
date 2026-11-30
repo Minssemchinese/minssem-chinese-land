@@ -1178,7 +1178,7 @@ h1 {
 
         <span class="mode-icon">⚡</span>
         <span class="mode-title">도전 모드</span>
-        <span class="mode-time">문제당 15초</span>
+        <span class="mode-time">문제당 10초</span>
         <span class="mode-detail">
           제한 시간 안에 정답을 선택하세요.<br>
           개인 최고 기록에 도전하세요!
@@ -1930,7 +1930,7 @@ el("startQuizBtn").addEventListener(
    STEP 3: SPEED QUIZ
 ====================================== */
 
-const CHALLENGE_TIME = 15;
+const CHALLENGE_TIME = 10;
 const QUIZ_CHOICES = 4;
 
 let quizMode = "practice";
@@ -2737,14 +2737,14 @@ if (localStorage.getItem("minssem-language") === "en") {
 initializeLesson();
 
 </script>
-<script src="game-ui.js?v=consistent-2"></script>
+<script src="game-ui.js?v=quiz-time-1"></script>
 <script src="badge-alerts.js?v=0343d"></script>
 <script src="learning-navigation.js?v=ux-2"></script>
 <script src="game-records.js?v=hsk2-1"></script>
 <script src="game-review.js?v=consistent-2"></script>
 <script src="word-match.js?v=consistent-2"></script>
-<script src="listening-quiz.js?v=consistent-2"></script>
-<script src="character-builder.js?v=consistent-2"></script>
+<script src="listening-quiz.js?v=quiz-time-1"></script>
+<script src="character-builder.js?v=quiz-time-1"></script>
 <script src="i18n.js?v=ux-1"></script>
 </body>
 </html>
