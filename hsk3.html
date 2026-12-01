@@ -658,7 +658,7 @@ h1 {
     </button>
     <div>
       <p class="eyebrow" id="mapEyebrow">AREA 01</p>
-      <h1 class="map-title" id="mapTitle">새싹의 시작</h1>
+      <h1 class="map-title" id="mapTitle">생각의 확장</h1>
       <div class="map-subtitle" id="mapSubtitle"></div>
     </div>
   </div>
@@ -701,8 +701,8 @@ const MAX_STARS = 3;
 const areas = [
   {
     id: 1,
-    name: "새싹의 시작",
-    description: "중국어 학습의 첫걸음을 시작해 보세요.",
+    name: "생각의 확장",
+    description: "더 다양한 어휘로 생각을 넓혀보세요.",
     start: 1,
     end: 6,
     color: "#438d6b",
@@ -712,8 +712,8 @@ const areas = [
   },
   {
     id: 2,
-    name: "성장의 여정",
-    description: "새로운 표현을 익히며 실력을 키워보세요.",
+    name: "이야기의 흐름",
+    description: "상황과 맥락 속에서 표현의 흐름을 익혀보세요.",
     start: 7,
     end: 12,
     color: "#5c85b6",
@@ -723,8 +723,8 @@ const areas = [
   },
   {
     id: 3,
-    name: "첫 번째 목표",
-    description: "마지막 구역에 도전해 보세요.",
+    name: "새로운 도약",
+    description: "배운 어휘를 다지며 다음 단계로 나아가세요.",
     start: 13,
     end: 18,
     color: "#9876b6",
@@ -1112,6 +1112,6 @@ el("backButton").addEventListener("click", goBack);
 window.addEventListener('pageshow',refreshAdminAccess);
 roleClient.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN')setTimeout(refreshAdminAccess,0);});
 </script>
-<script src="i18n.js?v=ux-1"></script>
+<script src="i18n.js?v=area-names-20261202"></script>
 </body>
 </html>
