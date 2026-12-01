@@ -53,3 +53,8 @@ body:has(.lesson-game-play:not([hidden])) .container{padding-top:8px;padding-bot
 #czFeedback .quiz-answer-meaning{font-size:16px;line-height:1.5;overflow-wrap:break-word}
 @media(max-width:520px){#czFeedback .quiz-answer-word{font-size:32px}}
 @media(min-width:700px) and (max-height:820px){#czFeedback .quiz-answer-word{font-size:32px}}
+/* Availability changes the state, never the game-card grid geometry. */
+#stageSelectionSection #chooseClozeBtn.stage-choice-pending{grid-column:auto}
+#stageSelectionSection #chooseClozeBtn.stage-choice-pending .stage-choice-description{min-height:3em}
+#stageSelectionSection #chooseClozeBtn.stage-choice-pending .stage-choice-arrow{visibility:hidden}
+@media(max-width:520px){#stageSelectionSection #chooseClozeBtn.stage-choice-pending .stage-choice-description{min-height:0}}
