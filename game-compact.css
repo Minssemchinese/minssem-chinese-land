@@ -10,3 +10,39 @@ body:has(#quizSection:not([hidden]) #quizPlay:not([hidden])) .container,body:has
 .mode-card{color:var(--ui-text);border:1px solid var(--ui-line);border-radius:16px;padding:20px 14px;gap:10px;min-width:0;justify-content:flex-start}.mode-title{font-size:18px;font-weight:600;color:var(--ui-text);line-height:1.4}.mode-time{font-size:15px;font-weight:600;line-height:1.5}.mode-detail{font-size:13px;line-height:1.6;overflow-wrap:anywhere}.mode-selection h2{font-size:24px;font-weight:700}.mode-description{font-size:14px;line-height:1.6}.mode-cards{align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr))}.mode-card .mode-icon{align-self:center}.mode-selection{border-radius:20px}.game-shell:not(:has(.shared-game-panel:not([hidden]))){display:none}.shared-game-shell:has(.shared-game-panel[hidden]){display:none}.shared-game-shell{display:grid;gap:8px}.shared-game-shell .wm-meta{font-size:14px;font-weight:600;color:var(--ui-text);align-items:center}.shared-game-shell .progress-track{margin:0 0 8px}.shared-game-shell .timer-area{margin:8px 0 0;padding:8px 14px}.shared-game-shell .timer-top{margin:0 0 4px}.shared-game-shell .timer-value{font-size:24px}.shared-game-shell .timer-track{margin:0}.shared-game-shell .progress-fill{background:var(--ui-primary)!important}.shared-game-panel,.quiz-question{border-radius:20px!important;padding:14px 20px!important;gap:8px;box-shadow:0 8px 28px rgba(36,59,52,.035)}.shared-answer-detail,#quizPlay #quizAnswerDetail:not([hidden]){display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 0 8px;text-align:left}.shared-answer-copy{min-width:0;flex:1}.shared-answer-detail .quiz-answer-word,#quizPlay .quiz-answer-word{font-size:36px;font-weight:600;line-height:1.25;margin:0 0 4px}.quiz-answer-meaning{font-size:16px;line-height:1.5;overflow-wrap:anywhere}.quiz-answer-audio{width:44px;height:44px;min-width:44px;padding:0;background:transparent;border:0;color:var(--ui-text)}.quiz-answer-audio svg{width:24px;height:24px}.shared-feedback:empty,#quizFeedback:empty{display:none}.shared-feedback,#cbFeedback.shared-feedback,#lqFeedback.shared-feedback{padding:0;background:none;border:0;line-height:1.5}.answer-status,#quizFeedback{font-size:16px;font-weight:500;text-align:left;line-height:1.5}.answer-status.good{color:#23845e}.answer-status.bad{color:#b64c43}#quizPlay #quizNextQuestion,#lqNext,#cbNext,#wmNext,.wm-action{min-height:48px!important;border-radius:12px!important;font-size:15px;font-weight:600;padding:8px 12px!important}#lqOptions button,#quizPlay .quiz-option,.wm-tile{min-height:56px!important;border-radius:12px;font-weight:500;font-size:16px}#quizPlay .quiz-option-hanzi,.wm-hanzi{font-size:28px;font-weight:500}#lqOptions button:disabled{opacity:1}#lqListen:disabled{cursor:default}.cb-prompt h2{font-size:36px;font-weight:600;overflow-wrap:anywhere}.cb-prompt p{font-size:14px}.shared-game-panel .wm-grid{margin-top:4px}.shared-game-panel .wm-grid>div{grid-auto-rows:minmax(56px,1fr)}.wm-panel:not(.shared-game-panel){border-radius:20px}.wm-panel[id$=Result]>button[id$=Menu]{background:white;color:var(--ui-text);border:1px solid var(--ui-line)}.topbar .exit{flex:0 0 72px;text-align:right;white-space:nowrap}.topbar #minssemLanguage{margin-right:0!important;flex:0 0 90px}.topbar{gap:12px}.stage-choice:not(:disabled){cursor:pointer}.stage-choice:disabled{cursor:not-allowed}.shared-game-review{padding:14px 0 0;border:0;box-shadow:none}.shared-game-review .review-item{min-width:0}.review-meaning{overflow-wrap:anywhere}
 @media(max-width:520px){.mode-cards{grid-template-columns:1fr}.shared-game-panel,.quiz-question{padding:12px!important}.topbar .exit{flex-basis:52px;font-size:12px}.topbar{gap:6px}.topbar #minssemLanguage{margin-left:auto!important}.shared-answer-detail .quiz-answer-word,#quizPlay .quiz-answer-word{font-size:32px}.cb-prompt h2{font-size:30px}}
 @media(min-width:700px) and (max-height:820px){.shared-game-panel,.quiz-question{padding:10px 16px!important}.shared-game-shell{gap:5px}.shared-game-shell .timer-area{margin:0;padding:6px 12px}.shared-answer-detail .quiz-answer-word,#quizPlay .quiz-answer-word{font-size:32px}#quizPlay .quiz-option,#lqOptions button{min-height:48px!important}.shared-game-shell .progress-track{margin-bottom:2px}}
+
+/* A shared lesson menu and quiz shell, including newly added games. */
+#stageSelectionSection .stage-choice:not(#chooseAssessmentBtn){display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;position:relative;gap:10px;padding:16px;min-width:0}
+#stageSelectionSection .stage-choice:not(#chooseAssessmentBtn) .stage-choice-arrow{position:absolute;right:16px;top:26px}
+#stageSelectionSection .stage-choice:not(#chooseAssessmentBtn) .stage-choice-copy{display:flex;flex-direction:column;flex:1;width:100%;min-width:0}
+#stageSelectionSection :is(#chooseQuizBtn,#chooseClozeBtn){min-height:176px}
+#stageSelectionSection :is(#chooseQuizBtn,#chooseClozeBtn) .stage-choice-description{min-height:3em}
+#stageSelectionSection .account-best{margin-top:auto;padding-top:10px;font-weight:500}
+#stageSelectionSection .stage-choice-description{word-break:keep-all;overflow-wrap:break-word}
+.lesson-game .mode-description{white-space:pre-line;word-break:keep-all;overflow-wrap:break-word}
+.lesson-game .mode-detail{white-space:pre-line;word-break:keep-all;overflow-wrap:break-word;font-weight:400}
+.lesson-game .eyebrow{font-weight:600}
+.lesson-game:has(.lesson-game-play:not([hidden])) h1{font-size:24px;margin:4px 0}
+.lesson-game:has(.lesson-game-play:not([hidden])) .subtitle{display:none}
+body:has(.lesson-game-play:not([hidden])) .container{padding-top:8px;padding-bottom:24px}
+.lesson-game-play .progress-top{margin-bottom:10px}
+.lesson-game-play .quiz-options{gap:8px;margin-top:8px}
+.lesson-game-play .quiz-type{margin-bottom:4px;padding:4px 10px}
+.lesson-game-play .quiz-option{min-height:56px;border-radius:12px;font-weight:500;font-size:16px}
+.lesson-game-play .quiz-option-hanzi{font-family:'Noto Sans SC',sans-serif;font-size:28px;font-weight:500;line-height:1.5}
+.lesson-game-play .nav-btn{min-height:48px;border-radius:12px;font-size:15px;font-weight:600;padding:8px 12px}
+@media(max-width:520px){
+ #stageSelectionSection .stage-choice:not(#chooseAssessmentBtn){flex-direction:row;align-items:center;gap:12px;min-height:84px}
+ #stageSelectionSection .stage-choice:not(#chooseAssessmentBtn) .stage-choice-copy{width:auto;flex:1}
+ #stageSelectionSection .stage-choice:not(#chooseAssessmentBtn) .stage-choice-arrow{position:static;flex:none}
+ #stageSelectionSection :is(#chooseQuizBtn,#chooseClozeBtn) .stage-choice-description{min-height:0}
+ #stageSelectionSection .account-best{margin-top:8px;padding-top:8px}
+ .lesson-game .mode-selection{padding:20px 16px}
+ .lesson-game .mode-selection h2{font-size:22px;margin-top:0}
+ .lesson-game .mode-description{min-height:0;margin-bottom:20px}
+ .lesson-game .mode-card{padding:18px 12px}
+}
+/* Keep progress, timer and card spacing identical across lesson quizzes. */
+.lesson-game-play{display:grid;gap:8px}
+.lesson-game-play .progress-top,.lesson-game-play .progress-track,.lesson-game-play .timer-area{margin:0!important}
+#quizPlay .quiz-option,#czOptions .quiz-option{min-height:56px!important}

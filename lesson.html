@@ -856,14 +856,14 @@ h1 {
 </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
 <link rel="stylesheet" href="ui.css?v=match-feedback-1">
-<link rel="stylesheet" href="game-compact.css?v=20261125b">
+<link rel="stylesheet" href="game-compact.css?v=quiz-polish-3">
 <script defer src="icons.js"></script>
 <style>.account-best{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #DDE7E2;color:#417C69;font-size:13px;font-weight:600;line-height:1.5;white-space:normal}</style>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
 <link rel="stylesheet" href="meaning.css?v=consistent-2">
 <script src="meaning.js?v=consistent-2"></script>
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=access-1"></script>
-<link rel="stylesheet" href="cloze-quiz.css?v=cloze-2">
+<link rel="stylesheet" href="cloze-quiz.css?v=quiz-polish-3">
 </head>
 
 <body>
@@ -1126,7 +1126,7 @@ h1 {
 
 <!-- STEP 3: SPEED QUIZ -->
 
-<section id="quizSection" hidden>
+<section id="quizSection" class="lesson-game" hidden>
 
   <button class="text-back"
     id="quizBackBtn" type="button" hidden>
@@ -1189,7 +1189,7 @@ h1 {
 
   <!-- QUIZ PLAY -->
 
-  <div id="quizPlay" hidden>
+  <div id="quizPlay" class="lesson-game-play" hidden>
 
     <div class="progress-top">
       <span id="quizModeLabel">도전 모드</span>
@@ -1351,12 +1351,12 @@ h1 {
 
 </section>
 
-<section id="clozeSection" hidden data-i18n-ignore>
+<section id="clozeSection" class="lesson-game" hidden data-i18n-ignore>
 <button class="text-back" id="czBack" type="button"></button><p class="eyebrow" id="czEyebrow"></p><h1 id="czTitle">빈칸 완성 퀴즈</h1><p class="subtitle" id="czIntro"></p>
 <div id="czModes" class="mode-selection"><h2 id="czModeHeading"></h2><p id="czRules" class="mode-description"></p><div class="mode-cards">
 <button id="czPractice" type="button" class="mode-card"><span class="mode-icon">📖</span><span class="mode-title" id="czPracticeTitle"></span><span class="mode-time" id="czPracticeTime"></span><span class="mode-detail" id="czPracticeDetail"></span></button>
 <button id="czChallenge" type="button" class="mode-card"><span class="mode-icon">⚡</span><span class="mode-title" id="czChallengeTitle"></span><span class="mode-time" id="czChallengeTime"></span><span class="mode-detail" id="czChallengeDetail"></span></button></div></div>
-<div id="czPlay" hidden class="shared-game-shell"><div class="progress-top"><span id="czModeLabel"></span><span id="czCount"></span></div><div class="progress-track"><div class="progress-fill" id="czProgress"></div></div>
+<div id="czPlay" hidden class="shared-game-shell lesson-game-play"><div class="progress-top"><span id="czModeLabel"></span><span id="czCount"></span></div><div class="progress-track"><div class="progress-fill" id="czProgress"></div></div>
 <div class="timer-area" id="czTimerArea" hidden><div class="timer-top"><span class="timer-label" id="czTimerLabel"></span><span class="timer-value" id="czClock" role="timer"></span></div><div class="timer-track"><div class="timer-fill" id="czTimerBar"></div></div></div>
 <div class="quiz-question"><div class="quiz-type" id="czKind"></div><div id="czPrompt" class="quiz-prompt cz-prompt"></div><div id="czOptions" class="quiz-options"></div><div id="czFeedback" class="shared-feedback" role="status" aria-live="polite"></div><button id="czNext" type="button" class="nav-btn next full-button" hidden></button></div></div>
 <div id="czResult" class="mode-selection" hidden><div class="mode-icon">🎉</div><h2 id="czResultTitle"></h2><p id="czSummary" class="quiz-score"></p><div id="czBreakdown" class="mode-description"></div><p id="czBest"></p><button id="czRetry" class="nav-btn next full-button" type="button"></button><button id="czMenu" class="nav-btn prev full-button" type="button"></button></div>
@@ -2117,6 +2117,7 @@ function startQuiz(mode) {
 
 function renderQuizQuestion() {
   stopTimer();
+  window.scrollTo({ top: 0, behavior: "instant" });
 
   if (quizIndex >= quizQuestions.length) {
     finishQuiz();
@@ -2710,12 +2711,12 @@ if (localStorage.getItem("minssem-language") === "en") {
 initializeLesson();
 
 </script>
-<script src="game-ui.js?v=cloze-2"></script>
+<script src="game-ui.js?v=quiz-polish-3"></script>
 <script src="badge-alerts.js?v=0343d"></script>
 <script src="learning-navigation.js?v=ux-2"></script>
-<script src="game-records.js?v=cloze-2"></script>
+<script src="game-records.js?v=quiz-polish-3"></script>
 <script src="game-review.js?v=consistent-2"></script>
-<script src="cloze-bank.js?v=cloze-2"></script><script src="cloze-engine.js?v=cloze-2"></script><script src="cloze-quiz.js?v=cloze-2"></script>
+<script src="cloze-bank.js?v=quiz-polish-3"></script><script src="cloze-engine.js?v=quiz-polish-3"></script><script src="cloze-quiz.js?v=quiz-polish-3"></script>
 <script src="i18n.js?v=ux-1"></script>
 </body>
 </html>
