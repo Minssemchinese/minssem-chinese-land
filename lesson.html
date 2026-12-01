@@ -856,14 +856,13 @@ h1 {
 </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
 <link rel="stylesheet" href="ui.css?v=match-feedback-1">
-<link rel="stylesheet" href="game-compact.css?v=pending-card-5">
+<link rel="stylesheet" href="game-compact.css?v=quiz-restore-1">
 <script defer src="icons.js"></script>
 <style>.account-best{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #DDE7E2;color:#417C69;font-size:13px;font-weight:600;line-height:1.5;white-space:normal}</style>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
 <link rel="stylesheet" href="meaning.css?v=consistent-2">
 <script src="meaning.js?v=consistent-2"></script>
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=access-1"></script>
-<link rel="stylesheet" href="cloze-quiz.css?v=answer-unify-4">
 </head>
 
 <body>
@@ -937,8 +936,12 @@ h1 {
         </span>
         <span class="stage-choice-arrow">›</span>
       </button>
-      <button class="stage-choice" id="chooseClozeBtn" type="button" data-i18n-ignore>
-<span class="stage-choice-icon ui-tone" style="--icon-bg:#E5F0EB;--icon-fg:#417C69"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 11h4m8 0h4M4 19h16"/><rect x="10" y="8" width="4" height="6" rx="1"/></svg></span><span class="stage-choice-copy"><span class="stage-choice-title" id="clozeMenuTitle">빈칸 완성 퀴즈</span><span class="stage-choice-description" id="clozeMenuDescription">문장과 대화의 빈칸에 알맞은 단어를 골라보세요.</span></span><span class="stage-choice-arrow">›</span></button>
+      <button class="stage-choice" id="chooseMatchBtn" type="button">
+        <span class="stage-choice-icon ui-tone" style="--icon-bg:#FCEBDD;--icon-fg:#C47D48"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v3a2 2 0 0 0 4 0V4h6v6h-3a2 2 0 0 0 0 4h3v6h-6v-3a2 2 0 0 0-4 0v3H4v-6h3a2 2 0 0 0 0-4H4z"/></svg></span>
+        <span class="stage-choice-copy"><span class="stage-choice-title" data-i18n-ignore data-menu-en="Word Match">단어 매칭</span><span class="stage-choice-description" data-i18n-ignore data-menu-en="Match words and meanings">한자와 뜻 연결하기</span></span><span class="stage-choice-arrow">›</span>
+      </button>
+<button class="stage-choice" id="chooseListeningBtn" type="button"><span class="stage-choice-icon ui-tone" style="--icon-bg:#E0F2F4;--icon-fg:#388A96"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="13" width="5" height="8" rx="2"/><rect x="16" y="13" width="5" height="8" rx="2"/></svg></span><span class="stage-choice-copy"><span class="stage-choice-title" data-i18n-ignore data-menu-en="Listening Quiz">듣기 퀴즈</span><span class="stage-choice-description" data-i18n-ignore data-menu-en="Listen and choose the meaning">발음을 듣고 뜻 선택하기</span></span><span class="stage-choice-arrow">›</span></button>
+<button class="stage-choice" id="chooseBuilderBtn" type="button"><span class="stage-choice-icon ui-tone" style="--icon-bg:#E9EDFA;--icon-fg:#687BB8"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></svg></span><span class="stage-choice-copy"><span class="stage-choice-title" data-i18n-ignore data-menu-en="Character Builder">한자 조합</span><span class="stage-choice-description" data-i18n-ignore data-menu-en="Build words with Chinese characters">한자를 올바른 순서로 조합하기</span></span><span class="stage-choice-arrow">›</span></button>
       <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Assessment">평가하기</h3>
       <button class="stage-choice stage-choice-pending" id="chooseAssessmentBtn" type="button" disabled>
         <span class="stage-choice-icon ui-tone" style="--icon-bg:#E5ECE9;--icon-fg:#4B6B60"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-4"/></svg></span>
@@ -1126,7 +1129,7 @@ h1 {
 
 <!-- STEP 3: SPEED QUIZ -->
 
-<section id="quizSection" class="lesson-game" hidden>
+<section id="quizSection" hidden>
 
   <button class="text-back"
     id="quizBackBtn" type="button" hidden>
@@ -1150,7 +1153,10 @@ h1 {
 
     <h2>퀴즈 모드를 선택하세요</h2>
 
-    <p class="mode-description">연습 모드로 준비하거나,<br>도전 모드에서 최고 기록에 도전해 보세요.</p>
+    <p class="mode-description">
+      연습 모드로 준비하거나,
+      도전 모드에서 최고 기록에 도전해 보세요.
+    </p>
 
     <div class="mode-cards">
 
@@ -1186,7 +1192,7 @@ h1 {
 
   <!-- QUIZ PLAY -->
 
-  <div id="quizPlay" class="lesson-game-play" hidden>
+  <div id="quizPlay" hidden>
 
     <div class="progress-top">
       <span id="quizModeLabel">도전 모드</span>
@@ -1348,16 +1354,41 @@ h1 {
 
 </section>
 
-<section id="clozeSection" class="lesson-game" hidden data-i18n-ignore>
-<button class="text-back" id="czBack" type="button"></button><p class="eyebrow" id="czEyebrow"></p><h1 id="czTitle">빈칸 완성 퀴즈</h1><p class="subtitle" id="czIntro"></p>
-<div id="czModes" class="mode-selection"><h2 id="czModeHeading"></h2><p id="czRules" class="mode-description"></p><div class="mode-cards">
-<button id="czPractice" type="button" class="mode-card"><span class="mode-icon">📖</span><span class="mode-title" id="czPracticeTitle"></span><span class="mode-time" id="czPracticeTime"></span><span class="mode-detail" id="czPracticeDetail"></span></button>
-<button id="czChallenge" type="button" class="mode-card"><span class="mode-icon">⚡</span><span class="mode-title" id="czChallengeTitle"></span><span class="mode-time" id="czChallengeTime"></span><span class="mode-detail" id="czChallengeDetail"></span></button></div></div>
-<div id="czPlay" hidden class="shared-game-shell lesson-game-play"><div class="progress-top"><span id="czModeLabel"></span><span id="czCount"></span></div><div class="progress-track"><div class="progress-fill" id="czProgress"></div></div>
-<div class="timer-area" id="czTimerArea" hidden><div class="timer-top"><span class="timer-label" id="czTimerLabel"></span><span class="timer-value" id="czClock" role="timer"></span></div><div class="timer-track"><div class="timer-fill" id="czTimerBar"></div></div></div>
-<div class="quiz-question"><div class="quiz-type" id="czKind"></div><div id="czPrompt" class="quiz-prompt cz-prompt"></div><div id="czOptions" class="quiz-options"></div><div id="czFeedback" class="shared-feedback" role="status" aria-live="polite"></div><button id="czNext" type="button" class="nav-btn next full-button" hidden></button></div></div>
-<div id="czResult" class="mode-selection" hidden><div class="mode-icon">🎉</div><h2 id="czResultTitle"></h2><p id="czSummary" class="quiz-score"></p><div id="czBreakdown" class="mode-description"></div><p id="czBest"></p><button id="czRetry" class="nav-btn next full-button" type="button"></button><button id="czMenu" class="nav-btn prev full-button" type="button"></button></div>
+<section id="wordMatchSection" hidden data-i18n-ignore>
+<button class="text-back" id="wmBack" type="button"></button>
+<p class="eyebrow" id="wmEyebrow"></p>
+<h1 id="wmTitle"></h1><p class="subtitle" id="wmIntro"></p>
+<div id="wmModes" class="mode-selection">
+<h2 id="wmModeTitle"></h2><p class="mode-description" id="wmModeDescription"></p>
+<div class="mode-cards">
+<button id="wmPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">📖</span><span class="mode-title" id="wmPracticeTitle"></span><span class="mode-time" id="wmPracticeTime"></span><span class="mode-detail"><span id="wmPracticeDetail"></span><br><span id="wmPracticeDetail2"></span></span></button>
+<button id="wmChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">⚡</span><span class="mode-title" id="wmChallengeTitle"></span><span class="mode-time" id="wmChallengeTime"></span><span class="mode-detail"><span id="wmChallengeDetail"></span><br><span id="wmChallengeDetail2"></span></span></button>
+</div></div>
+<div id="wmPlay" class="wm-panel" hidden><div class="wm-meta"><span id="wmRound"></span><span id="wmCount"></span><span id="wmClock"></span></div><div class="progress-track"><div class="progress-fill" id="wmBar"></div></div><div class="wm-grid"><div id="wmLeft"></div><div id="wmRight"></div></div><p id="wmFeedback" role="status"></p><button id="wmNext" class="wm-action" type="button" hidden></button></div>
+<div id="wmResult" class="wm-panel" hidden><p id="wmSummary"></p><p id="wmBest"></p><button id="wmRetry" class="wm-action" type="button"></button><button id="wmMenu" class="wm-action" type="button"></button></div>
 </section>
+<section id="listeningSection" hidden data-i18n-ignore>
+<button class="text-back" id="lqBack" type="button"></button>
+<p class="eyebrow" id="lqEyebrow"></p>
+<h1 id="lqTitle"></h1><p class="subtitle" id="lqIntro"></p>
+<div id="lqModes" class="mode-selection">
+<h2 id="lqModeTitle"></h2><p class="mode-description" id="lqModeDescription"></p>
+<div class="mode-cards">
+<button id="lqPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">📖</span><span class="mode-title" id="lqPracticeTitle"></span><span class="mode-time" id="lqPracticeTime"></span><span class="mode-detail"><span id="lqPracticeDetail"></span><br><span id="lqPracticeDetail2"></span></span></button>
+<button id="lqChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">⚡</span><span class="mode-title" id="lqChallengeTitle"></span><span class="mode-time" id="lqChallengeTime"></span><span class="mode-detail"><span id="lqChallengeDetail"></span><br><span id="lqChallengeDetail2"></span></span></button>
+</div></div>
+<div id="lqPlay" class="wm-panel" hidden><div class="wm-meta"><span id="lqCount"></span><span id="lqClock"></span></div><div class="progress-track"><div class="progress-fill" id="lqBar"></div></div><div class="lq-audio"><button id="lqListen" type="button" aria-label="Listen"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></button><p id="lqNote" role="status"></p><small id="lqRemaining"></small></div><div id="lqOptions"></div><div id="lqFeedback" role="status"></div><button id="lqAnswerAudio" class="wm-action" hidden type="button"></button><button id="lqNext" class="wm-action" hidden type="button"></button></div><div id="lqResult" class="wm-panel" hidden><p id="lqSummary"></p><p id="lqBest"></p><button id="lqRetry" class="wm-action" type="button"></button><button id="lqMenu" class="wm-action" type="button"></button></div></section>
+<section id="builderSection" hidden data-i18n-ignore>
+<button class="text-back" id="cbBack" type="button"></button>
+<p class="eyebrow" id="cbEyebrow"></p>
+<h1 id="cbTitle"></h1><p class="subtitle" id="cbIntro"></p>
+<div id="cbModes" class="mode-selection">
+<h2 id="cbModeTitle"></h2><p class="mode-description" id="cbModeDescription"></p>
+<div class="mode-cards">
+<button id="cbPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v14h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3H3z"/></svg></span><span class="mode-title" id="cbPracticeTitle"></span><span class="mode-time" id="cbPracticeTime"></span><span class="mode-detail"><span id="cbPracticeDetail"></span><br><span id="cbPracticeDetail2"></span></span></button>
+<button id="cbChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg></span><span class="mode-title" id="cbChallengeTitle"></span><span class="mode-time" id="cbChallengeTime"></span><span class="mode-detail"><span id="cbChallengeDetail"></span><br><span id="cbChallengeDetail2"></span></span></button>
+</div></div>
+<div id="cbPlay" class="wm-panel" hidden><div class="wm-meta"><span id="cbCount"></span><span id="cbClock"></span></div><div class="progress-track"><div class="progress-fill" id="cbBar"></div></div><div class="cb-prompt"><p id="cbPrompt"></p><h2 id="cbMeaning"></h2><p id="cbPinyin" class="pinyin"></p></div><div id="cbSlots"></div><div id="cbOptions"></div><button id="cbClear" type="button"></button><button id="cbCheck" class="wm-action" type="button"></button><div id="cbFeedback" role="status"></div><button id="cbAnswerAudio" class="wm-action" hidden type="button"></button><button id="cbNext" class="wm-action" hidden type="button"></button></div><div id="cbResult" class="wm-panel" hidden><p id="cbSummary"></p><p id="cbBest"></p><button id="cbRetry" class="wm-action" type="button"></button><button id="cbMenu" class="wm-action" type="button"></button></div></section>
 </main>
 
 <script src="data/hsk1-vocabulary.js?v=consistent-2"></script>
@@ -1537,7 +1568,7 @@ function showStage(stage) {
     "flashSection",
     "quizSection",
     "unavailableSection",
-    "clozeSection"
+    "wordMatchSection", "listeningSection", "builderSection"
   ].forEach(id => {
     el(id).hidden = id !== stage;
   });
@@ -1547,7 +1578,6 @@ function showStage(stage) {
     vocabSection: "vocab",
     flashSection: "flash",
     quizSection: "quiz",
-    clozeSection: "selection",
     unavailableSection: "unavailable"
   };
 
@@ -2114,7 +2144,6 @@ function startQuiz(mode) {
 
 function renderQuizQuestion() {
   stopTimer();
-  window.scrollTo({ top: 0, behavior: "instant" });
 
   if (quizIndex >= quizQuestions.length) {
     finishQuiz();
@@ -2708,12 +2737,14 @@ if (localStorage.getItem("minssem-language") === "en") {
 initializeLesson();
 
 </script>
-<script src="game-ui.js?v=answer-unify-4"></script>
+<script src="game-ui.js?v=quiz-restore-1"></script>
 <script src="badge-alerts.js?v=0343d"></script>
 <script src="learning-navigation.js?v=ux-2"></script>
-<script src="game-records.js?v=answer-unify-4"></script>
+<script src="game-records.js?v=quiz-restore-1"></script>
 <script src="game-review.js?v=consistent-2"></script>
-<script src="cloze-bank.js?v=answer-unify-4"></script><script src="cloze-engine.js?v=answer-unify-4"></script><script src="cloze-quiz.js?v=answer-unify-4"></script>
+<script src="word-match.js?v=quiz-restore-1"></script>
+<script src="listening-quiz.js?v=quiz-restore-1"></script>
+<script src="character-builder.js?v=quiz-restore-1"></script>
 <script src="i18n.js?v=ux-1"></script>
 </body>
 </html>
