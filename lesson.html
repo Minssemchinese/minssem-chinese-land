@@ -863,7 +863,7 @@ h1 {
 <link rel="stylesheet" href="meaning.css?v=consistent-2">
 <script src="meaning.js?v=consistent-2"></script>
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=access-1"></script>
-<link rel="stylesheet" href="cloze-quiz.css?v=cloze-1">
+<link rel="stylesheet" href="cloze-quiz.css?v=cloze-2">
 </head>
 
 <body>
@@ -938,7 +938,7 @@ h1 {
         <span class="stage-choice-arrow">›</span>
       </button>
       <button class="stage-choice" id="chooseClozeBtn" type="button" data-i18n-ignore>
-<span class="stage-choice-icon ui-tone" style="--icon-bg:#E5F0EB;--icon-fg:#417C69"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 11h4m8 0h4M4 19h16"/><rect x="10" y="8" width="4" height="6" rx="1"/></svg></span><span class="stage-choice-copy"><span class="stage-choice-title" lang="zh-CN">选词填空</span><span class="stage-choice-description" id="clozeMenuDescription">단문 5문제 + 대화 5문제</span></span><span class="stage-choice-arrow">›</span></button>
+<span class="stage-choice-icon ui-tone" style="--icon-bg:#E5F0EB;--icon-fg:#417C69"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 11h4m8 0h4M4 19h16"/><rect x="10" y="8" width="4" height="6" rx="1"/></svg></span><span class="stage-choice-copy"><span class="stage-choice-title" id="clozeMenuTitle">빈칸 완성 퀴즈</span><span class="stage-choice-description" id="clozeMenuDescription">문장과 대화의 빈칸에 알맞은 단어를 골라보세요.</span></span><span class="stage-choice-arrow">›</span></button>
       <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Assessment">평가하기</h3>
       <button class="stage-choice stage-choice-pending" id="chooseAssessmentBtn" type="button" disabled>
         <span class="stage-choice-icon ui-tone" style="--icon-bg:#E5ECE9;--icon-fg:#4B6B60"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-4"/></svg></span>
@@ -1352,10 +1352,14 @@ h1 {
 </section>
 
 <section id="clozeSection" hidden data-i18n-ignore>
-<button class="text-back" id="czBack" type="button"></button><p class="eyebrow" id="czEyebrow"></p><h1 id="czTitle" lang="zh-CN">选词填空</h1><p class="subtitle" id="czIntro"></p>
-<div id="czModes" class="cz-panel"><h2 id="czRules"></h2><div class="cz-mode-grid"><button id="czPractice" type="button" class="cz-action"></button><button id="czChallenge" type="button" class="cz-action cz-primary"></button></div></div>
-<div id="czPlay" hidden><div class="cz-meta"><span id="czKind" lang="zh-CN"></span><span id="czCount"></span><span id="czClock" role="timer"></span></div><div class="progress-track"><div class="progress-fill" id="czProgress"></div></div><div class="cz-panel"><div id="czPrompt" class="cz-prompt"></div><div id="czOptions" class="cz-options"></div><div id="czFeedback" class="cz-feedback" role="status" aria-live="polite"></div><button id="czNext" type="button" class="cz-action cz-primary" hidden></button></div></div>
-<div id="czResult" class="cz-panel" hidden><h2 id="czResultTitle"></h2><p id="czSummary" class="cz-score"></p><div id="czBreakdown"></div><p id="czBest"></p><div class="cz-mode-grid"><button id="czRetry" class="cz-action cz-primary" type="button"></button><button id="czMenu" class="cz-action" type="button"></button></div></div>
+<button class="text-back" id="czBack" type="button"></button><p class="eyebrow" id="czEyebrow"></p><h1 id="czTitle">빈칸 완성 퀴즈</h1><p class="subtitle" id="czIntro"></p>
+<div id="czModes" class="mode-selection"><h2 id="czModeHeading"></h2><p id="czRules" class="mode-description"></p><div class="mode-cards">
+<button id="czPractice" type="button" class="mode-card"><span class="mode-icon">📖</span><span class="mode-title" id="czPracticeTitle"></span><span class="mode-time" id="czPracticeTime"></span><span class="mode-detail" id="czPracticeDetail"></span></button>
+<button id="czChallenge" type="button" class="mode-card"><span class="mode-icon">⚡</span><span class="mode-title" id="czChallengeTitle"></span><span class="mode-time" id="czChallengeTime"></span><span class="mode-detail" id="czChallengeDetail"></span></button></div></div>
+<div id="czPlay" hidden class="shared-game-shell"><div class="progress-top"><span id="czModeLabel"></span><span id="czCount"></span></div><div class="progress-track"><div class="progress-fill" id="czProgress"></div></div>
+<div class="timer-area" id="czTimerArea" hidden><div class="timer-top"><span class="timer-label" id="czTimerLabel"></span><span class="timer-value" id="czClock" role="timer"></span></div><div class="timer-track"><div class="timer-fill" id="czTimerBar"></div></div></div>
+<div class="quiz-question"><div class="quiz-type" id="czKind"></div><div id="czPrompt" class="quiz-prompt cz-prompt"></div><div id="czOptions" class="quiz-options"></div><div id="czFeedback" class="shared-feedback" role="status" aria-live="polite"></div><button id="czNext" type="button" class="nav-btn next full-button" hidden></button></div></div>
+<div id="czResult" class="mode-selection" hidden><div class="mode-icon">🎉</div><h2 id="czResultTitle"></h2><p id="czSummary" class="quiz-score"></p><div id="czBreakdown" class="mode-description"></div><p id="czBest"></p><button id="czRetry" class="nav-btn next full-button" type="button"></button><button id="czMenu" class="nav-btn prev full-button" type="button"></button></div>
 </section>
 </main>
 
@@ -2706,12 +2710,12 @@ if (localStorage.getItem("minssem-language") === "en") {
 initializeLesson();
 
 </script>
-<script src="game-ui.js?v=cloze-1"></script>
+<script src="game-ui.js?v=cloze-2"></script>
 <script src="badge-alerts.js?v=0343d"></script>
 <script src="learning-navigation.js?v=ux-2"></script>
-<script src="game-records.js?v=cloze-1"></script>
+<script src="game-records.js?v=cloze-2"></script>
 <script src="game-review.js?v=consistent-2"></script>
-<script src="cloze-bank.js?v=cloze-1"></script><script src="cloze-engine.js?v=cloze-1"></script><script src="cloze-quiz.js?v=cloze-1"></script>
+<script src="cloze-bank.js?v=cloze-2"></script><script src="cloze-engine.js?v=cloze-2"></script><script src="cloze-quiz.js?v=cloze-2"></script>
 <script src="i18n.js?v=ux-1"></script>
 </body>
 </html>

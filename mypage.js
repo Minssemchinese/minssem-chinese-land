@@ -2,7 +2,7 @@ const activeCourse=window.MinssemCourse.id;
 'use strict';
 const client=window.MinssemBackend.client;
 const $=id=>document.getElementById(id);let lang=localStorage.getItem('minssem-language')==='en'?'en':'ko',model=null,state='loading',selected=Math.max(1,Math.min(window.MinssemCourse.lessonCount,Math.trunc(Number(new URLSearchParams(location.search).get('lesson')))||1)),view='home';const tr=(a,b)=>lang==='ko'?a:b;
-const games={speed_quiz:['스피드 퀴즈','Speed Quiz','zap','#FFF2D9','#98681B'],cloze_quiz:['选词填空','Fill in the blanks','clipboard','#E2F1EA','#417C69']};
+const games={speed_quiz:['스피드 퀴즈','Speed Quiz','zap','#FFF2D9','#98681B'],cloze_quiz:['빈칸 완성 퀴즈','Fill-in-the-Blank Quiz','clipboard','#E2F1EA','#417C69']};
 const paths={book:'<path d="M12 7C9 4 5 4 2 5v15c4-1 7-1 10 1 3-2 6-2 10-1V5c-3-1-7-1-10 2v14"/>',star:'<path d="m12 3 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',zap:'<path d="m13 2-9 12h7l-1 8 10-12h-7z"/>',puzzle:'<path d="M4 4h6v3a2 2 0 0 0 4 0V4h6v6h-3a2 2 0 0 0 0 4h3v6h-6v-3a2 2 0 0 0-4 0v3H4v-6h3a2 2 0 0 0 0-4H4z"/>',headphones:'<path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z"/>',keyboard:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h1m3 0h1m3 0h1m3 0h1M6 13h1m3 0h1m3 0h1m3 0h1M8 16h8"/>'};
 paths.flame='<path d="M12 22c-4 0-7-3-7-7 0-3 2-5 3-7 0 3 2 4 3 3 2-2 2-5 1-9 5 4 8 8 8 13 0 4-3 7-8 7Z"/>';
 paths.trophy='<path d="M8 21h8m-4-4v4M7 3h10v7a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4"/>';
