@@ -4,8 +4,8 @@
 #czPrompt p{margin:2px 0}#czPrompt:focus{outline:none}
 #czOptions .quiz-option{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;text-align:left;padding:6px 12px}
 .cz-letter{flex:none;font-family:var(--font-ui,'Noto Sans KR',sans-serif);font-size:13px;font-weight:500;color:var(--ui-muted)}
-#czFeedback p{white-space:pre-line;font-family:'Noto Sans SC',sans-serif;font-size:24px;font-weight:500;line-height:1.6;margin:6px 0;color:var(--ui-text);overflow-wrap:break-word}
-#czFeedback small{font-size:13px;color:var(--ui-muted)}#czNext{margin-top:12px}
+#czFeedback .shared-answer-detail{margin:4px 0 8px;text-align:left}
+#czNext{margin-top:4px}
 #czResult .full-button{margin-top:12px}
 #czResult .quiz-score{margin:16px 0}
 @media(max-width:520px){#czPrompt{font-size:26px;min-height:96px}#czOptions .quiz-option{gap:10px}.lesson-game-play #czOptions .quiz-option-hanzi{font-size:28px}}
