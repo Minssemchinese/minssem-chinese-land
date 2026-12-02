@@ -158,7 +158,7 @@
 
     .courses {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
       margin-top: 25px;
     }
@@ -250,7 +250,7 @@
 #courses .course .course-icon { margin: 0 0 20px; }
 #courses .course h3 { margin: 0 0 16px; }
 #courses .course p:not(.comingSoon) { margin: 0 0 24px; min-height: 0; }
-#courses .course #startLink, #courses .course .comingSoon { margin: auto 0 0; padding: 0; min-height: 0; line-height: 1.6; }
+#courses .course .course-link, #courses .course #startLink, #courses .course .comingSoon { margin: auto 0 0; padding: 0; min-height: 0; line-height: 1.6; }
 @media (max-width: 700px) { #courses .courses > .course { min-height: 0; padding: 24px; } }
 </style>
 <style>
@@ -312,9 +312,16 @@
           급수별·과별 단어 학습과 게임형 테스트
         </p>
 
-        <a href="hsk.html" id="startLink">
+        <a href="hsk.html" id="startLink" class="course-link">
           학습 시작하기 →
         </a>
+      </div>
+
+      <div class="course">
+        <div class="course-icon" aria-hidden="true">🏆</div>
+        <h3 id="hsk79Title">HSK 7–9급</h3>
+        <p id="hsk79Description">35개 주제로 배우는 고급 어휘와 성어·표현</p>
+        <a href="hsk79.html" id="hsk79Link" class="course-link">코스 안내 보기</a>
       </div>
 
       <div class="course disabled">
@@ -384,6 +391,9 @@
       courseTitle: "학습 코스 선택",
       hskDescription:
         "급수별·과별 단어 학습과 게임형 테스트",
+      hsk79Title: "HSK 7–9급",
+      hsk79Description: "35개 주제로 배우는 고급 어휘와 성어·표현",
+      hsk79Link: "코스 안내 보기",
       startLink: "학습 시작하기 →",
       ibDescription: "IB Chinese B 어휘 학습 코스",
       apDescription: "AP Chinese 어휘 학습 코스",
@@ -405,6 +415,9 @@
       courseTitle: "Choose Your Learning Course",
       hskDescription:
         "Vocabulary lessons and game-based quizzes by HSK level and lesson",
+      hsk79Title: "HSK Levels 7–9",
+      hsk79Description: "Advanced vocabulary across 35 topics, plus idioms and expressions",
+      hsk79Link: "Explore the Course",
       startLink: "Start Learning →",
       ibDescription:
         "Vocabulary learning course for IB Chinese B",
@@ -452,6 +465,9 @@
       "courseTitle",
       "hskDescription",
       "startLink",
+      "hsk79Title",
+      "hsk79Description",
+      "hsk79Link",
       "ibDescription",
       "apDescription",
       "footer"
