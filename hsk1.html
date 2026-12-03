@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html class="course-access-pending" lang="ko">
 <head>
+<script src="lesson-names.js?v=friendly-all-1"></script>
 <script src="course.js?v=expressions-1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -236,6 +237,7 @@ h1 {
 }
 
 .area-icon {
+  position:relative;
   width: 53px;
   height: 53px;
   border-radius: 15px;
@@ -251,6 +253,7 @@ h1 {
   height: 25px;
 }
 
+.area-lock-badge{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:var(--area-light);display:grid;place-items:center}.area-lock-badge svg{width:13px;height:13px}
 .area-meta {
   display: flex;
   justify-content: space-between;
@@ -458,6 +461,11 @@ h1 {
 }
 
 .node-number {
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  width:145px;
+  max-width:145px;
+  line-height:1.5;
   font-size: 11px;
   font-weight: 800;
   color: var(--dark);
@@ -763,6 +771,9 @@ function iconSvg(name) {
     stroke-width="1.8" stroke-linecap="round"
     stroke-linejoin="round"`;
 
+
+  const areaShapes={"sprout": "<path d=\"M12 22V12M12 13C5 13 3 9 3 4c6 0 9 3 9 9ZM12 16c0-7 3-10 9-10 0 6-3 10-9 10Z\"/>", "waves": "<path d=\"M3 10 12 3l9 7M5 9v12h14V9M9 21v-7h6v7\"/>", "flag": "<path d=\"m4 16 16-9-6 14-3-7-7-3 16-4\"/>"};
+  if(areaShapes[name]) return `<svg viewBox="0 0 24 24" ${common}>${areaShapes[name]}</svg>`;
   if (name === "sprout") {
     return `<svg viewBox="0 0 24 24" ${common}>
       <path d="M12 22V12"/>
@@ -849,7 +860,7 @@ function renderAreaSelection() {
           <p class="area-description">${area.description}</p>
         </div>
         <div class="area-icon">
-          ${iconSvg(unlocked ? area.icon : "lock")}
+          ${iconSvg(area.icon)}${!unlocked ? `<span class="area-lock-badge">${iconSvg("lock")}</span>` : ""}
         </div>
       </div>
 
@@ -1031,7 +1042,7 @@ container.appendChild(path);
     const number = document.createElement("div");
     number.className = "node-number";
     number.textContent =
-      `LESSON ${String(lesson).padStart(2,"0")}`;
+      window.minssemLessonName("hsk1",lesson) || `LESSON ${String(lesson).padStart(2,"0")}`;
 
     const starRow = document.createElement("div");
     starRow.className = "node-stars";
@@ -1106,6 +1117,6 @@ el("backButton").addEventListener("click", goBack);
 window.addEventListener('pageshow',refreshAdminAccess);
 roleClient.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'||event==='SIGNED_IN')setTimeout(refreshAdminAccess,0);});
 </script>
-<script src="i18n.js?v=ux-1"></script>
+<script src="i18n.js?v=friendly-all-1"></script>
 </body>
 </html>

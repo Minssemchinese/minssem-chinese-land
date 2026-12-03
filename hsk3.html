@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html class="course-access-pending" lang="ko">
 <head>
+<script src="lesson-names.js?v=friendly-all-1"></script>
 <script src="course.js?v=expressions-1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -236,6 +237,7 @@ h1 {
 }
 
 .area-icon {
+  position:relative;
   width: 53px;
   height: 53px;
   border-radius: 15px;
@@ -251,6 +253,7 @@ h1 {
   height: 25px;
 }
 
+.area-lock-badge{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:var(--area-light);display:grid;place-items:center}.area-lock-badge svg{width:13px;height:13px}
 .area-meta {
   display: flex;
   justify-content: space-between;
@@ -458,6 +461,11 @@ h1 {
 }
 
 .node-number {
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  width:145px;
+  max-width:145px;
+  line-height:1.5;
   font-size: 11px;
   font-weight: 800;
   color: var(--dark);
@@ -766,6 +774,9 @@ function iconSvg(name) {
     stroke-width="1.8" stroke-linecap="round"
     stroke-linejoin="round"`;
 
+
+  const areaShapes={"sprout": "<path d=\"M12 22v-7M8 17H6a4 4 0 0 1-1-8 7 7 0 0 1 14 0 4 4 0 0 1-1 8h-2\"/>", "waves": "<path d=\"M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v15h-4a5 5 0 0 0-5 2 5 5 0 0 0-5-2H3Z\"/>", "flag": "<path d=\"m3 21 6-10 4 5 4-13 5 18H3ZM17 3v7\"/>"};
+  if(areaShapes[name]) return `<svg viewBox="0 0 24 24" ${common}>${areaShapes[name]}</svg>`;
   if (name === "sprout") {
     return `<svg viewBox="0 0 24 24" ${common}>
       <path d="M12 22V12"/>
@@ -852,7 +863,7 @@ function renderAreaSelection() {
           <p class="area-description">${area.description}</p>
         </div>
         <div class="area-icon">
-          ${iconSvg(unlocked ? area.icon : "lock")}
+          ${iconSvg(area.icon)}${!unlocked ? `<span class="area-lock-badge">${iconSvg("lock")}</span>` : ""}
         </div>
       </div>
 
@@ -1037,7 +1048,7 @@ container.appendChild(path);
     const number = document.createElement("div");
     number.className = "node-number";
     number.textContent =
-      `LESSON ${String(lesson).padStart(2,"0")}`;
+      window.minssemLessonName("hsk3",lesson) || `LESSON ${String(lesson).padStart(2,"0")}`;
 
     const starRow = document.createElement("div");
     starRow.className = "node-stars";

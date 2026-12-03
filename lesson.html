@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html class="course-access-pending" lang="ko">
 <head>
+<script src="lesson-names.js?v=friendly-all-1"></script>
 <script src="course.js?v=expressions-1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -1504,7 +1505,7 @@ function setLessonLabels() {
   );
 
   headings.forEach(node => {
-    node.textContent = lesson.title;
+    node.textContent = window.minssemLessonName(COURSE,lessonNumber) || lesson.title;
   });
 
   const vocabCount = document.querySelector(
@@ -2759,6 +2760,6 @@ initializeLesson();
 <script src="word-match.js?v=quiz-restore-1"></script>
 <script src="listening-quiz.js?v=quiz-restore-1"></script>
 <script src="character-builder.js?v=quiz-restore-1"></script>
-<script src="i18n.js?v=ux-1"></script>
+<script src="i18n.js?v=friendly-all-1"></script>
 </body>
 </html>
