@@ -3,6 +3,7 @@
   "use strict";
   const KEY = "minssem-language";
   const DICT = {
+  "1과 Lesson Test에 응시할 수 있어요. 다른 과의 평가는 준비 중입니다.": "Lesson 1 Test is available. Assessments for other lessons are coming soon.",
   "안녕, 중국어!":"Hello, Chinese!",
   "내 이름을 소개해요":"My Name Is...",
   "어디에서 왔어요?":"Where Are You From?",

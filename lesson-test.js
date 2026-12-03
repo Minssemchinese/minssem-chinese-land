@@ -1,32 +1,35 @@
 /* Administrator-only, in-memory assessment preview. Deliberately no record writers. */
 (function(){'use strict';
 const $=id=>document.getElementById(id),E=window.MinssemLessonTest;
-const manifest=Object.freeze({'hsk1:1':'question-bank/hsk1/lesson-01.json?v=preview-1'});
+const client=window.MinssemBackend.client;
+async function rpc(name,args){const r=await client.rpc('minssem_lesson_test_'+name,args);if(r.error)throw r.error;return r.data;}
 const params=new URLSearchParams(location.search),course=params.get('course')||'hsk1',lesson=Number(params.get('lesson')||1);
+let sessionId=null,isTest=true,submitting=false,viewerId=null;const resultId=new URLSearchParams(location.search).get('result');
 let lang=localStorage.getItem('minssem-language')==='en'?'en':'ko',bank=null,exam=[],answers=[],current=0,result=null,phase='loading',audio=null,starting=false;
 const tr=(ko,en)=>lang==='en'?en:ko;
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
 function say(id,ko,en){$(id).textContent=tr(ko,en);}
 function countAnswered(){return answers.filter(Number.isInteger).length;}
 function stopAudio(){audio?.cancel();}
-function labels(){document.documentElement.lang=lang;document.title=tr('Lesson Test 미리보기','Lesson Test Preview')+' | 민쌤중국어';$('testLanguage').value=lang;
- if(phase==='denied')say('testStatus','관리자만 시험을 미리 볼 수 있습니다. 관리자 계정으로 로그인해 주세요.','Only administrators can preview this test. Please sign in with an administrator account.');
- if(phase==='error')say('testStatus','시험 자료를 불러오지 못했습니다. 현재는 HSK 1급 1과만 미리 볼 수 있습니다. 새로고침해 주세요.','Unable to load the test. Only HSK 1, Lesson 1 is available for preview. Please refresh.');
- say('back','← 학생 관리','← Student management');say('testTitle','Lesson Test 미리보기','Lesson Test Preview');
+function labels(){document.documentElement.lang=lang;document.title=(isTest?tr('Lesson Test 미리보기','Lesson Test Preview'):'Lesson Test')+' | 민쌤중국어';$('testLanguage').value=lang;
+ if(phase==='denied')say('testStatus','로그인 후 학습 권한이 있는 급수에서 이용해 주세요.','Please sign in and use an assigned course.');
+ if(phase==='error')say('testStatus','시험 자료를 불러오지 못했습니다. 현재는 HSK 1급 1과만 이용할 수 있습니다. 1급 권한과 연결 상태를 확인해 주세요.','Unable to load the test. Only HSK 1, Lesson 1 is available. Check your HSK 1 access and connection.');
+ $('back').href=isTest?'admin.html':'lesson.html?course='+course+'&lesson='+lesson;say('back',isTest?'← 학생 관리':'← 레슨으로',isTest?'← Student management':'← Back to lesson');say('testTitle',isTest?'Lesson Test 미리보기':'Lesson Test',isTest?'Lesson Test Preview':'Lesson Test');document.querySelector('.test-eyebrow').textContent=isTest?'LESSON TEST · ADMIN PREVIEW':'LESSON TEST · HSK 1';
  $('testSubtitle').textContent=bank?`HSK 1 · ${tr('제1과','Lesson 1')} · ${bank.title}`:'';
- say('testNotice','관리자 전용 미리보기입니다. 정식 학생 평가는 닫혀 있으며, 결과는 학습 기록·별·배지·서버에 저장되지 않습니다.','Administrator preview only. Student assessments remain closed. Results are not saved to learning records, stars, badges or the server.');
+ say('testNotice',isTest?'관리자 테스트 · 정식 학생 성적과 별에 반영되지 않습니다.':'정식 레슨 테스트입니다. 제출한 답과 점수는 저장되며 최고 별에 따라 진도에 반영됩니다.',isTest?'Administrator test · Official student scores and stars are not affected.':'Your answers and score will be saved. Your best stars count toward learning progress.');
 }
-function intro(){document.body.classList.remove('is-testing');phase='intro';$('testIntro').hidden=false;$('testPlay').hidden=true;$('testResult').hidden=true;
+function intro(){document.body.classList.remove('is-testing');$('testHistory').hidden=false;phase='intro';$('testIntro').hidden=false;$('testPlay').hidden=true;$('testResult').hidden=true;
  say('introTitle','인사말을 얼마나 익혔는지 확인해 볼까요?','Ready to check your greetings?');
  say('introCopy','32문제 중 유형별로 20문제를 골라 출제합니다. 문항당 5점, 총 100점입니다.','20 questions are drawn by type from a bank of 32. Each question is worth 5 points, for a total of 100.');
  $('testRules').replaceChildren();for(const pair of [
  ['보기 하나를 선택하세요. 제출 전에는 이전 문제로 돌아가 답을 바꿀 수 있습니다.','Choose one answer. You may revisit questions and change answers before submitting.'],
  ['시험 중에는 정답과 병음을 표시하지 않습니다. 제출 후 점수와 오답 복습을 확인하세요.','Answers and pinyin stay hidden during the test. View your score and review after submitting.'],
  ['듣기는 문항마다 최대 2회입니다. 재생 중 다음 문항으로 이동해도 사용한 횟수는 유지됩니다.','Each listening question allows up to two plays. Leaving a question does not reset its play count.'],
+ ['60점부터 별 1개, 80점부터 2개, 90점부터 3개를 받아요. 최고 별은 유지됩니다.','Earn 1 star at 60, 2 at 80, and 3 at 90 points. Your best stars are preserved.'],
  ['중국어 음성을 지원하는 브라우저에서 소리를 확인한 뒤 시작하세요.','Use a browser with a Chinese speech voice and check your device volume.'],
- ['새로고침하거나 화면을 닫으면 이 미리보기 결과는 사라집니다.','Refreshing or closing the page clears this preview.']])$('testRules').append(node('li','',tr(...pair)));
+ ['시험은 시작 후 60분 안에 제출하세요. 새로고침하면 진행 중인 답안은 사라집니다.','Submit within 60 minutes of starting. Refreshing clears your unfinished answers.']])$('testRules').append(node('li','',tr(...pair)));
  $('distribution').replaceChildren();for(const [type,n]of Object.entries(bank.distribution)){const cell=node('div');cell.append(node('strong','',E.types[type][lang]),node('span','',`${n}${tr('문제',' questions')}`));$('distribution').append(cell);}
- say('startTest','시험 미리보기 시작','Start test preview');$('startTest').disabled=starting;
+ say('startTest',isTest?'시험 미리보기 시작':'레슨 테스트 시작',isTest?'Start test preview':'Start Lesson Test');$('startTest').disabled=starting;
 }
 function renderAudio(){if(!exam.length)return;const q=exam[current].question,used=audio?.count(q.id)||0;
  $('speakerHelp').hidden=!q.audioDialogue;$('speakerHelp').textContent=tr('A는 첫 번째, B는 두 번째 화자입니다. 음성에서 A·B를 먼저 읽습니다.','A is the first speaker; B is the second. Each turn begins with its speaker letter.');
@@ -36,7 +39,7 @@ function renderAudio(){if(!exam.length)return;const q=exam[current].question,use
 function questionText(q,parent){parent.replaceChildren();if(q.prompt){parent.lang='zh-CN';parent.textContent=q.prompt;}else if(q.dialogue){parent.lang='zh-CN';parent.textContent=q.dialogue.join('\n');}else{parent.lang=lang;parent.textContent=q[lang==='en'?'promptEn':'promptKo']||'';}}
 function speakerStatus(speaker){$('speakerStatus').hidden=!speaker;$('speakerStatus').textContent=speaker?tr('현재 화자 '+speaker, 'Speaker '+speaker):'';}
 function question(focus=false){
- document.body.classList.add('is-testing');say('testNotice','관리자 미리보기 · 결과가 저장되지 않습니다.','Administrator preview · Results are not saved.');
+ document.body.classList.add('is-testing');$('testHistory').hidden=true;say('testNotice',isTest?'관리자 테스트 · 학생 성적에 반영되지 않습니다.':'정식 테스트 · 제출 후 점수와 별이 저장됩니다.',isTest?'Administrator test · Student records are not affected.':'Official test · Scores and stars are saved on submission.');
  const q=exam[current].question,item=exam[current];$('testIntro').hidden=true;$('testPlay').hidden=false;$('testResult').hidden=true;
  $('questionType').textContent=E.types[q.type].zh+' · '+E.types[q.type][lang];
  $('questionHeading').textContent=tr(`문제 ${current+1} / ${exam.length}`,`Question ${current+1} of ${exam.length}`);
@@ -61,14 +64,21 @@ function review(){
  if(E.types[q.type].audio){const transcript=node('div','test-transcript');transcript.append(node('strong','',tr('듣기 대본','Audio transcript')));const text=node('p','',E.audioLines(q).map(x=>(x.speaker?x.speaker+'：':'')+x.text).join('\n'));text.lang='zh-CN';transcript.append(text);card.append(transcript);}
  $('testReview').append(card);}
 }
-function results(){document.body.classList.remove('is-testing');labels();$('testIntro').hidden=true;$('testPlay').hidden=true;$('testResult').hidden=false;say('resultTitle','시험 결과','Test results');$('resultScore').textContent=`${result.score} / ${bank.totalScore}`;$('resultSummary').textContent=tr(`${result.correctCount} / ${result.total}문제 정답 · 문항당 5점`,`${result.correctCount} of ${result.total} correct · 5 points each`);say('resultNotice','관리자 미리보기 결과이며 저장되지 않았습니다. 기존 학습 기록·별·배지는 바뀌지 않습니다.','This administrator preview result has not been saved. Existing learning records, stars and badges are unchanged.');say('restartTest','새 시험 미리보기','Preview a new test');say('resultBack','학생 관리로 돌아가기','Back to student management');say('reviewTitle','정답과 오답 복습','Answer review');say('wrongOnlyLabel','오답만 보기','Incorrect answers only');review();}
-async function start(){if(starting)return;starting=true;$('startTest').disabled=true;$('restartTest').disabled=true;try{if(!await window.MinssemAuth.hasAdminAccess())throw Error('ADMIN_REQUIRED');exam=E.createExam(bank);answers=new Array(exam.length).fill(null);current=0;result=null;$('testReview').replaceChildren();$('resultScore').textContent='';stopAudio();audio=window.MinssemTestAudio.create({speak:window.speakChinese,stop:window.stopSpeech,maxPlays:bank.maxAudioPlays,onChange:renderAudio,onSpeaker:speakerStatus});phase='playing';$('testStatus').textContent='';$('audioNote').textContent='';question(true);}catch(error){$('testStatus').textContent=tr('시험을 시작하지 못했습니다. 관리자 로그인과 문제은행 구성을 확인해 주세요.','Unable to start. Check your administrator sign-in and the question bank.');}finally{starting=false;$('startTest').disabled=false;$('restartTest').disabled=false;}}
+function results(){document.body.classList.remove('is-testing');$('testHistory').hidden=true;labels();$('testIntro').hidden=true;$('testPlay').hidden=true;$('testResult').hidden=false;say('resultTitle','시험 결과','Test results');$('resultScore').textContent=`${result.score} / ${bank.totalScore}`;$('resultSummary').textContent=tr(`${result.correctCount} / ${result.total}문제 정답 · 문항당 5점`,`${result.correctCount} of ${result.total} correct · 5 points each`);say('resultNotice',result.saved?'점수와 응답을 저장했습니다. 최고 별은 유지되며 별 1개 이상이면 다음 레슨이 열립니다.':'관리자 테스트 결과입니다. 학생 성적·별·진도에 반영되지 않습니다.',result.saved?'Your score and answers are saved. Your best stars are preserved. One or more stars unlock the next lesson.':'Administrator test result. Student scores, stars and progress are not affected.');$('resultStars').textContent=isTest?'':tr('이번 시험 별 ','Stars earned: ')+result.stars+' / 3 · '+tr('최고 별 ','Best stars: ')+result.bestStars+' / 3';$('restartTest').hidden=!!resultId;say('restartTest',isTest?'새 시험 미리보기':'다시 도전하기',isTest?'Preview a new test':'Take another test');$('resultBack').href=isTest?'admin.html':'lesson.html?course='+course+'&lesson='+lesson;say('resultBack',isTest?'학생 관리로 돌아가기':'레슨으로 돌아가기',isTest?'Back to student management':'Back to lesson');say('reviewTitle','정답과 오답 복습','Answer review');say('wrongOnlyLabel','오답만 보기','Incorrect answers only');review();}
+async function start(){if(starting)return;starting=true;$('startTest').disabled=true;$('restartTest').disabled=true;try{
+ const started=await rpc('start',{p_course:course,p_lesson:lesson});sessionId=started.sessionId;isTest=started.isTest;exam=started.exam;answers=new Array(exam.length).fill(null);current=0;result=null;$('testReview').replaceChildren();$('resultScore').textContent='';stopAudio();audio=window.MinssemTestAudio.create({speak:window.speakChinese,stop:window.stopSpeech,maxPlays:bank.maxAudioPlays,onChange:renderAudio,onSpeaker:speakerStatus});phase='playing';$('testStatus').textContent='';$('audioNote').textContent='';question(true);
+ }catch(error){$('testStatus').textContent=tr('시험을 시작하지 못했습니다. 로그인·급수 권한을 확인해 주세요. 너무 자주 시작했다면 잠시 후 다시 시도하세요.','Unable to start. Check your sign-in and course access. If you started too often, please wait and try again.');}finally{starting=false;$('startTest').disabled=false;$('restartTest').disabled=false;}}
  $('startTest').onclick=start;$('restartTest').onclick=start;$('previousQuestion').onclick=()=>move(current-1);$('nextQuestion').onclick=()=>current===exam.length-1?submitDialog():move(current+1);$('openSubmit').onclick=submitDialog;
- $('confirmSubmit').onclick=()=>{if(phase!=='playing')return;$('submitDialog').close();stopAudio();result=E.grade(exam,answers,bank.pointsPerQuestion);phase='results';$('wrongOnly').checked=true;results();$('resultTitle').focus();window.scrollTo(0,0);};$('wrongOnly').onchange=review;
+ $('confirmSubmit').onclick=async()=>{if(phase!=='playing'||submitting)return;submitting=true;$('confirmSubmit').disabled=true;$('cancelSubmit').disabled=true;stopAudio();$('submitCopy').textContent=tr('채점하고 기록을 저장하는 중…','Grading and saving your result…');
+ try{const data=await rpc('submit',{p_session:sessionId,p_answers:answers});result=data;exam=data.exam;isTest=data.isTest;phase='results';$('submitDialog').close();$('wrongOnly').checked=true;results();$('resultTitle').focus();window.scrollTo(0,0);}
+ catch(error){$('submitCopy').textContent=tr('제출하지 못했습니다. 연결 상태를 확인하고 다시 제출해 주세요. 만료되었거나 권한이 회수된 시험은 제출할 수 없습니다.','Unable to submit. Check your connection and retry. Expired tests or tests without course access cannot be submitted.');}
+ finally{submitting=false;$('confirmSubmit').disabled=false;$('cancelSubmit').disabled=false;}};$('wrongOnly').onchange=review;$('submitDialog').addEventListener('cancel',e=>{if(submitting)e.preventDefault();});
  $('playAudio').onclick=()=>{const q=exam[current].question;audio.play(q.id,E.audioLines(q),$('audioNote'),()=>{$('audioNote').textContent=tr('음성을 재생하지 못했습니다. 중국어 음성과 기기 소리를 확인해 주세요. 시도한 재생 횟수는 유지됩니다.','Audio could not play. Check the Chinese voice and device volume. The attempted play still counts.');});};
- $('testLanguage').onchange=()=>{stopAudio();lang=$('testLanguage').value;localStorage.setItem('minssem-language',lang);labels();$('audioNote').textContent='';if(phase==='intro')intro();else if(phase==='playing')question();else if(phase==='results')results();};
+ $('testLanguage').onchange=()=>{stopAudio();lang=$('testLanguage').value;localStorage.setItem('minssem-language',lang);labels();$('audioNote').textContent='';if(phase==='intro'){intro();history().catch(()=>{});}else if(phase==='playing')question();else if(phase==='results')results();};
  window.addEventListener('pagehide',stopAudio);window.addEventListener('beforeunload',e=>{if(phase==='playing'){e.preventDefault();e.returnValue='';}});
- (async()=>{labels();try{if(!await window.MinssemAuth.hasAdminAccess()){phase='denied';labels();return;}
- const path=manifest[`${course}:${lesson}`];if(!path)throw Error('UNAVAILABLE');const res=await fetch(path,{cache:'no-store'});if(!res.ok)throw Error('BANK_LOAD_FAILED');bank=await res.json();if(!bank.adminPreviewOnly||bank.level!==1||bank.lesson!==lesson||bank.testType!=='lesson')throw Error('PREVIEW_BANK_REQUIRED');E.validate(bank);labels();$('testStatus').textContent='';intro();
+ async function history(){const list=$('testHistory');list.replaceChildren();if(!viewerId||isTest)return;const items=await rpc('history',{p_student:viewerId});if(!items.length)return;list.append(node('h2','',tr('지난 레슨 테스트','Previous Lesson Tests')));for(const item of items){const a=node('a','test-history-link',new Date(item.created_at).toLocaleString(lang==='ko'?'ko-KR':'en-US')+' · '+item.score+' / 100 · '+tr('별 ','Stars ')+item.stars);a.href='lesson-test.html?result='+encodeURIComponent(item.session_id);list.append(a);}}
+ (async()=>{labels();try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user){phase='denied';$('testStatus').textContent=tr('로그인 후 이용해 주세요.','Please sign in to take a test.');return;}viewerId=u.data.user.id;
+ if(resultId){const data=await rpc('result',{p_session:resultId});result=data;exam=data.exam;isTest=data.isTest;bank={title:'AI小语，你好！',totalScore:100,pointsPerQuestion:5};phase='results';results();return;}
+ bank=await rpc('info',{p_course:course,p_lesson:lesson});isTest=bank.isTest;labels();$('testStatus').textContent='';intro();await history();
  }catch(error){phase='error';labels();}})();
 })();
