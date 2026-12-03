@@ -3,7 +3,7 @@
   "lesson": 2,
   "title": "我叫李文",
   "testType": "lesson",
-  "version": 3,
+  "version": 4,
   "questionCount": 20,
   "totalScore": 100,
   "pointsPerQuestion": 5,
@@ -21,18 +21,24 @@
     "dialogue_fill": 3,
     "word_position": 2,
     "dialogue_completion": 3,
-    "situational_choice": 2,
-    "listening_judgment": 2,
-    "listening_comprehension": 3
+    "situational_choice": 1,
+    "listening_comprehension": 4,
+    "listening_judgment": 2
   },
   "schemaVersion": 1,
   "bankId": "hsk1-lesson-02",
-  "revision": "v3.1-reviewed-slots",
+  "revision": "v4-communication-reviewed",
   "adminPreviewOnly": true,
-  "bankSize": 30,
+  "bankSize": 32,
   "registrationStatus": "reviewed",
   "shuffleQuestionsWithinType": false,
   "policyVersion": 2,
+  "typeLabels": {
+    "situational_choice": {
+      "ko": "상황과 표현 연결",
+      "en": "Match situations and expressions"
+    }
+  },
   "questions": [],
   "serverManaged": true
 }
