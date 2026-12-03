@@ -46,4 +46,6 @@ HSK 7–9급 추가 (2026-12-03)
 단어 수: 최상위 mypage-counts-hsk79.json. 현재 나의학습현황 연결은 아직 하지 않았습니다.
 중국어·병음·품사·페이지는 제공된 시험대강 자료를 기준으로 하며 영한 뜻은 별도 작성·검토한 풀이입니다. enOriginal/koOriginal은 이번 변환 전 검토본의 뜻을 보존하며 공식 교재 번역을 뜻하지 않습니다.
 provenance=supplied-syllabus-reviewed-glosses. properNoun은 개별 확인하지 않아 null. 품사는 원문 중국어 표기 유지.
-원문 번호와 사전 근거 등 상세 검수 이력은 별도 원본 35단원 JSON에 보존합니다. 화면은 단원 제목과 어휘수를 실행용 데이터에서 읽습니다. 학습·평가·기록저장은 여전히 준비 중입니다.
+원문 번호와 사전 근거 등 상세 검수 이력은 별도 원본 35단원 JSON에 보존합니다. 화면은 단원 제목과 어휘수를 실행용 데이터에서 읽습니다. 단어학습·퀴즈·기록저장은 연결했고 정식 평가는 준비 중입니다.
+
+성어·표현 영역: hsk79-expressions.js / hsk79-expressions.json, window.MinssemHSK79ExpressionsVocabulary. 동일 words 구조/15단원430개/기본어휘5170과 중복없음. 내부기록코스 hsk79expr, 권한은 hsk79에 포함. mypage-counts-hsk79expr.json 참조.
