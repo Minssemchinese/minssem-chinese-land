@@ -13,7 +13,7 @@ function render(){labels();if(!ready)return;const unseen=students.filter(s=>!see
  for(const s of list){const row=el('article',null,$('students'),'student-row'),person=el('div',null,row,'student-person');el('span',(s.display_name||'?').slice(0,1),person,'student-avatar');const identity=el('div',null,person);const nameLine=el('div',null,identity,'student-name-line');el('div',s.display_name||tr('이름 없음','Unnamed student'),nameLine,'student-name');if(!seenStudents.has(s.id)){const badge=el('span','NEW',nameLine,'new-student-badge');badge.setAttribute('aria-label',tr('아직 확인하지 않은 신규 학생','New student not yet viewed'));}const rename=el('button',tr('이름 수정','Edit name'),identity,'subtle-action');rename.type='button';rename.onclick=()=>{activeStudent=s;opener=rename;$('newName').value=s.display_name||'';$('nameMessage').textContent='';$('nameDialog').showModal();};
  const badges=el('div',null,row,'course-badges'),cs=coursesFor(s.id);if(cs.length)cs.forEach(c=>el('span',courseName(c),badges,'course-badge'));else el('span',tr('권한 미지정','Awaiting assignment'),badges,'course-badge unassigned');
  const activity=el('div',null,row,'student-activity'),ss=completed.filter(x=>x.user_id===s.id).sort((a,b)=>Date.parse(b.completed_at)-Date.parse(a.completed_at));el('span',ss.length+tr('회 학습 완료',ss.length===1?' completed activity':' completed activities'),activity);el('small',ss.length?tr('최근 ','Last activity ')+new Date(ss[0].completed_at).toLocaleDateString(lang==='ko'?'ko-KR':'en-US'):tr('아직 학습 기록 없음','No learning activity yet'),activity);
- const actions=el('div',null,row,'student-row-actions');const manage=el('button',tr('권한 관리','Manage access'),actions,'quiet-button');manage.type='button';manage.onclick=()=>openPermission(s,manage);const detail=el('a',tr('학습 현황','Learning overview'),actions,'solid-button');detail.href='student-detail.html?id='+encodeURIComponent(s.id);
+ const actions=el('div',null,row,'student-row-actions');const manage=el('button',tr('권한 관리','Manage access'),actions,'quiet-button');manage.type='button';manage.onclick=()=>openPermission(s,manage);const detail=el('a',tr('학습 현황','Learning overview'),actions,'solid-button');detail.href='student-detail.html?id='+encodeURIComponent(s.id);const remove=el('button',tr('학생 삭제','Delete student'),actions,'quiet-button danger-action');remove.type='button';remove.onclick=()=>openDelete(s,remove);
  }
  if(!list.length)el('div',students.length?(f==='unseen'&&!q?tr('미확인 학생이 없습니다. 모두 확인했어요.','No new students. You are all caught up.'):tr('검색 조건에 맞는 학생이 없습니다.','No matching students.')):tr('첫 학생을 초대해 학습을 시작하세요.','Invite your first student to get started.'),$('students'),'student-empty');
 }
@@ -29,6 +29,32 @@ $('permissionForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=tr
 $('openInvite').onclick=()=>{opener=$('openInvite');$('inviteForm').reset();$('inviteMessage').textContent='';$('inviteDialog').showModal();};
 $('inviteForm').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;$('inviteButton').disabled=true;$('inviteMessage').textContent=tr('초대 메일을 보내는 중…','Sending invitation…');try{const {data,error}=await window.MinssemAuth.getSession();if(error||!data?.session?.access_token)throw Error('Sign in required');const res=await fetch(window.MinssemBackend.url+'/functions/v1/invite-student',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.MinssemBackend.key,Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({email:$('inviteEmail').value.trim(),display_name:$('inviteName').value.trim()})});const result=await res.json();if(!res.ok||!result.success)throw Error('Invitation failed');await load();$('inviteMessage').textContent=tr('초대 메일을 보냈습니다. 학생 목록에서 학습 권한을 부여해 주세요.','Invitation sent. Assign learning access in the student list.');$('inviteForm').reset();}catch(error){$('inviteMessage').textContent=tr('초대하지 못했습니다. 이메일과 연결 상태를 확인해 주세요.','Unable to invite. Check the email address and connection.');}finally{busy=false;$('inviteButton').disabled=false;}};
 $('nameForm').onsubmit=async e=>{e.preventDefault();if(busy)return;const name=$('newName').value.trim();if(!name)return;busy=true;$('saveName').disabled=true;try{const r=await client.rpc('admin_update_student_name',{p_student_id:activeStudent.id,p_display_name:name});if(r.error)throw r.error;activeStudent.display_name=name;$('nameDialog').close();render();}catch(error){$('nameMessage').textContent=tr('이름을 저장하지 못했습니다. 다시 시도해 주세요.','Unable to save the name. Please try again.');}finally{busy=false;$('saveName').disabled=false;}};
+
+function openDelete(student,source){
+ if(busy)return;activeStudent=student;opener=source;const expected=student.display_name||student.id;
+ $('deleteTitle').textContent=tr('학생 삭제','Delete student');
+ $('deleteIdentity').textContent=expected+' · '+student.id;
+ $('deleteWarning').textContent=tr('이 학생의 로그인 계정, 모든 급수의 학습·퀴즈·평가 기록, 오답, 별과 진행률, 학습 권한과 관리자 현황을 영구 삭제합니다. 되돌릴 수 없습니다.','Permanently delete this student’s sign-in account, learning, quiz and assessment records, review words, stars, progress, learning access and administrator overview across all levels. This cannot be undone.');
+ $('deleteConfirmLabel').textContent=tr('확인을 위해 아래에 그대로 입력하세요: ','To confirm, type exactly: ')+expected;
+ $('deleteConfirmation').value='';$('deleteMessage').textContent='';$('deleteStudent').textContent=tr('학생과 기록 영구 삭제','Permanently delete student and records');$('deleteStudent').disabled=true;
+ $('cancelDelete').textContent=tr('취소','Cancel');$('closeDelete').setAttribute('aria-label',tr('닫기','Close'));$('deleteDialog').showModal();$('deleteConfirmation').focus();
+}
+$('deleteConfirmation').oninput=()=>{$('deleteStudent').disabled=busy||$('deleteConfirmation').value!==(activeStudent?.display_name||activeStudent?.id);};
+for(const id of ['closeDelete','cancelDelete'])$(id).onclick=()=>close('deleteDialog');
+$('deleteDialog').addEventListener('cancel',e=>{if(busy)e.preventDefault();});
+$('deleteForm').onsubmit=async e=>{
+ e.preventDefault();if(busy||!activeStudent)return;const target=activeStudent;
+ if($('deleteConfirmation').value!==(target.display_name||target.id))return;
+ busy=true;for(const id of ['deleteStudent','deleteConfirmation','closeDelete','cancelDelete'])$(id).disabled=true;
+ $('deleteMessage').textContent=tr('학생과 기록을 삭제하는 중…','Deleting student and records…');
+ try{
+ const result=await client.rpc('admin_delete_student',{p_student_id:target.id,p_confirmation:$('deleteConfirmation').value});if(result.error)throw result.error;
+ students=students.filter(s=>s.id!==target.id);sessions=sessions.filter(s=>s.user_id!==target.id);assignments=assignments.filter(s=>s.user_id!==target.id);seenStudents.delete(target.id);
+ $('deleteDialog').close();render();$('status').textContent=tr('학생 계정과 연결된 기록·권한·현황을 삭제했습니다.','Deleted the student account, records, access and overview.');activeStudent=null;$('studentSearch').focus();
+ }catch(error){$('deleteMessage').textContent=tr('삭제하지 못했습니다. 학생 정보가 변경되었을 수 있습니다. 창을 닫고 목록을 새로고침한 뒤 다시 확인해 주세요.','Unable to delete. The student details may have changed. Close this dialog, refresh the list and check again.');}
+ finally{busy=false;for(const id of ['deleteConfirmation','closeDelete','cancelDelete'])$(id).disabled=false;$('deleteStudent').disabled=!activeStudent||$('deleteConfirmation').value!==(activeStudent.display_name||activeStudent.id);}
+};
+
 $('studentSearch').oninput=render;$('accessFilter').onchange=render;$('language').onchange=e=>{lang=e.target.value;localStorage.setItem('minssem-language',lang);render();};$('logout').onclick=async()=>{if(busy)return;const r=await window.MinssemAuth.signOut();if(!r.error)location.replace('login.html');};
 (async()=>{labels();try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user){location.replace('login.html');return;}const p=await window.MinssemAuth.getProfile(u.data.user.id);if(p.error||p.data?.role!=='admin'){$('status').textContent=tr('관리자만 이용할 수 있습니다.','Administrator access required.');return;}adminId=u.data.user.id;await load();$('status').textContent='';$('dashboard').hidden=false;$('openInvite').disabled=false;}catch(error){$('status').textContent=tr('학생 정보를 불러오지 못했습니다. 새로고침해 주세요.','Unable to load students. Please refresh.');}})();
 })();
