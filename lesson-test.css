@@ -39,3 +39,10 @@
 @media(max-width:600px){.lesson-test-main{padding:18px 16px 36px}.test-card{padding:20px 18px;gap:17px;border-radius:16px}.is-testing #testTitle{font-size:20px}.test-header{margin-bottom:20px}.question-top{gap:8px}.question-top .test-type{font-size:11px}.question-top h2{font-size:13px}.test-prompt{font-size:24px;padding:14px 16px}.test-prompt[lang=ko],.test-prompt[lang=en]{font-size:19px}#testOptions{grid-template-columns:1fr;gap:10px}#testOptions button{min-height:58px;padding:11px 13px}#testOptions button[lang=zh-CN]{font-size:23px}#testOptions button.selected{padding:11px 13px}.test-audio{padding:12px;gap:9px 12px}.test-audio .speaker-status{margin-left:0}.test-navigation{padding-top:14px}.test-navigation button{padding:10px 12px}.test-review-card{padding:20px 16px}.test-score{font-size:42px}.question-numbers button{min-height:40px}}
 
 .test-history{display:grid;gap:10px;margin-top:24px}.test-history:empty,.is-testing .test-history{display:none}.test-history h2{font-size:18px}.test-history-link{display:block;background:white;padding:14px 16px;border:1px solid var(--ui-line);border-radius:12px;font-size:14px}
+
+.test-review-play{display:inline-flex;align-items:center;justify-self:start;gap:8px;min-height:44px;padding:10px 14px;border-radius:10px;font-size:14px}.test-review-audio-note{font-size:12px;color:var(--ui-muted);margin:0}.test-review-audio-note:empty{display:none}
+
+/* Meaning cues distinguish otherwise grammatical answers without overpowering the Chinese prompt. */
+#questionContext.test-context-hint,.test-review-card .test-context-hint{display:grid;gap:5px;padding:14px 18px;margin:0;border-left:3px solid #73a68e;border-radius:0 10px 10px 0;background:#edf5f0;color:#294c3d;font-size:22px;line-height:1.65;font-weight:650;word-break:keep-all;overflow-wrap:break-word}
+.test-context-label{font-size:12px;line-height:1.5;font-weight:600;color:#5e7e6c}.test-context-text{display:block}
+@media(max-width:600px){#questionContext.test-context-hint,.test-review-card .test-context-hint{padding:12px 14px;font-size:19px;line-height:1.65}}
