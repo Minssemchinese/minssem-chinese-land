@@ -1,0 +1,38 @@
+{
+  "level": 1,
+  "lesson": 2,
+  "title": "我叫李文",
+  "testType": "lesson",
+  "version": 3,
+  "questionCount": 20,
+  "totalScore": 100,
+  "pointsPerQuestion": 5,
+  "speechRate": 0.82,
+  "maxAudioPlays": 2,
+  "shuffleOptions": true,
+  "fixedOptionOrderTypes": [
+    "word_position",
+    "listening_judgment"
+  ],
+  "selectionMode": "one_per_slot",
+  "showAnswersAfterSubmission": true,
+  "distribution": {
+    "sentence_fill": 5,
+    "dialogue_fill": 3,
+    "word_position": 2,
+    "dialogue_completion": 3,
+    "situational_choice": 2,
+    "listening_judgment": 2,
+    "listening_comprehension": 3
+  },
+  "schemaVersion": 1,
+  "bankId": "hsk1-lesson-02",
+  "revision": "v3.1-reviewed-slots",
+  "adminPreviewOnly": true,
+  "bankSize": 30,
+  "registrationStatus": "reviewed",
+  "shuffleQuestionsWithinType": false,
+  "policyVersion": 2,
+  "questions": [],
+  "serverManaged": true
+}
