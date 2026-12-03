@@ -33,7 +33,7 @@
       if(['mypage.html','wrong-notes.html','assessment.html','lesson.html'].includes(path)&&!params.has('course')){
         const u=new URL(location.href);u.searchParams.set('course',course);location.replace(u.href);return;
       }
-      const requested=path==='hsk.html'?null:window.MinssemCourse?.id||path.match(/^(hsk(?:[123]|79))\.html$/)?.[1]||params.get('course');
+      const requested=path==='hsk79.html'?'hsk79':path==='hsk.html'?null:window.MinssemCourse?.id||path.match(/^(hsk(?:[123]|79))\.html$/)?.[1]||params.get('course');
       if(requested&&!courses.includes(requested)){
         notice(english()?'This course is not assigned to you':'지정되지 않은 급수예요',english()?'Choose one of the HSK levels assigned by your teacher.':'관리자가 부여한 급수 중에서 선택해 학습해 주세요.',course);return;
       }
