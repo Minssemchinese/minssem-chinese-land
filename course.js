@@ -2,10 +2,10 @@
 (() => {
   'use strict';
   const value = new URLSearchParams(location.search).get('course');
-  const pathnameCourse = location.pathname.match(/\/(hsk[123])\.html$/)?.[1];
-  const id = ['hsk1','hsk2','hsk3'].includes(value) ? value : pathnameCourse || 'hsk1';
-  const level = Number(id.slice(3));
-  const lessonCount = level === 3 ? 18 : 15;
+  const pathnameCourse = location.pathname.match(/\/(hsk(?:[123]|79))\.html$/)?.[1];
+  const id = ['hsk1','hsk2','hsk3','hsk79'].includes(value) ? value : pathnameCourse || 'hsk1';
+  const level = id === "hsk79" ? "7–9" : Number(id.slice(3));
+  const lessonCount = id === "hsk79" ? 35 : level === 3 ? 18 : 15;
   function url(path) {
     const u = new URL(path, location.href);
     u.searchParams.set('course', id);
@@ -25,9 +25,9 @@
     }
     if(!navigation){navigation=document.createElement('nav');navigation.id='course-level-navigation';navigation.className='course-level-navigation';const intro=document.getElementById('intro');(intro||titleRow).after(navigation);}
     navigation.setAttribute('aria-label',localStorage.getItem('minssem-language')==='en'?'Learning record level':'학습 기록 급수');navigation.replaceChildren();
-    allowedCourses.forEach(course=>{const link=document.createElement('a');link.textContent='HSK '+course.slice(3);link.className='course-level-tab';const target=new URL(location.href);target.searchParams.set('course',course);if(course!==id)target.searchParams.delete('lesson');link.href=target.href;if(course===id){link.classList.add('is-current');link.setAttribute('aria-current','page');}navigation.append(link);});
+    allowedCourses.forEach(course=>{const link=document.createElement('a');link.textContent='HSK '+(course==='hsk79'?'7–9':course.slice(3));link.className='course-level-tab';const target=new URL(location.href);target.searchParams.set('course',course);if(course!==id)target.searchParams.delete('lesson');link.href=target.href;if(course===id){link.classList.add('is-current');link.setAttribute('aria-current','page');}navigation.append(link);});
   }
-  function setAllowedCourses(courses){allowedCourses=['hsk1','hsk2','hsk3'].filter(c=>courses.includes(c));mountSelector();}
-  window.MinssemCourse = Object.freeze({id,level,lessonCount,url,setAllowedCourses,countsFile:`mypage-counts-hsk${level}.json`,map:`hsk${level}.html`,reviewTable:level===1?'vocabulary_reviews':`hsk${level}_vocabulary_reviews`});
+  function setAllowedCourses(courses){allowedCourses=['hsk1','hsk2','hsk3','hsk79'].filter(c=>courses.includes(c));mountSelector();}
+  window.MinssemCourse = Object.freeze({id,level,lessonCount,url,setAllowedCourses,countsFile:`mypage-counts-${id}.json`,map:`${id}.html`,reviewTable:level===1?'vocabulary_reviews':`${id}_vocabulary_reviews`});
   document.addEventListener('DOMContentLoaded', mountSelector);
 })();

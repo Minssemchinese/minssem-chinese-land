@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html class="course-access-pending" lang="ko">
 <head>
-<script src="course.js?v=ux-2"></script>
+<script src="course.js?v=hsk79-1"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>제1과 단어 학습 | 민쌤중국어 어휘랜드</title>
@@ -862,7 +862,7 @@ h1 {
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
 <link rel="stylesheet" href="meaning.css?v=consistent-2">
 <script src="meaning.js?v=consistent-2"></script>
-<style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=access-1"></script>
+<style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=hsk79-1"></script>
 </head>
 
 <body>
@@ -1393,7 +1393,7 @@ h1 {
 
 <script src="data/hsk1-vocabulary.js?v=consistent-2"></script>
 <script src="data/hsk2-vocabulary.js?v=consistent-2"></script>
-<script src="data/hsk3-vocabulary.js?v=hsk3-1"></script>
+<script src="data/hsk3-vocabulary.js?v=hsk3-1"></script><script src="data/hsk79-vocabulary.js?v=data-1"></script>
 <script src="audio.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="progress.js?v=1"></script>
@@ -1432,13 +1432,18 @@ const lessonNumber =
     ? requestedLesson
     : null;
 
-const lessonData = window[`MinssemHSK${COURSE_LEVEL}Vocabulary`];
+const lessonData = window[COURSE === "hsk79" ? "MinssemHSK79Vocabulary" : `MinssemHSK${COURSE_LEVEL}Vocabulary`];
 
 const lesson = lessonNumber
   ? lessonData[lessonNumber]
   : null;
 
 const words = lesson ? lesson.words : [];
+if (COURSE === 'hsk79') {
+  for (const id of ['chooseMatchBtn','chooseBuilderBtn']) { el(id).hidden=true; el(id).disabled=true; }
+  document.querySelector('#chooseAssessmentBtn .stage-choice-description').setAttribute('data-menu-en','Unit test · Coming soon');
+  document.querySelector('#chooseAssessmentBtn .stage-choice-description').textContent='단원 테스트 · 준비 중';
+}
 
 const SESSION_KEY = lessonNumber
   ? `minssem-${COURSE}-lesson-${lessonNumber}-stage`
@@ -1448,6 +1453,11 @@ function el(id) {
   return document.getElementById(id);
 }
 
+let studyRecord=null;
+function startStudyRecord(type){studyRecord={type,id:crypto.randomUUID(),started:Date.now(),saved:false};}
+async function finishStudyRecord(type,parent){const run=studyRecord;if(!run||run.type!==type||run.saved)return;run.saved=true;
+const status=document.createElement('p');status.setAttribute('role','status');status.setAttribute('data-i18n-ignore','');parent.querySelector('.study-save-status')?.remove();status.className='study-save-status';parent.append(status);const en=localStorage.getItem('minssem-language')==='en';status.textContent=en?'Saving learning record…':'학습 기록 저장 중…';
+try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user)throw Error('Login required');const result=await supabaseClient.from('learning_sessions').insert({id:run.id,user_id:u.data.user.id,course:COURSE,lesson_number:lessonNumber,game_type:type,total_questions:0,correct_count:0,wrong_count:0,duration_seconds:Math.round((Date.now()-run.started)/1000),duration_ms:Date.now()-run.started,started_at:new Date(run.started).toISOString(),completed_at:new Date().toISOString()});if(result.error)throw result.error;status.textContent=en?'Learning record saved.':'학습 기록을 저장했습니다.';}catch(e){run.saved=false;status.textContent=en?'Record save failed. Check your connection.':'기록 저장 실패. 연결을 확인하고 다시 완료해 주세요.';console.error(e);}}
 let assessmentProgress=null;
 function getBestStars(){return assessmentProgress?.stars[lessonNumber-1]??0;}
 
@@ -1679,6 +1689,7 @@ let currentWordIndex = 0;
 let vocabFinished = false;
 
 function resetVocab() {
+  if(COURSE==='hsk79') startStudyRecord('vocabulary');
   if (!words.length) {
     showUnavailableLesson();
     return;
@@ -1733,6 +1744,7 @@ function renderWord() {
 }
 
 function finishVocabulary() {
+  if(COURSE==='hsk79') finishStudyRecord('vocabulary',el('completeMessage'));
   vocabFinished = true;
 
   el("completeMessage").hidden = false;
@@ -1788,6 +1800,7 @@ let flashIndex = 0;
 let flashFlipped = false;
 
 function startFlash() {
+  if(COURSE==='hsk79') startStudyRecord('flashcards');
   if (!words.length) {
     showUnavailableLesson();
     return;
@@ -1869,6 +1882,7 @@ function flipFlash() {
 }
 
 function finishFlash() {
+  if(COURSE==='hsk79') finishStudyRecord('flashcards',el('flashComplete'));
   stopSpeech();
 
   el("flashPlay").hidden = true;
