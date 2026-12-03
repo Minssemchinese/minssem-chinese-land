@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson Test 미리보기 | 민쌤중국어</title>
+<link rel="stylesheet" href="ui.css?v=finish-1"><link rel="stylesheet" href="language.css?v=ux-1"><link rel="stylesheet" href="assessment.css?v=3"><link rel="stylesheet" href="lesson-test.css?v=preview-1">
+</head><body>
+<main class="lesson-test-main">
+<header class="test-header"><a id="back" href="admin.html">← 학생 관리</a><select id="testLanguage" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option></select></header>
+<p class="test-eyebrow">LESSON TEST · ADMIN PREVIEW</p><h1 id="testTitle">Lesson Test 미리보기</h1><p id="testSubtitle" class="muted"></p>
+<p id="testNotice" class="test-notice"></p><p id="testStatus" role="status" aria-live="polite">관리자 권한을 확인하는 중…</p>
+<section id="testIntro" class="test-card" hidden><h2 id="introTitle"></h2><p id="introCopy"></p><ul id="testRules"></ul><div id="distribution" class="test-distribution"></div><button class="primary" id="startTest" type="button"></button></section>
+<section id="testPlay" hidden aria-labelledby="questionHeading">
+<div class="test-progress-top"><span id="answeredCount"></span><button id="openSubmit" type="button"></button></div><progress id="testProgress" max="20" value="0" aria-label="응답한 문항 / Answered questions"></progress>
+<article class="test-card"><p id="questionType" class="test-type"></p><h2 id="questionHeading" tabindex="-1"></h2><p id="questionContext" class="muted" hidden></p>
+<div id="audioArea" class="test-audio" hidden><button id="playAudio" type="button"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span id="audioLabel"></span></button><span id="audioCount"></span><p id="audioNote" role="status" aria-live="polite"></p></div>
+<div id="questionPrompt" class="test-prompt"></div><p id="choiceInstruction" class="muted"></p><div id="testOptions" class="options" role="radiogroup" aria-labelledby="choiceInstruction"></div><p id="selectionStatus" role="status" aria-live="polite"></p>
+<div class="test-navigation"><button id="previousQuestion" type="button"></button><button id="nextQuestion" type="button" class="primary"></button></div></article>
+<nav id="questionNumbers" class="question-numbers" aria-label="문항 이동 / Question navigation"></nav>
+</section>
+<section id="testResult" hidden aria-labelledby="resultTitle"><div class="test-card"><h2 id="resultTitle" tabindex="-1"></h2><p id="resultScore" class="test-score"></p><p id="resultSummary"></p><p id="resultNotice" class="muted"></p><div class="test-result-actions"><button id="restartTest" class="primary" type="button"></button><a href="admin.html" id="resultBack"></a></div></div><div class="review-toolbar"><h2 id="reviewTitle"></h2><label><input id="wrongOnly" type="checkbox" checked><span id="wrongOnlyLabel"></span></label></div><div id="testReview"></div></section>
+<dialog id="submitDialog" class="test-submit-dialog" aria-labelledby="submitTitle"><form method="dialog"><h2 id="submitTitle"></h2><p id="submitCopy"></p><div class="test-navigation"><button id="cancelSubmit" value="cancel" autofocus></button><button id="confirmSubmit" type="button" class="primary"></button></div></form></dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="audio.js"></script><script src="lesson-test-engine.js?v=preview-1"></script><script src="lesson-test-audio.js?v=preview-1"></script><script src="lesson-test.js?v=preview-1"></script>
+</body></html>

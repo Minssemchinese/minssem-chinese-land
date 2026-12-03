@@ -1,0 +1,59 @@
+/* Shared Lesson/Unit Test mechanics. No authentication or persistence side effects. */
+(function(root){
+'use strict';
+const types=Object.freeze({
+ sentence_fill:{id:'01',zh:'单句选词填空',ko:'단일 문장 빈칸',en:'Sentence gap fill',implemented:true},
+ dialogue_fill:{id:'02',zh:'对话选词填空',ko:'대화형 빈칸',en:'Dialogue gap fill',implemented:true},
+ correct_sentence:{id:'03',zh:'正确句子选择',ko:'올바른 문장 선택',en:'Choose a correct sentence'},
+ word_position:{id:'04',zh:'词语位置选择',ko:'단어 삽입 위치 선택',en:'Word position'},
+ dialogue_completion:{id:'05',zh:'对话补全',ko:'대화 완성',en:'Complete the dialogue',implemented:true},
+ situational_choice:{id:'06',zh:'情景选择',ko:'상황에 맞는 표현 선택',en:'Choose an expression',implemented:true},
+ reading_comprehension:{id:'07',zh:'短文理解',ko:'짧은 글 독해',en:'Reading comprehension'},
+ main_idea:{id:'08',zh:'主旨选择',ko:'중심 내용 선택',en:'Main idea'},
+ inference:{id:'09',zh:'推断理解',ko:'추론 이해',en:'Inference'},
+ listening_judgment:{id:'10',zh:'听力判断',ko:'듣기 내용 일치 판단',en:'Listening judgment',implemented:true,audio:true},
+ listening_comprehension:{id:'11',zh:'听对话理解',ko:'대화 듣기 이해',en:'Listening comprehension',implemented:true,audio:true},
+ picture_sentence:{id:'12',zh:'看图造句',ko:'그림 보고 문장 만들기',en:'Picture sentence',deferred:true}
+});
+function shuffled(items,random=Math.random){const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
+function optionsFor(q,lang='ko'){return q.options||q[lang==='en'?'optionsEn':'optionsKo'];}
+function validate(bank){
+ if(!bank||bank.schemaVersion!==1||!Array.isArray(bank.questions)||!bank.distribution)throw Error('INVALID_BANK');
+ if(!Number.isInteger(bank.questionCount)||bank.questionCount<1||bank.questionCount>100||bank.pointsPerQuestion*bank.questionCount!==bank.totalScore)throw Error('INVALID_SCORING');
+ if(bank.speechRate!==0.82||bank.maxAudioPlays!==2)throw Error('INVALID_AUDIO_CONFIG');
+ const ids=new Set();for(const q of bank.questions){
+  if(!q.id||ids.has(q.id)||!types[q.type]?.implemented)throw Error('UNSUPPORTED_OR_DUPLICATE_QUESTION');ids.add(q.id);
+  const ko=optionsFor(q),en=optionsFor(q,'en');
+  if(!ko||!en||ko.length<2||ko.length!==en.length||new Set(ko).size!==ko.length||new Set(en).size!==en.length||!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=ko.length)throw Error('INVALID_OPTIONS');
+  if(ko.some(x=>typeof x!=='string'||!x.trim())||en.some(x=>typeof x!=='string'||!x.trim()))throw Error('EMPTY_OPTIONS');
+  if(!q.explanationKo||!q.explanationEn)throw Error('MISSING_REVIEW');
+  if(q.type==='listening_judgment'&&JSON.stringify(q.options)!==JSON.stringify(['正确','错误']))throw Error('JUDGMENT_ORDER');
+  if(types[q.type].audio&&!audioLines(q).length)throw Error('MISSING_AUDIO');
+  if(!types[q.type].audio&&!q.prompt&&!q.promptKo&&!q.dialogue?.length)throw Error('MISSING_PROMPT');
+ }
+ let total=0;for(const [type,n]of Object.entries(bank.distribution)){if(!types[type]?.implemented||!Number.isInteger(n)||n<1||bank.questions.filter(q=>q.type===type).length<n)throw Error('INVALID_DISTRIBUTION');total+=n;}
+ if(total!==bank.questionCount)throw Error('INVALID_TOTAL');
+ for(const rule of bank.similarityRules||[])if(!rule.questionIds?.length||rule.questionIds.some(id=>!ids.has(id))||!Number.isInteger(rule.max)||rule.max<1)throw Error('INVALID_SIMILARITY_RULE');
+ return true;
+}
+function audioLines(q){return q.audioDialogue?.map(x=>({speaker:x.speaker,text:x.text}))|| (q.audioText?[{speaker:'',text:q.audioText}]:[]);}
+function compatible(selected,bank){
+ const ids=new Set(selected.map(q=>q.id));
+ if(ids.size!==selected.length)return false;
+ const signatures=selected.map(q=>[q.prompt||'',...(q.dialogue||[]),q.promptKo||'',...audioLines(q).map(x=>x.text)].join('|').normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,''));
+ if(new Set(signatures).size!==signatures.length)return false;
+ return (bank.similarityRules||[]).every(r=>r.questionIds.filter(id=>ids.has(id)).length<=r.max);
+}
+function* combinations(items,count,start=0,pick=[]){if(pick.length===count){yield [...pick];return;}for(let i=start;i<=items.length-(count-pick.length);i++){pick.push(items[i]);yield* combinations(items,count,i+1,pick);pick.pop();}}
+function createExam(bank,random=Math.random){
+ validate(bank);
+ const groups=Object.entries(bank.distribution).map(([type,count])=>({items:bank.questions.filter(q=>q.type===type),count}));
+ let nodes=0;
+ function choose(i,selected){if(++nodes>200000)throw Error('SEARCH_LIMIT');if(i===groups.length)return selected;for(const group of combinations(shuffled(groups[i].items,random),groups[i].count)){const next=selected.concat(group);if(compatible(next,bank)){const found=choose(i+1,next);if(found)return found;}}return null;}
+ const picked=choose(0,[]);if(!picked)throw Error('NO_VALID_EXAM');
+ const ordered=Object.keys(bank.distribution).flatMap(type=>{const qs=picked.filter(q=>q.type===type);return bank.shuffleQuestionsWithinType?shuffled(qs,random):qs;});
+ return ordered.map(q=>{const indices=Array.from({length:optionsFor(q).length},(_,i)=>i);const order=bank.shuffleOptions&&q.type!=='listening_judgment'?shuffled(indices,random):indices;return {question:q,optionOrder:order,correctIndex:order.indexOf(q.answerIndex)};});
+}
+function grade(exam,answers,points){const rows=exam.map((item,i)=>({id:item.question.id,type:item.question.type,selectedIndex:Number.isInteger(answers[i])?answers[i]:null,correctIndex:item.correctIndex,correct:answers[i]===item.correctIndex}));return {score:rows.filter(r=>r.correct).length*points,correctCount:rows.filter(r=>r.correct).length,total:rows.length,rows};}
+root.MinssemLessonTest=Object.freeze({types,shuffled,validate,compatible,createExam,grade,optionsFor,audioLines});
+})(window);
