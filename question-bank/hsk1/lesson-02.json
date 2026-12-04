@@ -28,7 +28,7 @@
   "schemaVersion": 1,
   "bankId": "hsk1-lesson-02",
   "revision": "v4-communication-reviewed",
-  "adminPreviewOnly": true,
+  "adminPreviewOnly": false,
   "bankSize": 32,
   "registrationStatus": "reviewed",
   "shuffleQuestionsWithinType": false,
