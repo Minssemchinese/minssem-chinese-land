@@ -1395,7 +1395,7 @@ h1 {
 <script src="data/hsk1-vocabulary.js?v=consistent-2"></script>
 <script src="data/hsk2-vocabulary.js?v=consistent-2"></script>
 <script src="data/hsk3-vocabulary.js?v=hsk3-1"></script><script src="data/hsk79-vocabulary.js?v=data-1"></script><script src="data/hsk79-expressions.js?v=expressions-1"></script>
-<script src="audio.js"></script>
+<script src="audio.js?v=recorded-2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="progress.js?v=1"></script>
 <script>
@@ -1785,7 +1785,7 @@ el("soundBtn").addEventListener("click", () => {
 
   speakChinese(
     words[currentWordIndex].hanzi,
-    el("soundNote")
+    el("soundNote"), undefined, { pinyin: words[currentWordIndex].pinyin }
   );
 });
 
@@ -1932,7 +1932,7 @@ el("flashSoundBtn").addEventListener(
     if (!words.length) return;
 
     speakChinese(
-      words[flashIndex].hanzi
+      words[flashIndex].hanzi, undefined, undefined, { pinyin: words[flashIndex].pinyin }
     );
   }
 );
@@ -2624,7 +2624,7 @@ function renderWrongAnswerReview() {
     `;
 
     soundButton.addEventListener("click", () => {
-      speakChinese(word.hanzi);
+      speakChinese(word.hanzi, undefined, undefined, { pinyin: word.pinyin });
     });
 
     item.appendChild(wordInfo);
@@ -2763,14 +2763,14 @@ if (localStorage.getItem("minssem-language") === "en") {
 initializeLesson();
 
 </script>
-<script src="game-ui.js?v=quiz-restore-1"></script>
+<script src="game-ui.js?v=recorded-1"></script>
 <script src="badge-alerts.js?v=0343d"></script>
 <script src="learning-navigation.js?v=ux-2"></script>
 <script src="game-records.js?v=hsk79-vocab25-expr15-1"></script>
-<script src="game-review.js?v=consistent-2"></script>
-<script src="word-match.js?v=quiz-restore-1"></script>
-<script src="listening-quiz.js?v=hsk79-vocab25-expr15-1"></script>
-<script src="character-builder.js?v=quiz-restore-1"></script>
+<script src="game-review.js?v=recorded-1"></script>
+<script src="word-match.js?v=recorded-1"></script>
+<script src="listening-quiz.js?v=recorded-1"></script>
+<script src="character-builder.js?v=recorded-1"></script>
 <script src="i18n.js?v=friendly-all-1"></script>
 </body>
 </html>

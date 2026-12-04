@@ -28,7 +28,7 @@ function button(w,side){
   const a=selected,tile=left.get(a.uid),ok=currentMeaning(a)===currentMeaning(w);
   GameRecords.attempt(run,a,currentMeaning(w),currentMeaning(a),ok,a.hanzi,null);
   if(ok){
-   matched.add(a.uid);tile.disabled=b.disabled=true;tile.classList.remove('wm-selected');tile.setAttribute('aria-pressed','false');tile.classList.add('wm-correct');b.classList.add('wm-correct');tile.dataset.status=b.dataset.status=t('✓ 연결 완료','✓ Matched');done++;speakChinese(a.hanzi);feedback(t('정확하게 연결했어요!','Correct match!'),'correct');selected=null;
+   matched.add(a.uid);tile.disabled=b.disabled=true;tile.classList.remove('wm-selected');tile.setAttribute('aria-pressed','false');tile.classList.add('wm-correct');b.classList.add('wm-correct');tile.dataset.status=b.dataset.status=t('✓ 연결 완료','✓ Matched');done++;speakChinese(a.hanzi, undefined, undefined, {pinyin:a.pinyin});feedback(t('정확하게 연결했어요!','Correct match!'),'correct');selected=null;
    if(matched.size===group.length){$('wmNext').hidden=false;$('wmNext').textContent=round===rounds.length-1?t('결과 보기','See results'):t('다음 라운드','Next round');}
   }else{
    missed.set(a.hanzi,a);wrong++;tile.classList.add('wm-wrong');b.classList.add('wm-wrong');tile.dataset.status=b.dataset.status=t('× 다시 선택','× Try again');feedback(t('연결이 맞지 않아요. 다른 뜻을 선택해 주세요.','These do not match. Choose another meaning.'),'wrong');feedbackTimer=setTimeout(clearMismatch,900);

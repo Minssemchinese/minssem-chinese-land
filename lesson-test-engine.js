@@ -44,7 +44,49 @@ function validate(bank){
  for(const rule of bank.similarityRules||[])if(!rule.questionIds?.length||rule.questionIds.some(id=>!ids.has(id))||!Number.isInteger(rule.max)||rule.max<1)throw Error('INVALID_SIMILARITY_RULE');
  return true;
 }
-function audioLines(q){return q.audioDialogue?.map(x=>({speaker:x.speaker,text:x.text}))|| (q.audioText?[{speaker:'',text:q.audioText}]:[]);}
+function audioLines(q) {
+ const lines = q.audioDialogue?.map(({speaker,text})=>({speaker,text})) ||
+   (q.audioText ? [{speaker:'',text:q.audioText}] : []);
+ const matched=lines.map((line,index)=>{
+  const asset=q.audioAssets?.[index];
+  return asset?.text===line.text && asset.speaker===(line.speaker||'')
+    ? {...line,recording:asset.recording} : line;
+ });
+ if (q.audioSpeakerStyle==='gender' && q.audioDialogue && matched.every(line=>line.recording)) {
+  return matched.map(line=>({...line,speaker:line.speaker==='A'?'woman':'man'}));
+ }
+ return matched;
+}
+function recordedQuestion(q) {
+ if (q.audioSpeakerStyle!=='gender' || !audioLines(q).some(line=>line.speaker==='woman'||line.speaker==='man')) return q;
+ const copy={...q};
+ for (const key of ['promptKo','promptEn','optionsKo','optionsEn','explanationKo','explanationEn']) {
+  if (!copy[key]) continue;
+  const convert=text=>key.endsWith('Ko')
+    ? text.replace(/([AB])([은는이가의을를와과])/g,(_,speaker,particle)=>({A:'여자',B:'남자'}[speaker]+({은:'는',이:'가',을:'를',과:'와'}[particle]||particle)))
+      .replace(/\b[AB]\b/g,speaker=>speaker==='A'?'여자':'남자')
+      .replaceAll('王老师가라고','王老师라고').replaceAll('王老师가고','王老师이고')
+    : text.replaceAll('identifies as 王老师','says that their name is 王老师')
+      .replaceAll('B introduces themselves','B introduces himself')
+      .replaceAll('A gave the wrong name for themselves','A gave the wrong name for herself')
+      .replaceAll('A did not introduce their own role','A did not say what her role was')
+      .replaceAll('B wants to introduce their name again','B wants to give his name again')
+      .replaceAll('B says they dislike','B says he dislikes')
+      .replaceAll('B says they know','B says he knows')
+      .replace(/\b(?:A(?!\s+teacher\b)|B)\b/g,
+      (speaker,offset)=>{
+       const name=speaker==='A'?'woman':'man';
+       return offset===0?`The ${name}`:`the ${name}`;
+      });
+  copy[key]=Array.isArray(copy[key])?copy[key].map(convert):convert(copy[key]);
+ }
+ return copy;
+}
+function speakerName(speaker, locale) {
+ if (speaker==='woman') return locale==='en'?'Woman':'여자';
+ if (speaker==='man') return locale==='en'?'Man':'남자';
+ return speaker;
+}
 function visibleQuestionText(q){return [q.passage||'',q.prompt||'',...(q.dialogue||[]),q.targetWord||'',q.contextKo||'',q.contextEn||'',q.promptKo||'',q.promptEn||'',...(q.options||q.optionsKo||[]),...(q.optionsEn||[])].join('|').normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,'');}
 function exposureConflicts(selected,bank){const conflicts=[];for(const rule of bank.answerExposureRules||[])for(const target of selected.filter(q=>rule.targetIds.includes(q.id)))for(const source of selected){if(source.id===target.id)continue;const text=visibleQuestionText(source);for(const pattern of rule.patterns)if(text.includes(pattern.normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,'')))conflicts.push({source:source.id,target:target.id,pattern,reason:rule.reason});}return conflicts;}
 function compatible(selected,bank){
@@ -70,5 +112,5 @@ function createExam(bank,random=Math.random){
  return ordered.map(q=>{const indices=Array.from({length:optionsFor(q).length},(_,i)=>i);const fixed=q.shuffleOptions===false||['word_position','listening_judgment',...(bank.fixedOptionOrderTypes||[])].includes(q.type);const order=bank.shuffleOptions&&!fixed?shuffled(indices,random):indices;return {question:q,optionOrder:order,correctIndex:order.indexOf(q.answerIndex)};});
 }
 function grade(exam,answers,points){const rows=exam.map((item,i)=>({id:item.question.id,type:item.question.type,selectedIndex:Number.isInteger(answers[i])?answers[i]:null,correctIndex:item.correctIndex,correct:answers[i]===item.correctIndex}));return {score:rows.filter(r=>r.correct).length*points,correctCount:rows.filter(r=>r.correct).length,total:rows.length,rows};}
-root.MinssemLessonTest=Object.freeze({types,shuffled,validate,compatible,visibleQuestionText,exposureConflicts,duplicateCost,createExam,grade,optionsFor,audioLines});
+root.MinssemLessonTest=Object.freeze({types,shuffled,validate,compatible,visibleQuestionText,exposureConflicts,duplicateCost,createExam,grade,optionsFor,audioLines,recordedQuestion,speakerName});
 })(window);

@@ -9,7 +9,9 @@ function create({speak,stop,setTimer=setTimeout,clearTimer=clearTimeout,gap=450,
   function next(i){if(run!==token)return;if(i===lines.length){busy=false;onSpeaker(null);onChange();return;}
    const speaker=lines[i].speaker||'';onSpeaker(speaker||null);
    let settled=false;const finish=ok=>{if(run!==token||settled)return;settled=true;clearTimer(watchdog);if(!ok){busy=false;stop();onSpeaker(null);onChange();onError();return;}timer=setTimer(()=>next(i+1),i+1<lines.length?gap:0);};
-   watchdog=setTimer(()=>finish(false),45000);speak((speaker?speaker+'。':'')+lines[i].text,note,finish);
+   watchdog=setTimer(()=>finish(false),45000);
+   const label = speaker==='woman'?'女':speaker==='man'?'男':speaker;
+   speak((label?label+'。':'')+lines[i].text,note,finish,{recording:lines[i].recording,assessment:true});
   }
   next(0);return true;
  }
