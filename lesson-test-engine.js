@@ -8,7 +8,7 @@ const types=Object.freeze({
  word_position:{id:'04',zh:'词语位置选择',ko:'단어 삽입 위치 선택',en:'Word position',implemented:true},
  dialogue_completion:{id:'05',zh:'对话补全',ko:'대화 완성',en:'Complete the dialogue',implemented:true},
  situational_choice:{id:'06',zh:'情景选择',ko:'상황에 맞는 표현 선택',en:'Choose an expression',implemented:true},
- reading_comprehension:{id:'07',zh:'短文理解',ko:'짧은 글 독해',en:'Reading comprehension'},
+ reading_comprehension:{id:'07',zh:'短文理解',ko:'짧은 글 독해',en:'Reading Comprehension',implemented:true},
  main_idea:{id:'08',zh:'主旨选择',ko:'중심 내용 선택',en:'Main idea'},
  inference:{id:'09',zh:'推断理解',ko:'추론 이해',en:'Inference'},
  listening_judgment:{id:'10',zh:'听力判断',ko:'듣기 내용 일치 판단',en:'Listening judgment',implemented:true,audio:true},
@@ -27,6 +27,7 @@ function validate(bank){
   if(!ko||!en||ko.length<2||ko.length!==en.length||new Set(ko).size!==ko.length||new Set(en).size!==en.length||!Number.isInteger(q.answerIndex)||q.answerIndex<0||q.answerIndex>=ko.length)throw Error('INVALID_OPTIONS');
   if(ko.some(x=>typeof x!=='string'||!x.trim())||en.some(x=>typeof x!=='string'||!x.trim()))throw Error('EMPTY_OPTIONS');
   if(!q.explanationKo||!q.explanationEn)throw Error('MISSING_REVIEW');
+  if(q.type==='reading_comprehension'&&(!q.passage?.trim()||!q.promptKo?.trim()||!q.promptEn?.trim()||!q.optionsKo||!q.optionsEn))throw Error('INVALID_READING');
   if(q.type==='word_position'&&(!q.targetWord||!q.options||q.options.length<2||q.options.length>4||JSON.stringify(q.options)!==JSON.stringify(['①','②','③','④'].slice(0,q.options.length))))throw Error('INVALID_WORD_POSITION');
   if(q.type==='listening_judgment'&&JSON.stringify(q.options)!==JSON.stringify(['正确','错误']))throw Error('JUDGMENT_ORDER');
   if(types[q.type].audio&&!audioLines(q).length)throw Error('MISSING_AUDIO');
@@ -44,12 +45,12 @@ function validate(bank){
  return true;
 }
 function audioLines(q){return q.audioDialogue?.map(x=>({speaker:x.speaker,text:x.text}))|| (q.audioText?[{speaker:'',text:q.audioText}]:[]);}
-function visibleQuestionText(q){return [q.prompt||'',...(q.dialogue||[]),q.targetWord||'',q.contextKo||'',q.contextEn||'',q.promptKo||'',q.promptEn||'',...(q.options||q.optionsKo||[]),...(q.optionsEn||[])].join('|').normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,'');}
+function visibleQuestionText(q){return [q.passage||'',q.prompt||'',...(q.dialogue||[]),q.targetWord||'',q.contextKo||'',q.contextEn||'',q.promptKo||'',q.promptEn||'',...(q.options||q.optionsKo||[]),...(q.optionsEn||[])].join('|').normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,'');}
 function exposureConflicts(selected,bank){const conflicts=[];for(const rule of bank.answerExposureRules||[])for(const target of selected.filter(q=>rule.targetIds.includes(q.id)))for(const source of selected){if(source.id===target.id)continue;const text=visibleQuestionText(source);for(const pattern of rule.patterns)if(text.includes(pattern.normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,'')))conflicts.push({source:source.id,target:target.id,pattern,reason:rule.reason});}return conflicts;}
 function compatible(selected,bank){
  const ids=new Set(selected.map(q=>q.id));
  if(ids.size!==selected.length)return false;
- const signatures=selected.map(q=>[q.prompt||'',...(q.dialogue||[]),q.promptKo||'',...audioLines(q).map(x=>x.text)].join('|').normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,''));
+ const signatures=selected.map(q=>[q.passage||'',q.prompt||'',...(q.dialogue||[]),q.promptKo||'',...audioLines(q).map(x=>x.text)].join('|').normalize('NFKC').replace(/[\s\p{Punctuation}]/gu,''));
  if(new Set(signatures).size!==signatures.length)return false;
  return (bank.similarityRules||[]).every(r=>r.questionIds.filter(id=>ids.has(id)).length<=r.max)&&exposureConflicts(selected,bank).length===0;
 }

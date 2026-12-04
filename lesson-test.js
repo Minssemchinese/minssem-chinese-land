@@ -16,7 +16,7 @@ function typeLabel(type,locale=lang){return bank?.typeLabels?.[type]?.[locale]||
 // Retain cues where removing them admits another answer (recognition/identity,
 // negation, addressee, mutual recognition). Omit redundant translations/instructions.
 const redundantContextIds=new Set(['L01-005','L01-008','L01-013','L01-015','L01-017','L02-005','L02-006','L02-008','L02-009','L02-010','L02-011','L02-012','L02-013','L02-014','L02-015','L02-016','L02-017']);
-function contextCopy(q){return redundantContextIds.has(q.id)?'':q[lang==='en'?'contextEn':'contextKo'];}
+function contextCopy(q){if(q.type==='reading_comprehension')return '';return q.contextStyle==='hint'?q[lang==='en'?'contextEn':'contextKo']:redundantContextIds.has(q.id)?'':q[lang==='en'?'contextEn':'contextKo'];}
 function displayOptions(q){return q.type==='listening_judgment'?['O','X']:E.optionsFor(q,lang);}
 function setContext(q,parent){const copy=contextCopy(q);parent.replaceChildren();parent.hidden=!copy;parent.classList.toggle('test-context-hint',!!copy&&q.contextStyle==='hint');if(!copy)return;if(q.contextStyle==='hint'){parent.append(node('span','test-context-label',tr('뜻 힌트','Meaning cue')),node('span','test-context-text',copy));}else parent.textContent=copy;}
 
@@ -24,13 +24,13 @@ function countAnswered(){return answers.filter(Number.isInteger).length;}
 function stopAudio(){audio?.cancel();reviewAudio?.cancel();}
 function labels(){document.documentElement.lang=lang;document.title=(showPreview()?tr('Lesson Test 미리보기','Lesson Test Preview'):'Lesson Test')+' | 민쌤중국어';$('testLanguage').value=lang;
  if(phase==='denied')say('testStatus','로그인 후 학습 권한이 있는 급수에서 이용해 주세요.','Please sign in and use an assigned course.');
- if(phase==='error')say('testStatus','시험 자료를 불러오지 못했습니다. 학생용과 관리자 미리보기는 HSK 1급 1·2과를 이용할 수 있습니다. 권한과 연결 상태를 확인해 주세요.','Unable to load the test. Students and administrators can use HSK 1, Lessons 1 and 2. Check your access and connection.');
+ if(phase==='error')say('testStatus','시험 자료를 불러오지 못했습니다. 학생용은 HSK 1급 1·2과, 관리자 미리보기는 1~5과를 이용할 수 있습니다. 권한과 연결 상태를 확인해 주세요.','Unable to load the test. Students can use HSK 1, Lessons 1–2; administrators can preview Lessons 1–5. Check your access and connection.');
  $('back').href=showPreview()?'admin.html':'lesson.html?course='+course+'&lesson='+lesson;say('back',showPreview()?'← 학생 관리':'← 레슨으로',showPreview()?'← Student management':'← Back to lesson');say('testTitle',showPreview()?'Lesson Test 미리보기':'Lesson Test',showPreview()?'Lesson Test Preview':'Lesson Test');document.querySelector('.test-eyebrow').textContent=showPreview()?'LESSON TEST · ADMIN PREVIEW':'LESSON TEST · HSK 1';
  $('testSubtitle').textContent=bank?`HSK 1 · ${tr('제'+lesson+'과','Lesson '+lesson)} · ${window.minssemLessonName(course,lesson,lang)||bank.title}`:'';
  $('testNotice').hidden=!bank;say('testNotice',isTest?'관리자 계정으로 응시합니다. 학생 성적과 별에는 반영되지 않습니다.':'정식 레슨 테스트입니다. 제출한 답과 점수는 저장되며 최고 별에 따라 진도에 반영됩니다.',isTest?'Administrator test · Official student scores and stars are not affected.':'Your answers and score will be saved. Your best stars count toward learning progress.');
 }
 function intro(){document.body.classList.remove('is-testing');$('testHistory').hidden=false;phase='intro';$('testIntro').hidden=false;$('testPlay').hidden=true;$('testResult').hidden=true;
- say('introTitle',lesson===2?'서로를 소개하는 말을 익혔나요?':'인사말을 얼마나 익혔는지 확인해 볼까요?',lesson===2?'Ready to introduce yourself?':'Ready to check your greetings?');
+ const introTitles={1:['인사말을 상황에 맞게 사용할 수 있나요?','Ready to use greetings in context?'],2:['이름과 관계를 자연스럽게 소개할 수 있나요?','Ready to introduce names and connections?'],3:['국적과 주변 사람을 소개할 수 있나요?','Ready to introduce nationality and people?'],4:['가족과 수량, 나이를 말할 수 있나요?','Ready to talk about family, quantity and age?'],5:['날짜와 할 수 있는 일을 이야기해 볼까요?','Ready to talk about dates and what you can do?']};say('introTitle',...(introTitles[lesson]||introTitles[1]));
  say('introCopy',bank.selectionMode==='one_per_slot'?`${bank.bankSize}문제 중 각 평가 항목에서 한 문제씩 골라 ${bank.questionCount}문제를 출제합니다. 문항당 5점, 총 100점입니다.`:`${bank.bankSize||32}문제 중 유형별로 ${bank.questionCount}문제를 골라 출제합니다. 문항당 5점, 총 100점입니다.`,bank.selectionMode==='one_per_slot'?`${bank.questionCount} questions are drawn from a bank of ${bank.bankSize}, one per assessment item. Each question is worth 5 points, for a total of 100.`:`${bank.questionCount} questions are drawn by type from a bank of ${bank.bankSize||32}. Each question is worth 5 points, for a total of 100.`);
  $('testRules').replaceChildren();for(const pair of [
  ['보기 하나를 선택하세요. 제출 전에는 이전 문제로 돌아가 답을 바꿀 수 있습니다.','Choose one answer. You may revisit questions and change answers before submitting.'],
@@ -39,7 +39,7 @@ function intro(){document.body.classList.remove('is-testing');$('testHistory').h
  isTest?['관리자 미리보기 점수는 학생 성적·별·진도에 반영되지 않습니다.','Administrator preview scores do not affect student records, stars or progress.']:['60점부터 별 1개, 80점부터 2개, 90점부터 3개를 받아요. 최고 별은 유지됩니다.','Earn 1 star at 60, 2 at 80, and 3 at 90 points. Your best stars are preserved.'],
  ['중국어 음성을 지원하는 브라우저에서 소리를 확인한 뒤 시작하세요.','Use a browser with a Chinese speech voice and check your device volume.'],
  ['시험은 시작 후 60분 안에 제출하세요. 새로고침하면 진행 중인 답안은 사라집니다.','Submit within 60 minutes of starting. Refreshing clears your unfinished answers.']])$('testRules').append(node('li','',tr(...pair)));
- $('distribution').replaceChildren();for(const [type,n]of Object.entries(bank.distribution).sort(([a],[b])=>E.types[a].id.localeCompare(E.types[b].id))){const cell=node('div');cell.append(node('strong','',typeLabel(type)),node('span','',`${n}${tr('문제',' questions')}`));$('distribution').append(cell);}
+ $('distribution').replaceChildren();for(const [type,n]of Object.entries(bank.distribution).sort(([a],[b])=>E.types[a].id.localeCompare(E.types[b].id))){const cell=node('div');cell.append(node('strong','',typeLabel(type)),node('span','',`${n}${tr('문제',n===1?' question':' questions')}`));$('distribution').append(cell);}
  say('startTest',showPreview()?'시험 미리보기 시작':'레슨 테스트 시작',showPreview()?'Start test preview':'Start Lesson Test');$('startTest').disabled=starting;
 }
 function renderAudio(){if(!exam.length)return;const q=exam[current].question,used=audio?.count(q.id)||0;
@@ -47,7 +47,7 @@ function renderAudio(){if(!exam.length)return;const q=exam[current].question,use
  $('audioArea').hidden=!E.types[q.type].audio;$('playAudio').disabled=!!audio?.isBusy()||used>=bank.maxAudioPlays;
  say('audioLabel','대화·발음 듣기','Play audio');$('audioCount').textContent=`${used} / ${bank.maxAudioPlays}${tr('회 사용',' plays used')}`;
 }
-function questionText(q,parent){parent.replaceChildren();if(q.prompt){parent.lang='zh-CN';parent.textContent=(q.type==='word_position'?tr('넣을 단어: ','Word to insert: ')+q.targetWord+'\n':'')+q.prompt;}else if(q.dialogue){parent.lang='zh-CN';parent.textContent=q.dialogue.join('\n');}else{parent.lang=lang;parent.textContent=q[lang==='en'?'promptEn':'promptKo']||'';}}
+function questionText(q,parent){parent.replaceChildren();if(q.type==='reading_comprehension'){parent.lang=lang;const passage=node('div','test-reading-passage',q.passage);passage.lang='zh-CN';parent.append(passage,node('p','test-reading-question',q[lang==='en'?'promptEn':'promptKo']));return;}if(q.prompt){parent.lang='zh-CN';parent.textContent=(q.type==='word_position'?tr('넣을 단어: ','Word to insert: ')+q.targetWord+'\n':'')+q.prompt;}else if(q.dialogue){parent.lang='zh-CN';parent.textContent=q.dialogue.join('\n');}else{parent.lang=lang;parent.textContent=q[lang==='en'?'promptEn':'promptKo']||'';}}
 function speakerStatus(speaker){$('speakerStatus').hidden=!speaker;$('speakerStatus').textContent=speaker?tr('현재 화자 '+speaker, 'Speaker '+speaker):'';}
 function question(focus=false){
  document.body.classList.add('is-testing');$('testHistory').hidden=true;say('testNotice',isTest?'관리자 테스트 · 학생 성적에 반영되지 않습니다.':'정식 테스트 · 제출 후 점수와 별이 저장됩니다.',isTest?'Administrator test · Student records are not affected.':'Official test · Scores and stars are saved on submission.');
