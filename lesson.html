@@ -1551,7 +1551,7 @@ function updateStageStars() {
   // HSK1 Lesson 1 uses formal server-graded assessment; other tests remain closed.
   // Legacy local game stars must not be displayed as assessment rewards.
   const n=getBestStars(); el("stageBestStars").textContent = "★".repeat(n)+"☆".repeat(3-n);
-  const badge=el("stageCompletedBadge"); badge.textContent=n?"학습 완료":COURSE==='hsk1'&&lessonNumber===1?"응시 가능":"준비 중";badge.dataset.menuEn=n?"Completed":COURSE==='hsk1'&&lessonNumber===1?"Available":"Coming Soon";if(localStorage.getItem("minssem-language")==="en")badge.textContent=badge.dataset.menuEn;
+  const badge=el("stageCompletedBadge"); badge.textContent=n?"학습 완료":COURSE==='hsk1'&&[1,2].includes(lessonNumber)?"응시 가능":"준비 중";badge.dataset.menuEn=n?"Completed":COURSE==='hsk1'&&[1,2].includes(lessonNumber)?"Available":"Coming Soon";if(localStorage.getItem("minssem-language")==="en")badge.textContent=badge.dataset.menuEn;
   el("stageCompletedBadge").hidden = false;
 }
 
@@ -2735,13 +2735,13 @@ async function initializeLesson() {
       return;
   }
 
-  if(COURSE==='hsk1'&&lessonNumber===1){
+  if(COURSE==='hsk1'&&[1,2].includes(lessonNumber)){
     const testButton=el('chooseAssessmentBtn');testButton.disabled=false;testButton.classList.remove('stage-choice-pending');
     testButton.querySelector('.stage-choice-title').textContent='Lesson Test';testButton.querySelector('.stage-choice-title').dataset.menuEn='Lesson Test';
     const desc=testButton.querySelector('.stage-choice-description');desc.textContent='20문제 · 100점 · 정식 평가';desc.dataset.menuEn='20 questions · 100 points · Official test';
     if(localStorage.getItem('minssem-language')==='en')desc.textContent=desc.dataset.menuEn;
     testButton.querySelector('.stage-choice-arrow').innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-    testButton.onclick=()=>location.href='lesson-test.html?course=hsk1&lesson=1';
+    testButton.onclick=()=>location.href='lesson-test.html?course=hsk1&lesson='+lessonNumber;
     document.querySelector('.stage-best').classList.remove('assessment-pending');
     const badge=el('stageCompletedBadge');badge.textContent=getBestStars()>0?'학습 완료':'응시 가능';badge.dataset.menuEn=getBestStars()>0?'Completed':'Available';if(localStorage.getItem('minssem-language')==='en')badge.textContent=badge.dataset.menuEn;
   }

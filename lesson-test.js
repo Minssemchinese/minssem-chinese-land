@@ -15,7 +15,7 @@ function typeLabel(type,locale=lang){return bank?.typeLabels?.[type]?.[locale]||
 // Presentation-only cleanup: preserve stored questions, option indexes and historical scores.
 // Retain cues where removing them admits another answer (recognition/identity,
 // negation, addressee, mutual recognition). Omit redundant translations/instructions.
-const redundantContextIds=new Set(['L01-005','L01-008','L01-013','L01-015','L01-017','L02-005','L02-006','L02-008','L02-009','L02-011','L02-012','L02-013','L02-014','L02-015','L02-016','L02-017']);
+const redundantContextIds=new Set(['L01-005','L01-008','L01-013','L01-015','L01-017','L02-005','L02-006','L02-008','L02-009','L02-010','L02-011','L02-012','L02-013','L02-014','L02-015','L02-016','L02-017']);
 function contextCopy(q){return redundantContextIds.has(q.id)?'':q[lang==='en'?'contextEn':'contextKo'];}
 function displayOptions(q){return q.type==='listening_judgment'?['O','X']:E.optionsFor(q,lang);}
 function setContext(q,parent){const copy=contextCopy(q);parent.replaceChildren();parent.hidden=!copy;parent.classList.toggle('test-context-hint',!!copy&&q.contextStyle==='hint');if(!copy)return;if(q.contextStyle==='hint'){parent.append(node('span','test-context-label',tr('뜻 힌트','Meaning cue')),node('span','test-context-text',copy));}else parent.textContent=copy;}
@@ -24,7 +24,7 @@ function countAnswered(){return answers.filter(Number.isInteger).length;}
 function stopAudio(){audio?.cancel();reviewAudio?.cancel();}
 function labels(){document.documentElement.lang=lang;document.title=(showPreview()?tr('Lesson Test 미리보기','Lesson Test Preview'):'Lesson Test')+' | 민쌤중국어';$('testLanguage').value=lang;
  if(phase==='denied')say('testStatus','로그인 후 학습 권한이 있는 급수에서 이용해 주세요.','Please sign in and use an assigned course.');
- if(phase==='error')say('testStatus','시험 자료를 불러오지 못했습니다. 학생용은 HSK 1급 1과, 관리자 미리보기는 1·2과를 이용할 수 있습니다. 권한과 연결 상태를 확인해 주세요.','Unable to load the test. Students can take HSK 1, Lesson 1; administrators can preview Lessons 1 and 2. Check your access and connection.');
+ if(phase==='error')say('testStatus','시험 자료를 불러오지 못했습니다. 학생용과 관리자 미리보기는 HSK 1급 1·2과를 이용할 수 있습니다. 권한과 연결 상태를 확인해 주세요.','Unable to load the test. Students and administrators can use HSK 1, Lessons 1 and 2. Check your access and connection.');
  $('back').href=showPreview()?'admin.html':'lesson.html?course='+course+'&lesson='+lesson;say('back',showPreview()?'← 학생 관리':'← 레슨으로',showPreview()?'← Student management':'← Back to lesson');say('testTitle',showPreview()?'Lesson Test 미리보기':'Lesson Test',showPreview()?'Lesson Test Preview':'Lesson Test');document.querySelector('.test-eyebrow').textContent=showPreview()?'LESSON TEST · ADMIN PREVIEW':'LESSON TEST · HSK 1';
  $('testSubtitle').textContent=bank?`HSK 1 · ${tr('제'+lesson+'과','Lesson '+lesson)} · ${window.minssemLessonName(course,lesson,lang)||bank.title}`:'';
  $('testNotice').hidden=!bank;say('testNotice',isTest?'관리자 계정으로 응시합니다. 학생 성적과 별에는 반영되지 않습니다.':'정식 레슨 테스트입니다. 제출한 답과 점수는 저장되며 최고 별에 따라 진도에 반영됩니다.',isTest?'Administrator test · Official student scores and stars are not affected.':'Your answers and score will be saved. Your best stars count toward learning progress.');
