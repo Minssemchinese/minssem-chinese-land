@@ -27,17 +27,21 @@
   },
   "schemaVersion": 1,
   "bankId": "hsk1-lesson-02",
-  "revision": "v4-communication-reviewed",
+  "revision": "five-lesson-reviewed-v1",
   "adminPreviewOnly": false,
   "bankSize": 32,
   "registrationStatus": "reviewed",
   "shuffleQuestionsWithinType": false,
-  "policyVersion": 2,
+  "policyVersion": 3,
   "typeLabels": {
     "situational_choice": {
       "ko": "상황과 표현 연결",
       "en": "Match situations and expressions"
     }
+  },
+  "sourceReference": {
+    "file": "HSK3.0 1级教材.pdf",
+    "printedPages": "5–9"
   },
   "questions": [],
   "serverManaged": true

@@ -3,26 +3,40 @@
   "lesson": 1,
   "title": "AI小语，你好！",
   "testType": "lesson",
+  "version": 4,
+  "schemaVersion": 1,
+  "bankId": "hsk1-lesson-01",
+  "revision": "five-lesson-reviewed-v1",
   "questionCount": 20,
   "totalScore": 100,
   "pointsPerQuestion": 5,
   "speechRate": 0.82,
   "maxAudioPlays": 2,
-  "shuffleQuestionsWithinType": true,
   "shuffleOptions": true,
+  "fixedOptionOrderTypes": [
+    "word_position",
+    "listening_judgment"
+  ],
+  "selectionMode": "one_per_slot",
   "showAnswersAfterSubmission": true,
-  "distribution": {
-    "sentence_fill": 4,
-    "dialogue_fill": 4,
-    "dialogue_completion": 3,
-    "situational_choice": 3,
-    "listening_judgment": 3,
-    "listening_comprehension": 3
-  },
-  "schemaVersion": 1,
-  "bankId": "hsk1-lesson-01",
-  "revision": "admin-preview-1",
   "adminPreviewOnly": false,
-  "serverManaged": true,
-  "questions": []
+  "policyVersion": 3,
+  "bankSize": 30,
+  "registrationStatus": "reviewed",
+  "sourceReference": {
+    "file": "HSK3.0 1级教材.pdf",
+    "printedPages": "1–4"
+  },
+  "distribution": {
+    "sentence_fill": 2,
+    "word_position": 1,
+    "dialogue_fill": 2,
+    "dialogue_completion": 1,
+    "situational_choice": 3,
+    "reading_comprehension": 1,
+    "listening_judgment": 5,
+    "listening_comprehension": 5
+  },
+  "questions": [],
+  "serverManaged": true
 }

@@ -1,0 +1,43 @@
+{
+  "level": 1,
+  "lesson": 3,
+  "title": "我是中国人",
+  "testType": "lesson",
+  "version": 4,
+  "questionCount": 20,
+  "totalScore": 100,
+  "pointsPerQuestion": 5,
+  "speechRate": 0.82,
+  "maxAudioPlays": 2,
+  "shuffleOptions": true,
+  "shuffleQuestionsWithinType": false,
+  "fixedOptionOrderTypes": [
+    "word_position",
+    "listening_judgment"
+  ],
+  "selectionMode": "one_per_slot",
+  "showAnswersAfterSubmission": true,
+  "distribution": {
+    "sentence_fill": 4,
+    "dialogue_fill": 3,
+    "word_position": 2,
+    "dialogue_completion": 2,
+    "situational_choice": 2,
+    "reading_comprehension": 2,
+    "listening_judgment": 2,
+    "listening_comprehension": 3
+  },
+  "schemaVersion": 1,
+  "bankId": "hsk1-lesson-03",
+  "revision": "five-lesson-reviewed-v1",
+  "adminPreviewOnly": true,
+  "bankSize": 30,
+  "registrationStatus": "reviewed",
+  "policyVersion": 3,
+  "sourceReference": {
+    "file": "HSK3.0 1级教材.pdf",
+    "printedPages": "10–17"
+  },
+  "questions": [],
+  "serverManaged": true
+}

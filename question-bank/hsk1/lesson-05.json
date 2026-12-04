@@ -1,0 +1,42 @@
+{
+  "level": 1,
+  "lesson": 5,
+  "title": "今天我休息",
+  "testType": "lesson",
+  "version": 4,
+  "schemaVersion": 1,
+  "bankId": "hsk1-lesson-05",
+  "revision": "five-lesson-reviewed-v1",
+  "questionCount": 20,
+  "totalScore": 100,
+  "pointsPerQuestion": 5,
+  "speechRate": 0.82,
+  "maxAudioPlays": 2,
+  "shuffleOptions": true,
+  "fixedOptionOrderTypes": [
+    "word_position",
+    "listening_judgment"
+  ],
+  "selectionMode": "one_per_slot",
+  "showAnswersAfterSubmission": true,
+  "adminPreviewOnly": true,
+  "policyVersion": 3,
+  "bankSize": 30,
+  "registrationStatus": "reviewed",
+  "sourceReference": {
+    "file": "HSK3.0 1级教材.pdf",
+    "printedPages": "27–34"
+  },
+  "distribution": {
+    "sentence_fill": 4,
+    "dialogue_fill": 3,
+    "word_position": 2,
+    "dialogue_completion": 2,
+    "situational_choice": 2,
+    "reading_comprehension": 2,
+    "listening_judgment": 2,
+    "listening_comprehension": 3
+  },
+  "questions": [],
+  "serverManaged": true
+}
