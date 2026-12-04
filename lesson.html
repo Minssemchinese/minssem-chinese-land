@@ -1419,6 +1419,7 @@ function currentMeaning(word) {
 
 
 const COURSE = window.MinssemCourse.id;
+const WORD_QUIZ_LIMIT = COURSE === 'hsk79' ? 25 : 15;
 const COURSE_LEVEL = window.MinssemCourse.level;
 const TOTAL_LESSONS = window.MinssemCourse.lessonCount;
 const MAX_STARS = 3;
@@ -2011,7 +2012,7 @@ function createQuizQuestions() {
     });
   });
 
-  return shuffle(questions).slice(0, 15);
+  return shuffle(questions).slice(0, WORD_QUIZ_LIMIT);
 }
 
 function createQuizOptions(question) {
@@ -2672,7 +2673,7 @@ function retryWrongWords() {
         word
       }
     ])
-  ).slice(0, 15);
+  ).slice(0, WORD_QUIZ_LIMIT);
 
   beginTracking("review");
   // 오답 재시험은 연습 모드로 진행
@@ -2765,10 +2766,10 @@ initializeLesson();
 <script src="game-ui.js?v=quiz-restore-1"></script>
 <script src="badge-alerts.js?v=0343d"></script>
 <script src="learning-navigation.js?v=ux-2"></script>
-<script src="game-records.js?v=quiz-restore-1"></script>
+<script src="game-records.js?v=hsk79-vocab25-expr15-1"></script>
 <script src="game-review.js?v=consistent-2"></script>
 <script src="word-match.js?v=quiz-restore-1"></script>
-<script src="listening-quiz.js?v=quiz-restore-1"></script>
+<script src="listening-quiz.js?v=hsk79-vocab25-expr15-1"></script>
 <script src="character-builder.js?v=quiz-restore-1"></script>
 <script src="i18n.js?v=friendly-all-1"></script>
 </body>
