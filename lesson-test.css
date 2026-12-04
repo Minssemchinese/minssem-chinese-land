@@ -46,3 +46,5 @@
 #questionContext.test-context-hint,.test-review-card .test-context-hint{display:grid;gap:5px;padding:14px 18px;margin:0;border-left:3px solid #73a68e;border-radius:0 10px 10px 0;background:#edf5f0;color:#294c3d;font-size:22px;line-height:1.65;font-weight:650;word-break:keep-all;overflow-wrap:break-word}
 .test-context-label{font-size:12px;line-height:1.5;font-weight:600;color:#5e7e6c}.test-context-text{display:block}
 @media(max-width:600px){#questionContext.test-context-hint,.test-review-card .test-context-hint{padding:12px 14px;font-size:19px;line-height:1.65}}
+
+.test-option-judgment{justify-content:center}.test-judgment-symbol{font-size:30px;font-weight:650;line-height:1.3}
