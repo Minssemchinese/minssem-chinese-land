@@ -247,72 +247,48 @@
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1"><style>header .header-right,header .auth-area{gap:12px!important}header .auth-area .auth-link,header .auth-area .auth-name{min-width:0!important;width:auto!important;padding-inline:4px!important;white-space:nowrap} @media(max-width:600px){header .header-right,header .auth-area{gap:8px!important}}</style>
 <style>
 .home-main {
-  max-width: 1160px;
-  padding: clamp(28px, 5vw, 64px) 24px 56px;
-}
-.home-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: 12px;
-  padding: clamp(30px, 5.4vw, 72px);
-  border: 1px solid #d5e4d9;
-  border-radius: 28px;
-  background: linear-gradient(122deg, #f4f8ef 8%, #e5f0e7 100%);
+  max-width: 1000px;
+  padding: clamp(32px, 5vw, 62px) 24px 44px;
 }
 .home-hero #heroTitle {
   margin: 0;
-  font-size: clamp(34px, 5vw, 62px);
-  letter-spacing: -.065em;
-  line-height: 1.14;
+  min-height: 0;
+  font-size: clamp(29px, 4.2vw, 48px);
+  letter-spacing: -.05em;
+  line-height: 1.2;
 }
-.home-hero .intro {
-  margin: 19px 0 22px;
-  max-width: 34ch;
-  font-size: clamp(15px, 1.5vw, 17px);
+.home-hero #heroIntro {
+  margin: 12px 0 0;
+  max-width: 52ch;
+  min-height: 0;
   color: #4b6558;
-  line-height: 1.75;
+  font-size: clamp(14px, 1.6vw, 16px);
+  line-height: 1.65;
   word-break: keep-all;
 }
-.home-hero-art { width: 100%; display: block; }
-.home-hero-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 46px;
-  padding: 10px 15px;
-  border-radius: 10px;
-  background: #31654f;
-  color: #fff;
-  text-decoration: none;
-  font-weight: 650;
-  font-size: 14px;
-}
-.home-hero-link:hover { background: #244e3e; }
-.home-hero-link svg {
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-#courses .section-title { margin: clamp(28px, 5vw, 51px) 0 13px; }
+#courses .section-title { margin: clamp(25px, 4vw, 40px) 0 12px; font-size: 19px; }
 #courses .courses { margin: 0; gap: 16px; }
 #courses .home-course {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  min-height: 200px;
-  padding: clamp(20px, 3vw, 29px);
+  min-height: 163px;
+  padding: clamp(17px, 2.4vw, 24px);
 }
 #courses .home-course:focus-within { outline: 2px solid #6b9c83; outline-offset: 3px; }
-#courses .home-course .course-icon { margin: 0 0 14px; }
-#courses .home-course-advanced .course-icon.ui-tone { --icon-bg: #ecebf3 !important; --icon-fg: #605e85 !important; }
+#courses .home-course .course-icon {
+  width: 36px !important;
+  height: 36px !important;
+  min-width: 36px !important;
+  min-height: 36px !important;
+  flex-basis: 36px !important;
+  margin: 0 0 10px;
+}
+#courses .home-course .course-icon .ui-icon { width: 19px; height: 19px; }
+#courses .home-course .course-icon.ui-tone { background: #edf3ef !important; color: #3d6653 !important; }
 #courses .home-course h3 { margin: 0 0 6px; font-size: clamp(19px, 2.4vw, 23px); }
-#courses .home-course p { margin: 0 0 8px; color: #556b60; }
+#courses .home-course p { margin: 0 0 8px; min-height: 0; color: #556b60; }
 #courses .home-course .course-link {
   display: inline-flex;
   align-items: center;
@@ -336,10 +312,6 @@
 .home-upcoming ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
 @media (max-width: 700px) {
   .home-main { padding: 24px 18px 34px; }
-  .home-hero { grid-template-columns: 1fr; gap: 2px; padding: 23px 22px 10px; border-radius: 20px; }
-  .home-hero #heroTitle { font-size: clamp(28px, 8vw, 44px); }
-  .home-hero .intro { margin: 12px 0 15px; }
-  .home-hero-art { max-width: 260px; justify-self: center; }
   #courses .home-course { min-height: 0; }
 }
 </style>
@@ -373,36 +345,8 @@
 <main class="home-main">
 
   <section class="home-hero" aria-labelledby="heroTitle">
-    <div class="home-hero-copy">
-      <h1 id="heroTitle">중국어 어휘를<br>차근차근 넓혀요.</h1>
-      <p class="intro" id="heroIntro">급수와 레슨을 고르고, 단어의 뜻과 발음을 익혀 보세요. 퀴즈로 배운 내용을 확인할 수 있어요.</p>
-      <a class="home-hero-link" href="#courses">
-        <span id="heroAction">학습 코스 보기</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-5-5 5 5 5-5"/></svg>
-      </a>
-    </div>
-    <svg class="home-hero-art" viewBox="0 0 440 336" aria-hidden="true" focusable="false">
-      <circle cx="244" cy="169" r="130" fill="#ffffff" fill-opacity=".38"/>
-      <circle cx="244" cy="169" r="118" fill="none" stroke="#98b7a5" stroke-opacity=".56" stroke-dasharray="2 7"/>
-      <path d="M25 248C93 248 89 301 156 291S255 231 316 251s81-11 106-48" fill="none" stroke="#8ead9a" stroke-width="1.5" stroke-dasharray="4 7" stroke-linecap="round"/>
-      <g transform="rotate(-10 174 176)">
-        <rect x="96" y="83" width="172" height="190" rx="19" fill="#204d3d" fill-opacity=".09"/>
-        <rect x="91" y="76" width="172" height="190" rx="19" fill="#f8fbf6" stroke="#c8dacb"/>
-        <path d="M111 98h132M111 236h132" stroke="#e2ece1"/>
-        <path d="M114 229c23-20 27-48 29-71m0 29c-8-16-25-21-36-22 4 15 15 25 36 25m-3 13c8-17 23-25 40-28-6 16-20 26-40 28" fill="none" stroke="#87a894" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-      </g>
-      <g transform="rotate(8 274 164)">
-        <rect x="199" y="82" width="166" height="182" rx="18" fill="#204d3d" fill-opacity=".13"/>
-        <rect x="194" y="75" width="166" height="182" rx="18" fill="#fffefb" stroke="#c7dacd"/>
-        <rect x="216" y="93" width="122" height="112" rx="12" fill="#eff5ee"/>
-        <path d="M227 149h100m-50-44v90" stroke="#c9dacc" stroke-dasharray="3 4"/>
-        <text x="277" y="159" text-anchor="middle" dominant-baseline="middle" fill="#305e4c" font-size="60" font-weight="600" lang="zh-CN">学</text>
-        <text x="277" y="233" text-anchor="middle" fill="#526f60" font-size="16" letter-spacing="2">xué</text>
-      </g>
-      <circle cx="84" cy="100" r="4" fill="#bd9255"/>
-      <circle cx="385" cy="231" r="4" fill="#87a894"/>
-      <path d="M370 42v26m-13-13h26" stroke="#ab8245" stroke-width="2" stroke-linecap="round"/>
-    </svg>
+    <h1 id="heroTitle">중국어 어휘 학습</h1>
+    <p class="intro" id="heroIntro">급수를 고르고 단어와 발음을 익힌 뒤, 퀴즈로 확인해 보세요.</p>
   </section>
 
   <section id="courses">
@@ -426,7 +370,7 @@
         </a>
       </div>
 
-      <div class="course home-course home-course-advanced">
+      <div class="course home-course">
         <div class="course-icon" aria-hidden="true">🏆</div>
         <h3 id="hsk79Title">HSK 7–9급</h3>
         <p id="hsk79Description">35개 주제로 배우는 고급 어휘와 성어·표현</p>
@@ -471,9 +415,8 @@
   const translations = {
     ko: {
       brand: "✦ 민쌤중국어 어휘랜드",
-      heroTitle: "중국어 어휘를<br>차근차근 넓혀요.",
-      heroIntro: "급수와 레슨을 고르고, 단어의 뜻과 발음을 익혀 보세요. 퀴즈로 배운 내용을 확인할 수 있어요.",
-      heroAction: "학습 코스 보기",
+      heroTitle: "중국어 어휘 학습",
+      heroIntro: "급수를 고르고 단어와 발음을 익힌 뒤, 퀴즈로 확인해 보세요.",
       courseTitle: "학습 코스 선택",
       hskDescription:
         "급수별·과별 단어 학습과 게임형 테스트",
@@ -492,9 +435,8 @@
 
     en: {
       brand: "✦ Min's Chinese Vocabulary Land",
-      heroTitle: "Build your Chinese<br>vocabulary.",
-      heroIntro: "Choose a level and lesson, learn each word’s meaning and pronunciation, then put it into practice with quizzes.",
-      heroAction: "Explore courses",
+      heroTitle: "Chinese vocabulary",
+      heroIntro: "Choose your level to learn words, listen to pronunciations, and practice with quizzes.",
       courseTitle: "Choose Your Learning Course",
       hskDescription:
         "Vocabulary lessons and game-based quizzes by HSK level and lesson",
@@ -541,7 +483,6 @@
     [
       "heroTitle",
       "heroIntro",
-      "heroAction",
       "courseTitle",
       "hskDescription",
       "startLink",
@@ -551,13 +492,7 @@
       "upcomingTitle",
       "footer"
     ].forEach(id => {
-      const element = document.getElementById(id);
-
-      if (id === "heroTitle") {
-        element.innerHTML = t(id);
-      } else {
-        element.textContent = t(id);
-      }
+      document.getElementById(id).textContent = t(id);
     });
 
     try {
