@@ -245,75 +245,13 @@
 <link rel="stylesheet" href="ui.css?v=new-students-1">
 <script defer src="icons.js?v=studio-polish-1"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1"><style>header .header-right,header .auth-area{gap:12px!important}header .auth-area .auth-link,header .auth-area .auth-name{min-width:0!important;width:auto!important;padding-inline:4px!important;white-space:nowrap} @media(max-width:600px){header .header-right,header .auth-area{gap:8px!important}}</style>
-<style>
-.home-main {
-  max-width: 1000px;
-  padding: clamp(32px, 5vw, 62px) 24px 44px;
-}
-.home-hero #heroTitle {
-  margin: 0;
-  min-height: 0;
-  font-size: clamp(29px, 4.2vw, 48px);
-  letter-spacing: -.05em;
-  line-height: 1.2;
-}
-.home-hero #heroIntro {
-  margin: 12px 0 0;
-  max-width: 52ch;
-  min-height: 0;
-  color: #4b6558;
-  font-size: clamp(14px, 1.6vw, 16px);
-  line-height: 1.65;
-  word-break: keep-all;
-}
-#courses .section-title { margin: clamp(25px, 4vw, 40px) 0 12px; font-size: 19px; }
-#courses .courses { margin: 0; gap: 16px; }
-#courses .home-course {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 163px;
-  padding: clamp(17px, 2.4vw, 24px);
-}
-#courses .home-course:focus-within { outline: 2px solid #6b9c83; outline-offset: 3px; }
-#courses .home-course .course-icon {
-  width: 36px !important;
-  height: 36px !important;
-  min-width: 36px !important;
-  min-height: 36px !important;
-  flex-basis: 36px !important;
-  margin: 0 0 10px;
-}
-#courses .home-course .course-icon .ui-icon { width: 19px; height: 19px; }
-#courses .home-course .course-icon.ui-tone { background: #edf3ef !important; color: #3d6653 !important; }
-#courses .home-course h3 { margin: 0 0 6px; font-size: clamp(19px, 2.4vw, 23px); }
-#courses .home-course p { margin: 0 0 8px; min-height: 0; color: #556b60; }
-#courses .home-course .course-link {
-  display: inline-flex;
-  align-items: center;
-  margin-top: auto;
-  min-height: 44px;
-  font-size: 14px;
-}
-#courses .home-course .course-link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
-.home-upcoming {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 20px;
-  margin-top: 20px;
-  padding: 13px 16px;
-  border-top: 1px solid #d9e4db;
-  color: #50685b;
-  font-size: 13px;
-}
-.home-upcoming h3 { margin: 0; font-size: inherit; }
-.home-upcoming ul { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; }
-@media (max-width: 700px) {
-  .home-main { padding: 24px 18px 34px; }
-  #courses .home-course { min-height: 0; }
-}
+<style id="course-spacing-update">
+#courses .courses > .course { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 28px; min-height: 240px; height: auto; gap: 0; }
+#courses .course .course-icon { margin: 0 0 20px; }
+#courses .course h3 { margin: 0 0 16px; }
+#courses .course p:not(.comingSoon) { margin: 0 0 24px; min-height: 0; }
+#courses .course .course-link, #courses .course #startLink, #courses .course .comingSoon { margin: auto 0 0; padding: 0; min-height: 0; line-height: 1.6; }
+@media (max-width: 700px) { #courses .courses > .course { min-height: 0; padding: 24px; } }
 </style>
 <style>
 @media(max-width:700px){body>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:12px 16px!important;padding:16px 20px!important}body>header>.brand{grid-column:1;grid-row:1;min-width:0;width:100%;max-width:none}body>header>.header-right{display:contents!important}body>header .language-select{grid-column:2;grid-row:1;min-height:44px;margin:0!important}body>header .auth-area{grid-column:1/-1;grid-row:2;display:flex;justify-content:flex-start;gap:8px 14px!important;border-top:1px solid #e4ece7;padding-top:10px}body>header .auth-area .auth-link{font-size:13px;min-height:44px;padding:6px 0!important}body>header .auth-area .auth-name{flex-basis:100%;font-size:13px;color:#60746b}body>header .brand-copy{min-width:0}body>header .brand-ko{white-space:nowrap}body>header .brand-en{font-size:9px;white-space:nowrap}}
@@ -342,11 +280,20 @@
   </div>
 </header>
 
-<main class="home-main">
+<main>
 
-  <section class="home-hero" aria-labelledby="heroTitle">
-    <h1 id="heroTitle">중국어 어휘 학습</h1>
-    <p class="intro" id="heroIntro">급수를 고르고 단어와 발음을 익힌 뒤, 퀴즈로 확인해 보세요.</p>
+  <section>
+    
+
+    <h1 id="heroTitle">
+      중국어 단어 공부,<br>
+      이제 모험처럼 즐겁게!
+    </h1>
+
+    <p class="intro" id="heroIntro">
+      단어를 배우고, 게임에 도전하고,<br>
+      별을 모아 새로운 스테이지를 열어보세요.
+    </p>
   </section>
 
   <section id="courses">
@@ -357,8 +304,8 @@
 
     <div class="courses">
 
-      <div class="course home-course">
-        <div class="course-icon" aria-hidden="true">📗</div>
+      <div class="course">
+        <div class="course-icon">📗</div>
         <h3>HSK 3.0</h3>
 
         <p id="hskDescription">
@@ -370,17 +317,39 @@
         </a>
       </div>
 
-      <div class="course home-course">
+      <div class="course">
         <div class="course-icon" aria-hidden="true">🏆</div>
         <h3 id="hsk79Title">HSK 7–9급</h3>
         <p id="hsk79Description">35개 주제로 배우는 고급 어휘와 성어·표현</p>
         <a href="hsk79.html" id="hsk79Link" class="course-link">코스 안내 보기</a>
       </div>
 
-    </div>
-    <div class="home-upcoming">
-      <h3 id="upcomingTitle">준비 중인 코스</h3>
-      <ul><li>IB Chinese B</li><li>AP Chinese</li></ul>
+      <div class="course disabled">
+        <div class="course-icon">🎓</div>
+        <h3>IB Chinese</h3>
+
+        <p id="ibDescription">
+          IB Chinese B 어휘 학습 코스
+        </p>
+
+        <p class="comingSoon">
+          추후 오픈
+        </p>
+      </div>
+
+      <div class="course disabled">
+        <div class="course-icon">🌏</div>
+        <h3>AP Chinese</h3>
+
+        <p id="apDescription">
+          AP Chinese 어휘 학습 코스
+        </p>
+
+        <p class="comingSoon">
+          추후 오픈
+        </p>
+      </div>
+
     </div>
   </section>
 
@@ -415,8 +384,10 @@
   const translations = {
     ko: {
       brand: "✦ 민쌤중국어 어휘랜드",
-      heroTitle: "중국어 어휘 학습",
-      heroIntro: "급수를 고르고 단어와 발음을 익힌 뒤, 퀴즈로 확인해 보세요.",
+      heroTitle:
+        "중국어 단어 공부,<br>이제 모험처럼 즐겁게!",
+      heroIntro:
+        "단어를 배우고, 게임에 도전하고,<br>별을 모아 새로운 스테이지를 열어보세요.",
       courseTitle: "학습 코스 선택",
       hskDescription:
         "급수별·과별 단어 학습과 게임형 테스트",
@@ -424,7 +395,9 @@
       hsk79Description: "35개 주제로 배우는 고급 어휘와 성어·표현",
       hsk79Link: "코스 안내 보기",
       startLink: "학습 시작하기 →",
-      upcomingTitle: "준비 중인 코스",
+      ibDescription: "IB Chinese B 어휘 학습 코스",
+      apDescription: "AP Chinese 어휘 학습 코스",
+      comingSoon: "추후 오픈",
       footer: "© 2026 민쌤중국어 어휘랜드",
       login: "로그인",
       logout: "로그아웃",
@@ -435,8 +408,10 @@
 
     en: {
       brand: "✦ Min's Chinese Vocabulary Land",
-      heroTitle: "Chinese vocabulary",
-      heroIntro: "Choose your level to learn words, listen to pronunciations, and practice with quizzes.",
+      heroTitle:
+        "Learning Chinese Vocabulary,<br>Now an Exciting Adventure!",
+      heroIntro:
+        "Learn new words, take on challenges,<br>collect stars, and unlock new stages.",
       courseTitle: "Choose Your Learning Course",
       hskDescription:
         "Vocabulary lessons and game-based quizzes by HSK level and lesson",
@@ -444,7 +419,11 @@
       hsk79Description: "Advanced vocabulary across 35 topics, plus idioms and expressions",
       hsk79Link: "Explore the Course",
       startLink: "Start Learning →",
-      upcomingTitle: "Upcoming courses",
+      ibDescription:
+        "Vocabulary learning course for IB Chinese B",
+      apDescription:
+        "Vocabulary learning course for AP Chinese",
+      comingSoon: "Coming Soon",
       footer: "© 2026 Min's Chinese Vocabulary Land",
       login: "Log In",
       logout: "Log Out",
@@ -489,11 +468,23 @@
       "hsk79Title",
       "hsk79Description",
       "hsk79Link",
-      "upcomingTitle",
+      "ibDescription",
+      "apDescription",
       "footer"
     ].forEach(id => {
-      document.getElementById(id).textContent = t(id);
+      const element = document.getElementById(id);
+
+      if (id === "heroTitle" || id === "heroIntro") {
+        element.innerHTML = t(id);
+      } else {
+        element.textContent = t(id);
+      }
     });
+
+    document.querySelectorAll(".comingSoon")
+      .forEach(element => {
+        element.textContent = t("comingSoon");
+      });
 
     try {
       localStorage.setItem(
