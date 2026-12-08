@@ -242,8 +242,8 @@
     }
   </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
-<link rel="stylesheet" href="ui.css?v=new-students-1">
-<script defer src="icons.js?v=studio-polish-1"></script>
+<link rel="stylesheet" href="ui.css?v=new-students-1-phase1">
+<script defer src="icons.js?v=studio-polish-1-phase1"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1"><style>header .header-right,header .auth-area{gap:12px!important}header .auth-area .auth-link,header .auth-area .auth-name{min-width:0!important;width:auto!important;padding-inline:4px!important;white-space:nowrap} @media(max-width:600px){header .header-right,header .auth-area{gap:8px!important}}</style>
 <style id="course-spacing-update">
 #courses .courses > .course { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 28px; min-height: 240px; height: auto; gap: 0; }
@@ -255,9 +255,10 @@
 </style>
 <style>
 @media(max-width:700px){body>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:12px 16px!important;padding:16px 20px!important}body>header>.brand{grid-column:1;grid-row:1;min-width:0;width:100%;max-width:none}body>header>.header-right{display:contents!important}body>header .language-select{grid-column:2;grid-row:1;min-height:44px;margin:0!important}body>header .auth-area{grid-column:1/-1;grid-row:2;display:flex;justify-content:flex-start;gap:8px 14px!important;border-top:1px solid #e4ece7;padding-top:10px}body>header .auth-area .auth-link{font-size:13px;min-height:44px;padding:6px 0!important}body>header .auth-area .auth-name{flex-basis:100%;font-size:13px;color:#60746b}body>header .brand-copy{min-width:0}body>header .brand-ko{white-space:nowrap}body>header .brand-en{font-size:9px;white-space:nowrap}}
-</style><style>@media(max-width:700px){body>header{display:flex!important;flex-direction:column;align-items:stretch!important;position:relative}body>header>.brand{width:calc(100% - 104px);min-height:44px}body>header>.header-right{display:flex!important;flex-direction:column;align-items:stretch;width:100%;min-width:0}body>header .language-select{position:absolute;top:16px;right:20px}body>header .auth-area{width:100%;margin-top:0}}</style><link rel="stylesheet" href="design-system.css?v=studio-polish-1"></head>
+</style><style>@media(max-width:700px){body>header{display:flex!important;flex-direction:column;align-items:stretch!important;position:relative}body>header>.brand{width:calc(100% - 104px);min-height:44px}body>header>.header-right{display:flex!important;flex-direction:column;align-items:stretch;width:100%;min-width:0}body>header .language-select{position:absolute;top:16px;right:20px}body>header .auth-area{width:100%;margin-top:0}}</style><link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase1"><link rel="stylesheet" href="phase2.css?v=1">
+</head>
 
-<body>
+<body class="phase2-home">
 
 <header>
   <div class="brand" id="brand" data-i18n-ignore="true"><svg class="brand-book" viewBox="0 0 56 56" aria-hidden="true"><path d="M4 8 Q17 5 26.5 14 L26.5 49 Q16 40 4 43 Z M52 8 Q39 5 29.5 14 L29.5 49 Q40 40 52 43 Z" fill="#417C69"/><path d="M10 17 Q16 16 21 20 M10 24 Q16 23 21 27 M10 31 Q16 30 21 34 M35 20 Q40 16 46 17 M35 27 Q40 23 46 24 M35 34 Q40 30 46 31" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-ko" lang="ko">민쌤중국어</span><span class="brand-en" lang="en">CHINESE VOCABULARY LAND</span></span></div>
@@ -282,18 +283,19 @@
 
 <main>
 
-  <section>
-    
-
-    <h1 id="heroTitle">
-      중국어 단어 공부,<br>
-      이제 모험처럼 즐겁게!
-    </h1>
-
-    <p class="intro" id="heroIntro">
-      단어를 배우고, 게임에 도전하고,<br>
-      별을 모아 새로운 스테이지를 열어보세요.
-    </p>
+  <section class="phase2-hero">
+    <div class="phase2-hero-copy">
+      <p class="phase2-kicker"><span lang="ko">민쌤중국어 어휘랜드</span></p>
+      <h1 id="heroTitle">오늘의 중국어, 한 걸음</h1>
+      <p class="intro" id="heroIntro">단어와 발음을 익히고, 플래시카드와 퀴즈로 확인하세요. 내 급수와 단원에서 학습을 이어갈 수 있어요.</p>
+      <a class="phase2-start" href="hsk.html" id="heroStart">학습 시작하기 →</a>
+    </div>
+    <div class="phase2-course-spot">
+      <span class="phase2-course-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /> </svg></span>
+      <p class="phase2-kicker">HSK 3.0</p>
+      <h2 id="heroCourse">한 과씩 익히는 중국어</h2>
+      <a href="#courses" id="heroCourses">학습 코스 보기 ↓</a>
+    </div>
   </section>
 
   <section id="courses">
@@ -305,7 +307,7 @@
     <div class="courses">
 
       <div class="course">
-        <div class="course-icon">📗</div>
+        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /> </svg></div>
         <h3>HSK 3.0</h3>
 
         <p id="hskDescription">
@@ -318,14 +320,14 @@
       </div>
 
       <div class="course">
-        <div class="course-icon" aria-hidden="true">🏆</div>
+        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></div>
         <h3 id="hsk79Title">HSK 7–9급</h3>
         <p id="hsk79Description">35개 주제로 배우는 고급 어휘와 성어·표현</p>
         <a href="hsk79.html" id="hsk79Link" class="course-link">코스 안내 보기</a>
       </div>
 
       <div class="course disabled">
-        <div class="course-icon">🎓</div>
+        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /> <path d="M11 12 5.12 2.2" /> <path d="m13 12 5.88-9.8" /> <path d="M8 7h8" /> <circle cx="12" cy="17" r="5" /> <path d="M12 18v-2h-.5" /> </svg></div>
         <h3>IB Chinese</h3>
 
         <p id="ibDescription">
@@ -338,7 +340,7 @@
       </div>
 
       <div class="course disabled">
-        <div class="course-icon">🌏</div>
+        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></div>
         <h3>AP Chinese</h3>
 
         <p id="apDescription">
@@ -385,9 +387,9 @@
     ko: {
       brand: "✦ 민쌤중국어 어휘랜드",
       heroTitle:
-        "중국어 단어 공부,<br>이제 모험처럼 즐겁게!",
+        "오늘의 중국어, 한 걸음",
       heroIntro:
-        "단어를 배우고, 게임에 도전하고,<br>별을 모아 새로운 스테이지를 열어보세요.",
+        "단어와 발음을 익히고, 플래시카드와 퀴즈로 확인하세요. 내 급수와 단원에서 학습을 이어갈 수 있어요.",
       courseTitle: "학습 코스 선택",
       hskDescription:
         "급수별·과별 단어 학습과 게임형 테스트",
@@ -409,9 +411,9 @@
     en: {
       brand: "✦ Min's Chinese Vocabulary Land",
       heroTitle:
-        "Learning Chinese Vocabulary,<br>Now an Exciting Adventure!",
+        "Chinese vocabulary, one step at a time",
       heroIntro:
-        "Learn new words, take on challenges,<br>collect stars, and unlock new stages.",
+        "Learn words and pronunciation, then put them to work with flashcards and quizzes. Continue at your level, one lesson at a time.",
       courseTitle: "Choose Your Learning Course",
       hskDescription:
         "Vocabulary lessons and game-based quizzes by HSK level and lesson",
@@ -459,6 +461,10 @@
     document.getElementById("minssemLanguage").value =
       currentLanguage;
 
+
+    document.getElementById("heroStart").textContent = t("startLink");
+    document.getElementById("heroCourse").textContent = document.documentElement.lang === "en" ? "Chinese, lesson by lesson" : "한 과씩 익히는 중국어";
+    document.getElementById("heroCourses").textContent = document.documentElement.lang === "en" ? "Explore courses ↓" : "학습 코스 보기 ↓";
     [
       "heroTitle",
       "heroIntro",

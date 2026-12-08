@@ -21,8 +21,8 @@
 #testOptions{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 #testOptions button{font-size:16px;line-height:1.65;min-height:68px;padding:14px 16px;border:1px solid #dfe8e2;background:#fff;transition:background .15s,border-color .15s,box-shadow .15s}
 #testOptions button[lang=zh-CN]{font-size:24px;font-weight:500}
-#testOptions button:hover{border-color:#91b4a2;background:#f8fbf9}
-#testOptions button.selected{border:1px solid #417c69;box-shadow:inset 0 0 0 1px #417c69;background:#eff7f2;padding:14px 16px}
+#testOptions button:hover{border-color:var(--vl-accent);background:var(--vl-bg)}
+#testOptions button.selected{border:1px solid var(--vl-primary);box-shadow:inset 0 0 0 1px var(--vl-primary);background:var(--vl-selection);padding:14px 16px}
 .test-option-letter{width:25px;height:25px;flex-basis:25px;font-size:12px;color:#6c8073;border-color:#d8e4dc}
 #selectionStatus{font-size:12px;min-height:20px;margin:0}
 .test-navigation{border-top:1px solid #edf1ee;padding-top:18px;gap:12px}.test-navigation button{min-height:44px;font-size:14px;font-weight:600;padding:10px 20px}
@@ -33,10 +33,10 @@
 .test-audio .speaker-help{font-size:12px;line-height:1.7;min-height:0;flex-basis:100%;color:#718476}
 .test-audio #audioNote{font-size:12px;line-height:1.6;min-height:0;color:#60746b}
 #audioNote:empty{display:none}
-.question-numbers{margin-top:20px;gap:7px}.question-numbers button{min-height:38px;font-size:12px;border-color:#e2eae4;color:#6c8073;border-radius:8px}.question-numbers [aria-current=true]{outline:0;border-color:#417c69;box-shadow:inset 0 0 0 1px #417c69;color:#315f4b;font-weight:700}
+.question-numbers{margin-top:20px;gap:7px}.question-numbers button{min-height:var(--vl-control-min);font-size:12px;border-color:#e2eae4;color:#6c8073;border-radius:8px}.question-numbers [aria-current=true]{outline:0;border-color:#417c69;box-shadow:inset 0 0 0 1px #417c69;color:#315f4b;font-weight:700}
 .test-score{font-size:48px;letter-spacing:-1.5px;line-height:1.2!important}.test-review-card{border-radius:16px;padding:24px;gap:14px;box-shadow:0 3px 14px rgb(35 61 49 / .02)}
 @media(prefers-reduced-motion:reduce){#testOptions button{transition:none}}
-@media(max-width:600px){.lesson-test-main{padding:18px 16px 36px}.test-card{padding:20px 18px;gap:17px;border-radius:16px}.is-testing #testTitle{font-size:20px}.test-header{margin-bottom:20px}.question-top{gap:8px}.question-top .test-type{font-size:11px}.question-top h2{font-size:13px}.test-prompt{font-size:24px;padding:14px 16px}.test-prompt[lang=ko],.test-prompt[lang=en]{font-size:19px}#testOptions{grid-template-columns:1fr;gap:10px}#testOptions button{min-height:58px;padding:11px 13px}#testOptions button[lang=zh-CN]{font-size:23px}#testOptions button.selected{padding:11px 13px}.test-audio{padding:12px;gap:9px 12px}.test-audio .speaker-status{margin-left:0}.test-navigation{padding-top:14px}.test-navigation button{padding:10px 12px}.test-review-card{padding:20px 16px}.test-score{font-size:42px}.question-numbers button{min-height:40px}}
+@media(max-width:600px){.lesson-test-main{padding:18px 16px 36px}.test-card{padding:20px 18px;gap:17px;border-radius:16px}.is-testing #testTitle{font-size:20px}.test-header{margin-bottom:20px}.question-top{gap:8px}.question-top .test-type{font-size:11px}.question-top h2{font-size:13px}.test-prompt{font-size:24px;padding:14px 16px}.test-prompt[lang=ko],.test-prompt[lang=en]{font-size:19px}#testOptions{grid-template-columns:1fr;gap:10px}#testOptions button{min-height:58px;padding:11px 13px}#testOptions button[lang=zh-CN]{font-size:23px}#testOptions button.selected{padding:11px 13px}.test-audio{padding:12px;gap:9px 12px}.test-audio .speaker-status{margin-left:0}.test-navigation{padding-top:14px}.test-navigation button{padding:10px 12px}.test-review-card{padding:20px 16px}.test-score{font-size:42px}.question-numbers button{min-height:var(--vl-control-min)}}
 
 .test-history{display:grid;gap:10px;margin-top:24px}.test-history:empty,.is-testing .test-history{display:none}.test-history h2{font-size:18px}.test-history-link{display:block;background:white;padding:14px 16px;border:1px solid var(--ui-line);border-radius:12px;font-size:14px}
 
@@ -61,4 +61,4 @@
 #testOptions .test-option-judgment:focus-visible{outline:2px solid var(--judgment-color);outline-offset:3px}
 .test-review-answer-line{display:block}.test-review-answer-line .test-judgment-o,.test-review-answer-line .test-judgment-x{font-weight:700}
 
-.test-hanzi{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif!important;font-style:normal}
+.test-hanzi{font-family:var(--vl-font-zh)!important;font-style:normal}

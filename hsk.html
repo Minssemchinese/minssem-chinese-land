@@ -149,12 +149,15 @@ footer {
 }
 </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
-<link rel="stylesheet" href="ui.css?v=finish-1">
-<script defer src="icons.js?v=studio-polish-1"></script>
+<link rel="stylesheet" href="ui.css?v=finish-1-phase1">
+<script defer src="icons.js?v=studio-polish-1-phase1"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=expressions-1"></script>
-<link rel="stylesheet" href="design-system.css?v=studio-polish-1"></head>
-<body>
+<link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase1"><link rel="stylesheet" href="phase2.css?v=1">
+<script src="phase2-art.js?v=1"></script>
+<script src="phase2-design.js?v=1"></script>
+</head>
+<body class="phase2-levels">
 
 <header>
   <a href="index.html" id="brand" data-i18n-ignore="true"><svg class="brand-book" viewBox="0 0 56 56" aria-hidden="true"><path d="M4 8 Q17 5 26.5 14 L26.5 49 Q16 40 4 43 Z M52 8 Q39 5 29.5 14 L29.5 49 Q40 40 52 43 Z" fill="#417C69"/><path d="M10 17 Q16 16 21 20 M10 24 Q16 23 21 27 M10 31 Q16 30 21 34 M35 20 Q40 16 46 17 M35 27 Q40 23 46 24 M35 34 Q40 30 46 31" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-ko" lang="ko">민쌤중국어</span><span class="brand-en" lang="en">CHINESE VOCABULARY LAND</span></span></a>
@@ -183,42 +186,42 @@ footer {
 
   <div class="grid">
     <a class="card active" href="hsk1.html">
-      <div class="icon">🌱</div>
+      <div class="icon" aria-hidden="true">01</div>
       <h2 id="level1">HSK 1급</h2>
       <p id="desc1">중국어 기초 단어부터 차근차근 시작해요.</p>
       <div class="status" id="status1">학습 시작하기 →</div>
     </a>
 
     <a class="card active" href="hsk2.html">
-      <div class="icon">🌿</div>
+      <div class="icon" aria-hidden="true">02</div>
       <h2 id="level2">HSK 2급</h2>
       <p id="desc2">기초 표현과 어휘를 확장해요.</p>
       <div class="status" id="status2">학습 시작하기 →</div>
     </a>
 
     <a class="card active" href="hsk3.html">
-      <div class="icon">🌳</div>
+      <div class="icon" aria-hidden="true">03</div>
       <h2 id="level3">HSK 3급</h2>
       <p id="desc3">다양한 상황에서 사용하는 어휘를 배워요.</p>
       <div class="status" id="status3">학습 시작하기 →</div>
     </a>
 
     <div class="card locked">
-      <div class="icon">⛰️</div>
+      <div class="icon" aria-hidden="true">04</div>
       <h2 id="level4">HSK 4급</h2>
       <p id="desc4">더 풍부한 어휘와 표현에 도전해요.</p>
       <div class="status coming-soon">준비 중</div>
     </div>
 
     <div class="card locked">
-      <div class="icon">🏔️</div>
+      <div class="icon" aria-hidden="true">05</div>
       <h2 id="level5">HSK 5급</h2>
       <p id="desc5">심화 어휘를 익히며 실력을 높여요.</p>
       <div class="status coming-soon">준비 중</div>
     </div>
 
     <div class="card locked">
-      <div class="icon">🏆</div>
+      <div class="icon" aria-hidden="true">06</div>
       <h2 id="level6">HSK 6급</h2>
       <p id="desc6">고급 중국어 어휘를 정복해요.</p>
       <div class="status coming-soon">준비 중</div>
@@ -331,6 +334,7 @@ document.getElementById("minssemLanguage")
 setLanguage(getSavedLanguage());
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="progress.js?v=1"></script>
+<script>window.MinssemPhase2.showLevelProgress();</script>
 </body>
 </html>
