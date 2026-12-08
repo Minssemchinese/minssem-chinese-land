@@ -3,7 +3,8 @@
 const $=id=>document.getElementById(id),E=window.MinssemLessonTest;
 const client=window.MinssemBackend.client;
 async function rpc(name,args){const r=await client.rpc('minssem_lesson_test_'+name,args);if(r.error)throw r.error;return r.data;}
-const params=new URLSearchParams(location.search),course=params.get('course')||'hsk1',lesson=Number(params.get('lesson')||1);
+const params=new URLSearchParams(location.search);
+let course=params.get('course')||'hsk1',lesson=Number(params.get('lesson')||1);
 const previewRequested=params.get('preview')==='1';
 const showPreview=()=>isTest&&previewRequested;
 let sessionId=null,isTest=false,submitting=false,viewerId=null;const resultId=new URLSearchParams(location.search).get('result');
@@ -87,6 +88,14 @@ function review(){
  $('testReview').append(card);}markChineseText($('testReview'));
 }
 let nextLessonState = null;
+let currentBestStars = null;
+function renderBestStars() {
+  const historicalSnapshot = resultId && currentBestStars === null;
+  if (historicalSnapshot) say('resultBestLabel','응시 당시 최고 별','Best stars at time of attempt');
+  else say('resultBestLabel','이 단원 최고 별','Best stars for this lesson');
+  const stars = currentBestStars ?? result.bestStars;
+  $('resultBestStars').textContent = Number.isInteger(stars) ? stars + ' / 3' : '—';
+}
 function renderNextLessonState() {
   say('resultNextLabel','다음 단원','Next lesson');
   if (nextLessonState === true) say('resultNextState','학습 가능','Available');
@@ -97,19 +106,24 @@ function renderNextLessonState() {
 }
 
 async function refreshResultProgress(attempt) {
-  if (!attempt.saved || attempt.isTest || resultId) return;
-  nextLessonState = 'loading';
-  renderNextLessonState();
-  let next = null;
+  if (!attempt.saved || attempt.isTest) return;
+  if (!resultId) {
+    nextLessonState = 'loading';
+    renderNextLessonState();
+  }
+  let progress;
   try {
-    const progress = await window.MinssemProgress.load({userId:viewerId,course});
-    next = lesson >= progress.lessonCount ? 'end' : progress.isLessonUnlocked(lesson + 1);
+    progress = await window.MinssemProgress.load({userId:viewerId,course});
   } catch {
     // Results remain readable when the read-only progress lookup is unavailable.
   }
   if (result !== attempt || phase !== 'results') return;
-  nextLessonState = next;
-  renderNextLessonState();
+  currentBestStars = progress?.stars[lesson - 1] ?? null;
+  renderBestStars();
+  if (!resultId) {
+    nextLessonState = !progress ? null : lesson >= progress.lessonCount ? 'end' : progress.isLessonUnlocked(lesson + 1);
+    renderNextLessonState();
+  }
 }
 
 function results() {
@@ -127,9 +141,8 @@ function results() {
     result.saved ? 'Your score and answers are saved.' : 'Administrator test result. Student scores, stars and progress are not affected.');
   $('resultProgress').hidden = isTest || !result.saved;
   say('resultStarsLabel','이번 시험 별','Stars this attempt');
-  say('resultBestLabel','이 단원 최고 별','Best stars for this lesson');
   $('resultStars').textContent = Number.isInteger(result.stars) ? result.stars + ' / 3' : '—';
-  $('resultBestStars').textContent = Number.isInteger(result.bestStars) ? result.bestStars + ' / 3' : '—';
+  renderBestStars();
   renderNextLessonState();
   // The response contains the attempt and current best, without an award delta.
   window.MinssemAssessmentUI.showStars($('resultStarArt'),isTest?null:result.stars);
@@ -147,15 +160,28 @@ async function start(){if(starting)return;starting=true;$('startTest').disabled=
  }catch(error){$('testStatus').textContent=tr('시험을 시작하지 못했습니다. 로그인·급수 권한을 확인해 주세요. 너무 자주 시작했다면 잠시 후 다시 시도하세요.','Unable to start. Check your sign-in and course access. If you started too often, please wait and try again.');}finally{starting=false;$('startTest').disabled=false;$('restartTest').disabled=false;}}
  $('startTest').onclick=start;$('restartTest').onclick=start;$('previousQuestion').onclick=()=>move(current-1);$('nextQuestion').onclick=()=>current===exam.length-1?submitDialog():move(current+1);$('openSubmit').onclick=submitDialog;
  $('confirmSubmit').onclick=async()=>{if(phase!=='playing'||submitting)return;submitting=true;$('confirmSubmit').disabled=true;$('cancelSubmit').disabled=true;stopAudio();$('submitCopy').textContent=tr('채점하고 기록을 저장하는 중…','Grading and saving your result…');
- try{const data=await rpc('submit',{p_session:sessionId,p_answers:answers});result=data;exam=data.exam;isTest=data.isTest;phase='results';nextLessonState=null;$('submitDialog').close();$('wrongOnly').checked=true;results();refreshResultProgress(data);window.MinssemMotion.fade($('testReview'),'panel');$('resultTitle').focus();window.scrollTo(0,0);}
+ try{const data=await rpc('submit',{p_session:sessionId,p_answers:answers});result=data;exam=data.exam;isTest=data.isTest;phase='results';nextLessonState=null;currentBestStars=null;$('submitDialog').close();$('wrongOnly').checked=true;results();refreshResultProgress(data);window.MinssemMotion.fade($('testReview'),'panel');$('resultTitle').focus();window.scrollTo(0,0);}
  catch(error){$('submitCopy').textContent=tr('제출하지 못했습니다. 연결 상태를 확인하고 다시 제출해 주세요. 만료되었거나 권한이 회수된 시험은 제출할 수 없습니다.','Unable to submit. Check your connection and retry. Expired tests or tests without course access cannot be submitted.');}
  finally{submitting=false;$('confirmSubmit').disabled=false;$('cancelSubmit').disabled=false;}};$('wrongOnly').onchange=review;$('submitDialog').addEventListener('cancel',e=>{if(submitting)e.preventDefault();});
  $('playAudio').onclick=()=>{const q=exam[current].question;audio.play(q.id,E.audioLines(q),$('audioNote'),()=>{$('audioNote').textContent=tr('음성을 재생하지 못했습니다. 중국어 음성과 기기 소리를 확인해 주세요. 시도한 재생 횟수는 유지됩니다.','Audio could not play. Check the Chinese voice and device volume. The attempted play still counts.');});};
  $('testLanguage').onchange=()=>{stopAudio();lang=$('testLanguage').value;localStorage.setItem('minssem-language',lang);labels();$('audioNote').textContent='';if(phase==='intro'){intro();history().catch(()=>{});}else if(phase==='playing')question();else if(phase==='results')results();};
  window.addEventListener('pagehide',stopAudio);window.addEventListener('beforeunload',e=>{if(phase==='playing'){e.preventDefault();e.returnValue='';}});
+ async function ownAttemptLocation(){
+  try {
+    const items=await rpc('history',{p_student:viewerId});
+    return items.find(item=>item.session_id===resultId && item.course==='hsk1' && Number.isInteger(item.lesson_number) && item.lesson_number>=1 && item.lesson_number<=15);
+  } catch { return null; }
+ }
  async function history(){const list=$('testHistory');list.replaceChildren();if(!viewerId||isTest)return;const items=await rpc('history',{p_student:viewerId});if(!items.length)return;list.append(node('h2','',tr('지난 레슨 테스트','Previous Lesson Tests')));for(const item of items){const a=node('a','test-history-link',new Date(item.created_at).toLocaleString(lang==='ko'?'ko-KR':'en-US')+' · '+item.score+' / 100 · '+tr('별 ','Stars ')+item.stars);a.href='lesson-test.html?result='+encodeURIComponent(item.session_id);list.append(a);}}
  (async()=>{labels();try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user){phase='denied';$('testStatus').textContent=tr('로그인 후 이용해 주세요.','Please sign in to take a test.');return;}viewerId=u.data.user.id;
- if(resultId){const data=await rpc('result',{p_session:resultId});result=data;exam=data.exam;isTest=data.isTest;bank={title:window.minssemLessonName(course,lesson,lang),totalScore:100,pointsPerQuestion:5};phase='results';results();return;}
+ if(resultId){
+  const data=await rpc('result',{p_session:resultId});
+  const ownAttempt=data.saved&&!data.isTest ? await ownAttemptLocation() : null;
+  if(ownAttempt){course=ownAttempt.course;lesson=ownAttempt.lesson_number;}
+  result=data;exam=data.exam;isTest=data.isTest;bank={title:window.minssemLessonName(course,lesson,lang),totalScore:100,pointsPerQuestion:5};phase='results';results();
+  if(ownAttempt) refreshResultProgress(data);
+  return;
+ }
  bank=await rpc('info',{p_course:course,p_lesson:lesson});isTest=bank.isTest;labels();$('testStatus').textContent='';intro();await history();
  }catch(error){phase='error';labels();}})();
 })();
