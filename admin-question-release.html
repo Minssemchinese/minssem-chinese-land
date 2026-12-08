@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>게시 및 버전 관리 | 민쌤중국어</title>
+<link rel="stylesheet" href="design-system.css"><link rel="stylesheet" href="admin-question-exchange.css"><link rel="stylesheet" href="admin-question-quality.css"><link rel="stylesheet" href="admin-question-release.css">
+</head><body><main class="exchange">
+<header><a href="admin-assessments.html" data-en="← Question bank">← 문제은행</a>
+<label><span data-en="Language">언어</span> <select id="language"><option value="ko">한국어</option><option value="en">English</option></select></label></header>
+<h1 data-en="Publishing and versions">게시 및 버전 관리</h1>
+<p id="notice" role="status"></p>
+<div id="workspace" hidden>
+<section><div class="controls">
+<label><span data-en="Level and lesson">급수와 과</span><select id="bank"></select></label>
+</div><div class="actions"><button id="reload" type="button" data-en="Refresh">최신본 불러오기</button>
+<a id="quality" href="admin-question-quality.html?tab=exact" data-en="Open exact check">정밀 검사 열기</a>
+<a id="editor" href="admin-question-editor.html" data-en="Open draft editor">공유 초안 열기</a></div></section>
+<div id="bankContent" hidden>
+<section>
+<h2 data-en="Publish shared draft">공유 초안 게시</h2>
+<p id="versionLine"></p><p id="details"></p><p id="ready" role="status"></p>
+<ul id="blockers"></ul>
+<details id="itemDiff"><summary data-en="Changed questions">변경 문항</summary><ul id="changedItems"></ul></details>
+<p data-en="Publishing keeps the current student visibility. In-progress attempts retain their question snapshots.">게시 시 현재 학생 공개 상태를 유지합니다. 진행 중인 시험은 시작 당시 문항으로 채점됩니다.</p>
+<button id="publish" type="button" class="primary" data-en="Review and publish…">게시 최종 확인…</button>
+</section>
+<section>
+<h2 data-en="Student visibility">학생 공개 설정</h2>
+<p id="visibilityStatus"></p>
+<p data-en="Closing access blocks new student attempts. Eligible in-progress attempts can still be submitted.">비공개 전환 후 학생의 새 시험 시작을 막습니다. 제출 요건을 충족한 진행 중 시험은 계속 제출할 수 있습니다.</p>
+<button id="visibility" type="button" data-en="Change student visibility…">학생 공개 상태 변경…</button>
+</section>
+<section>
+<h2 data-en="Version history and restore">버전 이력 및 복원</h2>
+<label><span data-en="Choose an archived version">이전 버전 선택</span> <select id="archive"></select></label>
+<button id="compare" type="button" data-en="Compare with current">현재 운영본과 비교</button>
+<div id="comparison"></div>
+<button id="restore" type="button" hidden data-en="Prepare restore draft…">복원 초안 생성…</button>
+<p data-en="Restoring creates a new draft. The existing published version and student visibility stay in place until separately changed.">복원 시 새 초안을 생성합니다. 기존 운영본과 학생 공개 상태는 별도 변경 전까지 유지됩니다.</p>
+<div id="versionHistory"></div>
+<details><summary data-en="Publishing and visibility audit">게시 및 공개 상태 변경 이력</summary><div id="events"></div></details>
+</section>
+</div></div>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle"><form id="confirmForm">
+<h2 id="confirmTitle"></h2><p id="confirmContext"></p>
+<label><span data-en="Reason (required)">작업 사유 (필수)</span><textarea rows="3" id="reason" maxlength="2000" required></textarea></label>
+<label class="release-confirm"><input id="confirmed" type="checkbox" required><span data-en="I reviewed the version, revision and impact above.">위 버전, 초안 리비전 및 영향을 확인했습니다.</span></label>
+<p id="dialogStatus" role="status"></p>
+<div class="actions"><button id="accept" type="submit" class="primary" data-en="Confirm">확정</button><button id="cancel" type="button" data-en="Cancel">취소</button></div>
+</form></dialog>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-client.js"></script><script src="auth.js"></script><script src="admin-question-release.js"></script>
+</body></html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>문제은행 파일 관리 | 민쌤중국어</title>
+<link rel="stylesheet" href="design-system.css"><link rel="stylesheet" href="admin-question-exchange.css">
+</head>
+<body>
+<main class="exchange">
+<header><a href="admin-assessments.html" data-en="← Question bank">← 문제은행</a>
+<label><span data-en="Language">언어</span> <select id="language"><option value="ko">한국어</option><option value="en">English</option></select></label></header>
+<h1 data-en="Question bank files">문제은행 파일 관리</h1>
+<p id="notice" role="status"></p>
+<div id="exchange" hidden>
+<section aria-labelledby="importTitle">
+<h2 id="importTitle" data-en="Bulk import">일괄 등록</h2>
+<p data-en="Import changes the shared draft only. Validate one lesson at a time.">공유 초안에만 반영됩니다. 파일에 여러 과가 있으면 한 과씩 검증합니다.</p>
+<div class="controls">
+<label><span data-en="Select file">파일 선택</span><input id="file" type="file" accept=".xlsx,.csv,.json"></label>
+<label><span data-en="Lesson in file">파일의 대상 과</span><select id="target"></select></label>
+<label><span data-en="Import mode">등록 모드</span><select id="mode"><option value="add" data-en="Add new questions">신규 추가</option><option value="update" data-en="Update by ID">기존 문항 업데이트</option><option value="replace" data-en="Replace draft">공유 초안 전체 교체</option></select></label>
+</div>
+<div class="actions">
+<button id="preview" class="primary" type="button" disabled data-en="Validate on server">서버 검증</button>
+<button id="errorReport" type="button" hidden data-en="Download error report">오류 보고서 다운로드</button>
+<span data-en="Templates">템플릿</span>
+<button id="xlsxTemplate" type="button">Excel</button><button id="csvTemplate" type="button">CSV</button><button id="jsonTemplate" type="button">JSON</button>
+</div>
+<p id="importStatus" role="status"></p>
+<a id="checkImported" hidden data-en="Check imported draft questions">등록 문항 품질 검사</a>
+<ul id="issues"></ul>
+<div id="plan" hidden>
+<p id="summary"></p>
+<div class="actions"><button type="button" id="selectValid" data-en="Select valid rows">정상 문항 선택</button><button type="button" id="selectNone" data-en="Clear selection">선택 해제</button></div>
+<div id="rows"></div>
+<label id="replaceWarning" hidden><input type="checkbox" id="confirmReplace"> <span data-en="I confirm the exclusions listed above. The published bank and historical assessments are unaffected.">위 제외 문항을 확인했습니다. 운영본과 기존 시험 기록은 그대로 유지됩니다.</span></label>
+<button class="primary" id="commit" type="button" disabled data-en="Apply to shared draft">공유 초안에 반영</button>
+</div>
+</section>
+<section aria-labelledby="exportTitle">
+<h2 id="exportTitle" data-en="Export question bank">문제은행 내보내기</h2>
+<div class="controls">
+<label><span data-en="Scope">범위</span><select id="scope"><option value="lesson" data-en="One lesson">특정 과</option><option value="course" data-en="One level">특정 급수</option><option value="all" data-en="All banks">전체 문제은행</option><option value="selected" data-en="Selected questions">선택한 문항</option><option value="filtered" data-en="Current list filters">현재 필터 문항</option></select></label>
+<label><span data-en="Bank">기준 과</span><select id="exportBank"></select></label>
+<label><span data-en="Source">조회 원본</span><select id="source"><option value="published" data-en="Official bank">운영본</option><option value="draft" data-en="Shared draft">공유 초안</option></select></label>
+<label><span data-en="Format">형식</span><select id="format"><option value="json">JSON</option><option value="xlsx">Excel</option><option value="csv">CSV</option></select></label>
+</div>
+<fieldset><legend data-en="Fields to include">포함할 데이터</legend>
+<label><input value="questions" type="checkbox" checked><span data-en="Questions and options">문항과 보기</span></label>
+<label><input value="answers" type="checkbox" checked><span data-en="Answers">정답</span></label>
+<label><input value="explanations" type="checkbox" checked><span data-en="Explanations">해설</span></label>
+<label><input value="audio" type="checkbox" checked><span data-en="Audio references">음원 참조</span></label>
+<label><input value="rules" type="checkbox" checked><span data-en="Rules and settings">출제 규칙과 설정</span></label>
+<label><input value="history" type="checkbox"><span data-en="Audit history and versions">변경 이력 및 버전</span></label>
+</fieldset>
+<p id="exportStatus" role="status"></p><button type="button" class="primary" id="download" data-en="Prepare export">내보내기 준비</button>
+<a id="exportLink" hidden data-en="Save file">파일 저장</a>
+</section>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-client.js"></script><script src="auth.js"></script>
+<script src="question-bank-formats.js"></script><script src="admin-question-exchange.js?v=phase4"></script>
+</body></html>

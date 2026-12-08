@@ -1,0 +1,7 @@
+#confirmDialog{width:min(520px,calc(100% - 48px));max-height:calc(100dvh - 40px);padding:20px;border:1px solid #a3b8a8;border-radius:16px;color:#192e25}
+#confirmDialog::backdrop{background:rgb(20 37 28 / .44)}
+.release-confirm{display:flex;align-items:center;min-height:44px;gap:8px;margin-block:12px}
+.release-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.release-compare pre{white-space:pre-wrap;background:#f5f7f3;padding:12px}
+#blockers{padding-inline-start:24px}
+#archive{min-width:min(200px,100%);max-width:100%}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>문항 편집 | 민쌤중국어</title>
+  <link rel="stylesheet" href="ui.css?v=new-students-1-phase1">
+  <link rel="stylesheet" href="language.css?v=ux-1">
+  <link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase1">
+  <link rel="stylesheet" href="admin-assessments.css?v=question-bank-v2">
+  <link rel="stylesheet" href="admin-question-editor.css?v=phase2">
+</head>
+<body class="records-page records-management assessment-management">
+<header class="library-header">
+  <a href="admin-assessments.html" id="back">← 문제은행</a>
+  <select id="language" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option></select>
+</header>
+<main class="assessment-library">
+  <h1 id="title">문항 편집</h1>
+  <p class="library-intro" id="intro">작업 초안에서만 수정합니다. 운영 문항과 학생 시험은 그대로 유지됩니다.</p>
+  <p id="workStatus" role="status"></p>
+  <button id="retryWork" class="qb-button" type="button" hidden>다시 불러오기</button>
+  <div id="workbench" hidden>
+    <nav class="qd-toolbar" aria-label="Question draft controls">
+      <label><span id="bankLabel">급수·과</span><select id="bankSelect"></select></label>
+      <button id="newQuestion" class="qb-button qd-primary" type="button">신규 문항</button>
+      <button id="showTrash" class="qb-button" type="button" aria-pressed="false">휴지통</button>
+      <a id="draftExchange" class="qb-button" href="admin-question-exchange.html">일괄 등록·내보내기</a>
+      <a id="draftQuality" class="qb-button" href="admin-question-quality.html">출제 품질 검사</a>
+      <button id="showDrafts" class="qb-button" type="button" aria-pressed="false">작업 초안만</button>
+    </nav>
+    <p id="bankStatus" class="qd-muted"></p>
+    <div class="qd-layout">
+      <section class="qd-browser" aria-labelledby="listTitle">
+        <h2 id="listTitle">문항 목록</h2>
+        <label class="qd-field"><span id="findLabel">문항 ID 검색</span><input type="search" id="findItem" autocomplete="off"></label>
+        <div class="qd-toolbar qd-bulk">
+          <label><input id="selectAll" type="checkbox"><span id="allLabel">목록 선택</span></label>
+          <button id="bulkAction" class="qb-button" type="button" disabled>선택 문항 삭제</button>
+        </div>
+        <div id="itemList"></div>
+      </section>
+      <section class="qd-editor" aria-labelledby="editorTitle">
+        <h2 id="editorTitle" tabindex="-1">문항 선택</h2>
+        <p id="itemMeta" class="qd-muted"></p>
+        <form id="questionForm" hidden>
+          <div id="fields" class="qd-fields"></div>
+          <div class="qd-toolbar qd-save">
+            <button id="saveQuestion" class="qb-button qd-primary" type="submit">임시 저장</button>
+            <button id="reloadQuestion" class="qb-button" type="button" hidden>서버 최신본 불러오기</button>
+            <p id="saveStatus" role="status"></p>
+          </div>
+        </form>
+        <div id="itemActions" hidden>
+          <label class="qd-field"><span id="reasonLabel">작업 사유</span><input id="reason" maxlength="2000" autocomplete="off"></label>
+          <div class="qd-toolbar">
+            <button class="qb-button" id="reviewQuestion" type="button">검수 상태 변경</button>
+            <button class="qb-button" id="toggleActive" type="button">출제 활성화</button>
+            <button class="qb-button" id="cloneQuestion" type="button">문항 복제</button>
+            <button class="qb-button" id="deleteQuestion" type="button">휴지통으로</button>
+            <button class="qb-button" id="restoreQuestion" type="button">복원</button>
+            <button class="qb-button" id="purgeQuestion" type="button">영구 삭제</button>
+          </div>
+          <p id="purgeHint" class="qd-muted"></p>
+          <p id="impact" class="qd-muted"></p>
+        </div>
+        <section id="previewSection" hidden aria-labelledby="previewTitle">
+          <h3 id="previewTitle">문항 미리보기</h3><div id="questionPreview"></div>
+        </section>
+        <details id="comparison" hidden><summary id="comparisonLabel">운영본과 초안 비교</summary><dl id="differences"></dl></details>
+        <details id="historyPanel" hidden><summary id="historyLabel">문항 변경 이력</summary><div id="historyList"></div></details>
+      </section>
+    </div>
+  </div>
+</main>
+<dialog id="actionDialog" aria-labelledby="actionTitle">
+  <form id="actionForm">
+    <h2 id="actionTitle"></h2>
+    <div id="actionFields"></div>
+    <p id="actionStatus" role="status"></p>
+    <div class="qd-toolbar">
+      <button class="qb-button qd-primary" id="confirmAction" type="submit">확인</button>
+      <button class="qb-button" id="cancelAction" type="button">취소</button>
+    </div>
+  </form>
+</dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-client.js?v=1"></script>
+<script src="auth.js?v=2"></script>
+<script src="audio.js?v=recorded-2"></script>
+<script src="lesson-test-engine.js?v=google-voices-1"></script>
+<script src="lesson-test-audio.js?v=google-voices-1"></script>
+<script src="admin-question-preview.js?v=phase2"></script>
+<script src="admin-question-editor.js?v=phase5"></script>
+</body>
+</html>
