@@ -4,7 +4,39 @@ const tr=(k,e)=>lang==='ko'?k:e,el=(tag,text,parent,cls)=>{const n=document.crea
 async function all(table,id){let rows=[];for(let i=0;;i+=500){const r=await client.from(table).select('*').eq('user_id',id).order(table==='lesson_progress'?'lesson_number':table==='student_course_access'?'course':'id').range(i,i+499);if(r.error)throw r.error;rows.push(...r.data);if(r.data.length<500)return rows;}}
 const game=t=>({vocabulary:tr('단어 학습','Vocabulary Study'),flashcards:tr('플래시카드','Flashcards'),word_match:tr('단어 매칭','Word Match'),speed_quiz:tr('스피드 퀴즈','Speed Quiz'),challenge:tr('스피드 퀴즈','Speed Quiz'),practice:tr('스피드 퀴즈','Speed Quiz'),listening_quiz:tr('듣기 퀴즈','Listening Quiz'),character_builder:tr('한자 조합','Character Builder')})[t]||t;
 function duration(seconds){const n=Math.max(0,Math.round(Number(seconds)||0));return n<60?n+tr('초','s'):Math.floor(n/60)+tr('분','m')+(n%60?' '+n%60+tr('초','s'):'');}
-function table(parent,title,head,rows){const box=el('section',null,parent,'detail-section');el('h2',title,box);if(!rows.length){el('p',tr('아직 학습 기록이 없습니다.','No learning activity yet.'),box,'panel-copy');return;}const wrap=el('div',null,box,'detail-table-wrap');wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',title);const table=el('table',null,wrap),h=el('tr',null,el('thead',null,table));head.forEach(x=>el('th',x,h).setAttribute('scope','col'));const body=el('tbody',null,table);for(const xs of rows){const row=el('tr',null,body);xs.forEach(x=>el('td',x,row));}}
+function table(parent,title,head,rows,empty=tr('아직 학습 기록이 없습니다.','No learning activity yet.')){
+ const box=el('section',null,parent,'detail-section');
+ el('h2',title,box);
+ if(!rows.length){el('p',empty,box,'panel-copy records-empty');return;}
+ const wrap=el('div',null,box,'detail-table-wrap');
+ wrap.tabIndex=0;
+ wrap.setAttribute('role','region');
+ wrap.setAttribute('aria-label',title);
+ const table=el('table',null,wrap);
+ table.setAttribute('role','table');
+ el('caption',title,table,'records-sr-only');
+ const header=el('thead',null,table);
+ header.setAttribute('role','rowgroup');
+ const h=el('tr',null,header);
+ h.setAttribute('role','row');
+ head.forEach(x=>{
+  const heading=el('th',x,h);
+  heading.setAttribute('scope','col');
+  heading.setAttribute('role','columnheader');
+ });
+ const body=el('tbody',null,table);
+ body.setAttribute('role','rowgroup');
+ for(const values of rows){
+  const row=el('tr',null,body);
+  row.setAttribute('role','row');
+  values.forEach((value,i)=>{
+   const cell=el('td',null,row);
+   cell.setAttribute('role','cell');
+   el('span',head[i],cell,'records-cell-label').setAttribute('aria-hidden','true');
+   el('span',value,cell,'records-cell-value');
+  });
+ }
+}
 function disclosure(parent,key,title,description){const panel=el('section',null,parent,'detail-view');panel.dataset.view=key;const h=el('div',null,panel,'detail-view-heading');const back=el('button',tr('학습 현황으로 돌아가기','Back to overview'),h,'quiet-button');back.type='button';back.onclick=()=>{location.hash='overview';};const heading=el('h2',title,h);heading.tabIndex=-1;el('p',description,h,'panel-copy');return panel;}
 function route(){const key=location.hash.slice(1)||'overview',valid=['overview','words','games','lessons','answers','assessments'].includes(key)?key:'overview';document.querySelectorAll('[data-view]').forEach(n=>n.hidden=n.dataset.view!==valid);document.querySelectorAll('[data-detail-tab]').forEach(n=>{const active=n.dataset.detailTab===valid;n.classList.toggle('active',active);if(active)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current');});}
 window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);document.querySelector('[data-view]:not([hidden]) h2')?.focus({preventScroll:true});});
@@ -26,8 +58,8 @@ function render(){document.documentElement.lang=lang;$('lang').value=lang;$('bac
  table(lessonPanel,tr('단원별 학습 현황','Progress by lesson'),[tr('급수','Level'),tr('과','Lesson'),tr('별','Stars'),tr('학습 횟수','Activities'),tr('정답률','Accuracy')],lessonRows);
  const answerPanel=disclosure(root,'answers',tr('퀴즈별 상세 응답','Quiz answer history'),tr('학습을 선택해 문제별 답변과 응답 시간 확인','Choose an activity to see answers and response times'));
  if(sessions.length){const label=el('label',tr('학습 선택','Choose an activity'),answerPanel);const select=el('select',null,label,'detail-session-select');for(const x of [...sessions].sort((a,b)=>Date.parse(b.completed_at)-Date.parse(a.completed_at))){const option=el('option',date(x.completed_at)+' · HSK '+(x.course==='hsk79expr'?'7–9 · '+tr('사자성어·표현','Expressions'):x.course==='hsk79'?'7–9':x.course.slice(3))+' · '+tr('제'+x.lesson_number+'과','Lesson '+x.lesson_number)+' · '+game(x.game_type),select);option.value=x.id;}const answers=el('div',null,answerPanel);function showAnswers(){answers.replaceChildren();table(answers,tr('문제별 응답','Question responses'),[tr('단어','Word'),tr('문제','Question'),tr('선택한 답','Selected answer'),tr('정답','Correct answer'),tr('결과','Result'),tr('응답 시간','Response time')],attempts.filter(x=>x.session_id===select.value).sort((a,b)=>Date.parse(a.created_at)-Date.parse(b.created_at)).map(x=>[x.word||'—',x.question_text||x.question_type||'—',x.selected_answer??tr('미응답','No answer'),x.correct_answer??'—',x.is_correct?tr('정답','Correct'):tr('오답','Incorrect'),x.response_time_ms==null?'—':(x.response_time_ms/1000).toFixed(1)+tr('초','s')]));}select.onchange=showAnswers;showAnswers();}else el('p',tr('아직 학습 기록이 없습니다.','No learning activity yet.'),answerPanel);
- const assessmentPanel=disclosure(root,'assessments',tr('평가 기록','Assessment records'),tr('레슨 테스트 점수와 별, 문항별 응답을 확인하세요.','Review Lesson Test scores, stars and question responses.'));table(assessmentPanel,tr('레슨 테스트 기록','Lesson Test records'),[tr('응시일','Date'),tr('급수','Course'),tr('과','Lesson'),tr('점수','Score'),tr('별','Stars')],assessmentHistory.map(x=>[date(x.created_at),x.course.toUpperCase(),x.lesson_number,x.score+' / 100',x.stars+' / 3']));for(const item of assessmentHistory){const a=el('a',date(item.created_at)+' · '+tr('정답·상세 응답 보기 →','View answers and review →'),assessmentPanel,'quiet-button');a.href='lesson-test.html?result='+encodeURIComponent(item.session_id);}
+ const assessmentPanel=disclosure(root,'assessments',tr('평가 기록','Assessment records'),tr('레슨 테스트 점수와 별, 문항별 응답을 확인하세요.','Review Lesson Test scores, stars and question responses.'));table(assessmentPanel,tr('레슨 테스트 기록','Lesson Test records'),[tr('응시일','Date'),tr('급수','Course'),tr('과','Lesson'),tr('점수','Score'),tr('별','Stars')],assessmentHistory.map(x=>[date(x.created_at),x.course.toUpperCase(),x.lesson_number,x.score+' / 100',x.stars+' / 3']),tr('아직 시험 기록이 없습니다.','No test records yet.'));for(const item of assessmentHistory){const a=el('a',date(item.created_at)+' · '+tr('정답·상세 응답 보기 →','View answers and review →'),assessmentPanel,'quiet-button');a.href='lesson-test.html?result='+encodeURIComponent(item.session_id);}
  route();$('content').hidden=false;$('status').textContent='';}
 $('lang').onchange=e=>{lang=e.target.value;localStorage.setItem('minssem-language',lang);render();};
-(async()=>{try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user){location.replace('login.html');return;}const p=await window.MinssemAuth.getProfile(u.data.user.id);if(p.error||p.data?.role!=='admin')throw Error('ADMIN_REQUIRED');const id=new URLSearchParams(location.search).get('id');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||''))throw Error('STUDENT_NOT_FOUND');const profile=await client.from('profiles').select('display_name').eq('id',id).eq('role','student').single();if(profile.error||!profile.data)throw Error('STUDENT_NOT_FOUND');const[progress,sessions,attempts,access]=await Promise.all(['lesson_progress','learning_sessions','question_attempts','student_course_access'].map(t=>all(t,id)));const history=await client.rpc('minssem_lesson_test_history',{p_student:id});if(history.error)throw history.error;assessmentHistory=history.data||[];model={id,profile:profile.data,progress,sessions,attempts,access};render();try{await window.MinssemAdminNotifications.markSeen(u.data.user.id,id);}catch(error){$('status').textContent=tr('현황은 불러왔지만 확인 표시를 저장하지 못했습니다. 다시 열어 주세요.','The overview loaded, but acknowledgement was not saved. Please reopen this page.');}}catch(error){$('status').textContent=tr('학생 정보를 확인할 수 없습니다. 관리자 계정과 연결 상태를 확인해 주세요.','Unable to load this student. Check administrator access and your connection.');}})();
+(async()=>{try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user){location.replace('login.html');return;}const p=await window.MinssemAuth.getProfile(u.data.user.id);if(p.error||p.data?.role!=='admin')throw Error('ADMIN_REQUIRED');const id=new URLSearchParams(location.search).get('id');if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id||''))throw Error('STUDENT_NOT_FOUND');const profile=await client.from('profiles').select('display_name').eq('id',id).eq('role','student').single();if(profile.error||!profile.data)throw Error('STUDENT_NOT_FOUND');const[progress,sessions,attempts,access]=await Promise.all(['lesson_progress','learning_sessions','question_attempts','student_course_access'].map(t=>all(t,id)));const history=await client.rpc('minssem_lesson_test_history',{p_student:id});if(history.error)throw history.error;assessmentHistory=history.data||[];model={id,profile:profile.data,progress,sessions,attempts,access};render();try{await window.MinssemAdminNotifications.markSeen(u.data.user.id,id);}catch(error){$('status').textContent=tr('현황은 불러왔지만 확인 표시를 저장하지 못했습니다. 다시 열어 주세요.','The overview loaded, but acknowledgement was not saved. Please reopen this page.');}}catch(error){$('status').dataset.state='error';$('status').textContent=tr('학생 정보를 확인할 수 없습니다. 관리자 계정과 연결 상태를 확인해 주세요.','Unable to load this student. Check administrator access and your connection.');}})();
 })();

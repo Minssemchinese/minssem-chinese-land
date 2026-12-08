@@ -1,9 +1,397 @@
-/* Shared visual language. Learning state, access and scoring are owned by existing code. */
-:root{--ui-primary:#37765e;--ui-text:#213e32;--ui-muted:#67796f;--ui-bg:#f6f8f5;--ui-line:#e0e7df;--ds-surface:#fff;--ds-soft:#edf4ee;--ds-radius:18px;--ds-radius-small:10px;--ds-shadow:0 3px 6px #243e2f02,0 14px 36px #243e2f04;--ds-shadow-hover:0 8px 28px #243e2f0d;--ds-focus:#6b9c83}
-html{scroll-padding-top:28px}body{letter-spacing:-.015em;-webkit-font-smoothing:antialiased}html[lang=en] body{letter-spacing:-.012em}body>header:not(.library-header){background:#ffffffed!important;border-bottom:1px solid var(--ui-line)!important;box-shadow:0 1px 0 #ffffff80;min-height:78px}body>header .brand-book{width:43px;height:43px}.brand-ko,.management-brand{letter-spacing:-.045em}.brand-en,.management-brand>span{letter-spacing:.09em!important}h1,h2,h3{color:var(--ui-text);text-wrap:balance}p{overflow-wrap:break-word}button,a,input,select,summary{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button:not(:disabled),a{transition:background-color .18s,border-color .18s,box-shadow .18s,color .18s}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #86ad9666!important;outline-offset:3px}input:not([type=checkbox]):not([type=radio]),select{border-color:#dce5dc;border-radius:var(--ds-radius-small);box-shadow:0 1px 2px #243e2f03}input:not([type=checkbox]):not([type=radio]):focus,select:focus{border-color:#7ca18a}.ui-icon{width:21px;height:21px;stroke-width:1.7}.action-svg{width:18px;height:18px;display:inline-block;vertical-align:-.18em;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-inline-end:8px;pointer-events:none}
-/* Shared surfaces and action hierarchy. Never style game feedback as a neutral surface. */
-.course,.card:not(.locked),.area-card,.student-surface,.management-stat,.detail-course,.account-card,.mp-card,.mp-surface,.test-card,.test-review-card{border-color:var(--ui-line)!important;box-shadow:var(--ds-shadow);border-radius:var(--ds-radius)}.course:not(.disabled):hover,.card.active:hover,.stage-choice:not(:disabled):hover{box-shadow:var(--ds-shadow-hover);border-color:#a9c0ad!important}.stage-choice{border-radius:15px!important;border-color:var(--ui-line)!important;box-shadow:0 2px 8px #243e2f02}.stage-choice-title{letter-spacing:-.025em}.stage-choice-description{line-height:1.65}.stage-choice-icon,.course-icon,.icon:not(.icon-close),.mode-icon{border-radius:14px!important}.course-icon,.stage-choice-icon{position:relative}.course-icon::after,.stage-choice-icon::after{content:'';position:absolute;inset:0;border:1px solid currentColor;border-radius:inherit;opacity:.065;pointer-events:none}.stage-choice-arrow{opacity:.7}.solid-button,.quiet-button,.auth-button{border-radius:10px;min-height:44px;font-size:14px;font-weight:600}.solid-button{box-shadow:0 3px 8px #37765e12}.solid-button:hover:not(:disabled){background:#2b614c}.quiet-button:hover:not(:disabled){background:#f0f5ef}.management-main{padding-top:24px}.management-heading{margin:18px 0 26px}.management-heading h1{font-size:30px;letter-spacing:-1px}.management-stat{padding:22px 24px}.management-stat strong{letter-spacing:-1px;margin-top:8px}.student-surface{padding:26px}.student-avatar{border:1px solid #dfe8df;background:#f0f5ef}.student-row{border-color:#eaf0e9}.overline,.eyebrow{letter-spacing:.12em;font-size:11px}.course-badge,.course-level-badge{border-radius:7px;border:1px solid #e1eadd;background:#eff5ec;color:#41684e}.permission-drawer,.management-dialog,.test-submit-dialog{box-shadow:0 20px 80px #19312720}.management-dialog::backdrop,.test-submit-dialog::backdrop{background:#1c332c66;backdrop-filter:blur(4px)}.test-prompt{border:1px solid #edf1eb;background:#f6f8f5}.test-review-card{border-radius:16px}.test-score{font-variant-numeric:tabular-nums}.question-numbers button{border-radius:9px}.course-level-navigation{border-bottom-color:#dfe7dc}.course-level-tab.is-current{color:#2b634b;border-color:#37765e}.mp-head{min-height:76px}.mp-brand svg{width:43px;height:43px}.account-card{border:1px solid var(--ui-line)}
-@media(hover:hover){a.course-link:hover{text-decoration:underline;text-underline-offset:5px}.stage-choice:not(:disabled):hover .stage-choice-arrow{opacity:1}}
-@media(max-width:600px){body>header:not(.library-header){min-height:68px}body>header .brand-book,.mp-brand svg{width:35px;height:35px}.student-surface{padding:20px 18px}.management-stat{padding:18px}.management-heading h1{font-size:26px}.action-svg{width:17px;height:17px;margin-inline-end:6px}.course,.area-card,.test-card{border-radius:16px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-@media(max-width:520px){.topbar .brand-en{font-size:8px!important;letter-spacing:.045em!important;white-space:nowrap}.topbar .brand-ko{font-size:15px!important}.topbar .brand-book{width:30px!important;height:30px!important}.topbar .brand-copy{min-width:0}.topbar .brand{gap:8px}}
+/* Phase 1 shared presentation. Keep learning, scoring and access contracts in their existing modules. */
+:root {
+  --vl-primary: #285140;
+  --vl-surface: #fff;
+  --vl-bg: #f5f7f3;
+  --vl-sage: #dfeae1;
+  --vl-accent: #406b55;
+  --vl-ink: #192e26;
+  --vl-muted: #4f6358;
+  --vl-border: #cbd8cf;
+  --vl-hover: #204535;
+  --vl-active: #18392c;
+  --vl-disabled: #e3e8e3;
+  --vl-success: #216145;
+  --vl-error: #9a372f;
+  --vl-warning: #82531f;
+  --vl-reward: #956013;
+  --vl-selection: var(--vl-sage);
+  --vl-focus-color: var(--vl-accent);
+  --vl-control-border: var(--vl-accent);
+  --vl-shade: rgb(25 46 38 / .4);
+  --vl-popup-shadow: 0 12px 40px #192e262b;
+
+  --vl-font-ko: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --vl-font-zh: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --vl-font-en: "Noto Sans", system-ui, sans-serif;
+  --vl-font-pinyin: var(--vl-font-en);
+  --vl-type-body: 1rem;
+  --vl-type-title: 1.75rem;
+  --vl-type-control: .875rem;
+  --vl-type-hanzi: 2.5rem;
+  --vl-type-flash: 3rem;
+  --vl-type-pinyin: 1.125rem;
+  --vl-type-reading: 1.0625rem;
+  --vl-type-stat: 1.25rem;
+  --vl-weight-body: 400;
+  --vl-weight-hanzi: 500;
+  --vl-weight-label: 600;
+  --vl-weight-definition: 650;
+  --vl-weight-title: 700;
+  --vl-leading-body: 1.6;
+  --vl-leading-title: 1.2;
+  --vl-leading-hanzi: 1.2;
+  --vl-leading-pinyin: 1.35;
+  --vl-leading-reading: 1.75;
+  --vl-track-body: 0;
+  --vl-track-title: -.035em;
+  --vl-gap-hanzi: 7px;
+  --vl-gap-definition: 10px;
+
+  --vl-space-unit: 4px;
+  --vl-space-rhythm: 8px;
+  --vl-gutter: 16px;
+  --vl-card-space: 16px;
+  --vl-section-space: 24px;
+  --vl-study-max: 760px;
+  --vl-records-max: 1184px;
+  --vl-border-width: 1px;
+  --vl-focus-size: 2px;
+  --vl-control-radius: 8px;
+  --vl-card-radius: 12px;
+  --vl-learning-radius: 16px;
+  --vl-modal-radius: 16px;
+  --vl-control-min: 44px;
+  --vl-control-dense: 36px;
+  --vl-control-primary: 52px;
+  --vl-icon-size: 20px;
+  --vl-icon-quiet: 16px;
+  --vl-icon-quiet-large: 18px;
+  --vl-icon-major: 24px;
+  --vl-icon-stroke: 1.75;
+  --vl-icon-quiet-stroke: 1.5;
+  --vl-icon-gap: 8px;
+
+  /* Stage 11 approved motion. */
+  --vl-motion-map-lesson: 320ms;
+  --vl-motion-fallback: 130ms;
+  --vl-motion-word-flash: 130ms;
+  --vl-motion-correct: 150ms;
+  --vl-motion-unlock: 200ms;
+  --vl-motion-reward: 400ms;
+  --vl-motion-state: 0ms;
+  --vl-motion-press: 100ms;
+  --vl-motion-choice: 120ms;
+  --vl-motion-dialog: 160ms;
+  --vl-motion-panel: 180ms;
+  --vl-motion-pronounce: 180ms;
+  --vl-motion-wave-gap: 30ms;
+  --vl-motion-progress: 200ms;
+  --vl-motion-standard: cubic-bezier(.2,.76,.25,1);
+  --vl-motion-direct: cubic-bezier(.2,.72,.25,1);
+
+  /* Existing page CSS can keep its variables during the phased migration. */
+  --ui-primary: var(--vl-primary);
+  --ui-text: var(--vl-ink);
+  --ui-muted: var(--vl-muted);
+  --ui-bg: var(--vl-bg);
+  --ui-line: var(--vl-border);
+  --ui-gold: var(--vl-reward);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --vl-gutter: 24px;
+    --vl-card-space: 24px;
+    --vl-type-title: 2.25rem;
+    --vl-type-hanzi: 3rem;
+    --vl-type-flash: 4rem;
+    --vl-type-pinyin: 1.3125rem;
+    --vl-type-reading: 1.125rem;
+    --vl-type-stat: 1.5rem;
+    --vl-gap-hanzi: 9px;
+    --vl-gap-definition: 12px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root { --vl-gutter: 32px; --vl-section-space: 32px; }
+}
+
+/* Opt-in sizing for page migrations. No change to existing content containers. */
+.vl-study-shell, .vl-records-shell {
+  box-sizing: border-box;
+  inline-size: min(calc(100% - 2 * var(--vl-gutter)), var(--vl-records-max));
+  margin-inline: auto;
+}
+
+.vl-study-shell { max-inline-size: var(--vl-study-max); }
+
+@media (max-height: 440px) {
+  .vl-sticky-controls { position: static; }
+}
+
+html { scroll-padding-top: 28px; }
+
+body {
+  letter-spacing: var(--vl-track-body);
+  -webkit-font-smoothing: antialiased;
+}
+body > header:not(.library-header) {
+  background: var(--vl-surface) !important;
+  border-bottom: var(--vl-border-width) solid var(--vl-border) !important;
+  min-height: 78px;
+}
+
+body > header .brand-book, .mp-brand svg { width: 43px; height: 43px; }
+.brand-ko, .management-brand { letter-spacing: -.045em; }
+.brand-en, .management-brand > span { letter-spacing: .09em !important; }
+
+h1, h2, h3 { color: var(--vl-ink); text-wrap: balance; }
+h1 {
+  font-weight: var(--vl-weight-title);
+  letter-spacing: var(--vl-track-title);
+}
+
+p { overflow-wrap: break-word; }
+button, a, input, select, summary { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; }
+button:not(:disabled), a { transition: background-color .18s, border-color .18s, box-shadow .18s, color .18s; }
+
+:is(button, a, input, select, summary, textarea, [role="button"]):focus-visible {
+  outline: var(--vl-focus-size) solid var(--vl-focus-color) !important;
+  outline-offset: 2px;
+}
+
+:is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  border-color: var(--vl-control-border);
+  border-radius: var(--vl-control-radius);
+}
+
+input:is([type="checkbox"], [type="radio"]), progress { accent-color: var(--vl-primary); }
+:is(input[type="search"], input[type="email"], input[type="password"], select) { min-block-size: var(--vl-control-min); }
+
+.ui-icon { width: var(--vl-icon-size); height: var(--vl-icon-size); stroke-width: var(--vl-icon-stroke); }
+
+.action-svg {
+  width: var(--vl-icon-size);
+  height: var(--vl-icon-size);
+  display: inline-block;
+  vertical-align: -.18em;
+  flex-shrink: 0;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: var(--vl-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-inline-end: var(--vl-icon-gap);
+  pointer-events: none;
+}
+
+:is(.course-icon, .icon, .stage-choice-icon, .mode-icon) .ui-icon {
+  width: var(--vl-icon-major);
+  height: var(--vl-icon-major);
+}
+
+.stage-choice-arrow .ui-icon, .vl-icon-quiet {
+  width: var(--vl-icon-quiet);
+  height: var(--vl-icon-quiet);
+  stroke-width: var(--vl-icon-quiet-stroke);
+}
+
+:is(.course, .card:not(.locked), .area-card, .student-surface, .management-stat,
+    .detail-course, .account-card, .mp-card, .mp-surface) {
+  border-color: var(--vl-border) !important;
+  box-shadow: none;
+  border-radius: var(--vl-card-radius);
+}
+
+:is(.word-card, .flash-card, .test-card, .test-review-card) {
+  border-color: var(--vl-border) !important;
+  border-radius: var(--vl-learning-radius);
+}
+
+:is(.course:not(.disabled), .card.active, .stage-choice:not(:disabled)):hover {
+  border-color: var(--vl-accent) !important;
+}
+
+.stage-choice {
+  border-radius: var(--vl-card-radius) !important;
+  border-color: var(--vl-border) !important;
+  box-shadow: none;
+}
+
+.stage-choice-title { letter-spacing: -.025em; }
+.stage-choice-description { line-height: 1.65; }
+:is(.stage-choice-icon, .course-icon, .icon:not(.icon-close), .mode-icon) { border-radius: var(--vl-card-radius) !important; }
+.stage-choice-arrow { opacity: .7; }
+
+:is(.solid-button, .quiet-button, .auth-button, .account-submit, .password-field button,
+    .test-navigation button, .test-progress-top button, .test-submit-dialog button,
+    .question-numbers button, .course-level-tab) {
+  border-radius: var(--vl-control-radius);
+  min-block-size: var(--vl-control-min);
+}
+
+:is(.solid-button, .quiet-button, .auth-button, .account-submit) {
+  font-size: var(--vl-type-control);
+  font-weight: var(--vl-weight-label);
+}
+
+:is(.solid-button, .account-submit, .test-card .primary, .test-submit-dialog .primary):not(:disabled) {
+  background: var(--vl-primary);
+  border-color: var(--vl-primary);
+  color: var(--vl-surface);
+  box-shadow: none;
+}
+
+:is(.solid-button, .account-submit, .test-card .primary, .test-submit-dialog .primary):hover:not(:disabled) { background: var(--vl-hover); }
+:is(.solid-button, .account-submit, .test-card .primary, .test-submit-dialog .primary):active:not(:disabled) { background: var(--vl-active); }
+.quiet-button { color: var(--vl-primary); border-color: var(--vl-control-border); }
+.quiet-button:hover:not(:disabled) { background: var(--vl-selection); }
+:is(.solid-button, .quiet-button, .auth-button, .account-submit):disabled { background: var(--vl-disabled); color: var(--vl-muted); opacity: 1; }
+
+.management-main { padding-top: 24px; }
+.management-heading { margin: 18px 0 26px; }
+.management-heading h1 { font-size: var(--vl-type-title); }
+.management-stat { padding: 22px 24px; }
+.management-stat strong { letter-spacing: -1px; margin-top: 8px; }
+.student-surface { padding: 26px; }
+.student-avatar { border: 1px solid var(--vl-border); background: var(--vl-sage); }
+.student-row { border-color: var(--vl-border); }
+
+.overline, .eyebrow { letter-spacing: .12em; font-size: 11px; }
+.course-badge, .course-level-badge {
+  border-radius: var(--vl-control-radius);
+  border: 1px solid var(--vl-border);
+  background: var(--vl-sage);
+  color: var(--vl-primary);
+}
+
+:is(.permission-drawer, .management-dialog, .test-submit-dialog) {
+  border-radius: var(--vl-modal-radius);
+  box-shadow: var(--vl-popup-shadow);
+}
+
+.management-dialog::backdrop, .test-submit-dialog::backdrop {
+  background: var(--vl-shade);
+  backdrop-filter: blur(4px);
+}
+
+.test-prompt { border: 1px solid var(--vl-border); background: var(--vl-bg); }
+.test-score { font-variant-numeric: tabular-nums; }
+.test-notice, #choiceInstruction, #audioCount, #audioNote, .test-audio .speaker-help { color: var(--vl-muted); }
+.question-numbers { grid-template-columns: repeat(auto-fit, minmax(var(--vl-control-min), 1fr)); }
+.question-numbers button { min-inline-size: var(--vl-control-min); color: var(--vl-muted); }
+.question-numbers .answered { background: var(--vl-selection); }
+.course-level-navigation { border-bottom-color: var(--vl-border); }
+.course-level-tab.is-current { color: var(--vl-primary); border-color: var(--vl-primary); }
+:is(.review-empty, .student-empty, .status-empty) { color: var(--vl-muted); }
+.mp-head { min-height: 76px; }
+.account-card { border: 1px solid var(--vl-border); }
+
+@media (hover: hover) {
+  a.course-link:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .stage-choice:not(:disabled):hover .stage-choice-arrow { opacity: 1; }
+}
+
+@media (max-width: 599px) {
+  body > header:not(.library-header) { min-height: 68px; }
+  body > header .brand-book, .mp-brand svg { width: 35px; height: 35px; }
+  .student-surface { padding: 20px 18px; }
+  .management-stat { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --vl-motion-map-lesson: 0ms;
+    --vl-motion-fallback: 0ms;
+    --vl-motion-word-flash: 0ms;
+    --vl-motion-correct: 0ms;
+    --vl-motion-unlock: 0ms;
+    --vl-motion-reward: 0ms;
+    --vl-motion-press: 0ms;
+    --vl-motion-choice: 0ms;
+    --vl-motion-dialog: 0ms;
+    --vl-motion-panel: 0ms;
+    --vl-motion-pronounce: 0ms;
+    --vl-motion-wave-gap: 0ms;
+    --vl-motion-progress: 0ms;
+  }
+
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar .brand-en { font-size: 8px !important; letter-spacing: .045em !important; white-space: nowrap; }
+  .topbar .brand-ko { font-size: 15px !important; }
+  .topbar .brand-book { width: 30px !important; height: 30px !important; }
+  .topbar .brand-copy { min-width: 0; }
+  .topbar .brand { gap: 8px; }
+}
+
+/* Existing authentication surfaces and labeled UI roles. */
+#loginButton {
+  min-height: var(--vl-control-min);
+  border-radius: var(--vl-control-radius);
+  background: var(--vl-primary);
+  color: var(--vl-surface);
+}
+#loginButton:hover:not(:disabled) { background: var(--vl-hover); }
+#loginButton:disabled { background: var(--vl-disabled); color: var(--vl-muted); }
+:is(.account-copy, .field-hint, #accountHelp, #testProgressText, .test-eyebrow) { color: var(--vl-muted); }
+:is(.account-copy, .field-hint) { line-height: var(--vl-leading-body); }
+:is(.management-dialog, .test-submit-dialog) { max-block-size: calc(100dvh - 24px); overflow: auto; }
+:is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--vl-primary); }
+::selection { background: var(--vl-selection); color: var(--vl-ink); }
+:lang(zh-Latn) { font-family: var(--vl-font-pinyin); }
+
+a.auth-button {
+  display: inline-flex;
+  align-items: center;
+}
+.auth-button:not(.auth-logout):not(:disabled) { background: var(--vl-primary); color: var(--vl-surface); }
+.auth-button:not(.auth-logout):hover:not(:disabled) { background: var(--vl-hover); }
+.auth-logout { background: var(--vl-selection); color: var(--vl-primary); }
+
+/* Keep the sign-in guidance and recovery link legible on the white form. */
+.card:has(#loginForm) :is(.intro, .back) { color: var(--vl-muted); }
+.card:has(#loginForm) .back:hover { color: var(--vl-primary); }
+
+
+/* Decorative state feedback. The semantic value is rendered before its animation. */
+.phase3-study .progress-fill {
+  width: 100% !important;
+  transform: scaleX(var(--vl-study-progress, 0));
+  transform-origin: left;
+  transition: transform var(--vl-motion-progress) var(--vl-motion-standard);
+}
+.vl-unlock-check {
+  display: inline-flex;
+  align-items: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.test-submit-dialog,.management-dialog,.permission-drawer)[open] {
+    animation: vl-dialog-enter var(--vl-motion-dialog) var(--vl-motion-direct);
+  }
+  .assessment-formal #testOptions button {
+    transition-duration: var(--vl-motion-choice);
+    transition-timing-function: var(--vl-motion-direct);
+  }
+  .phase3-study .study-controls > button:not(:disabled):active {
+    transform: scale(.985);
+    transition: transform var(--vl-motion-press) var(--vl-motion-direct);
+  }
+}
+@keyframes vl-dialog-enter {
+  from { opacity: .82; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase3-study #flashCard:hover { transform: none; }
+}

@@ -9,7 +9,6 @@
 <title>제1과 단어 학습 | 민쌤중국어 어휘랜드</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 
 :root {
   --teal:#0f766e;
@@ -856,17 +855,24 @@ h1 {
 .meaning-ko,.flash-ko,.quiz-korean,.quiz-option-ko,.review-ko {display:none!important;}
 </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
-<link rel="stylesheet" href="ui.css?v=match-feedback-1">
+<link rel="stylesheet" href="ui.css?v=match-feedback-1-phase1">
 <link rel="stylesheet" href="game-compact.css?v=quiz-restore-1">
-<script defer src="icons.js?v=studio-polish-1"></script>
+<script defer src="icons.js?v=studio-polish-1-phase1"></script>
 <style>.account-best{display:block;margin-top:10px;padding-top:8px;border-top:1px solid #DDE7E2;color:#417C69;font-size:13px;font-weight:600;line-height:1.5;white-space:normal}</style>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
 <link rel="stylesheet" href="meaning.css?v=consistent-2">
 <script src="meaning.js?v=consistent-2"></script>
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=expressions-1"></script>
-<link rel="stylesheet" href="design-system.css?v=studio-polish-1"></head>
+<link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase6"><link rel="stylesheet" href="phase2.css?v=1">
+<script src="phase2-art.js?v=units-final-1"></script>
+<script src="phase2-design.js?v=units-final-1"></script>
+<link rel="stylesheet" href="phase3-study.css?v=final-symbols-1">
+<script defer src="phase3-study.js?v=final-symbols-1"></script>
+<link rel="stylesheet" href="phase4-assessment.css?v=1">
+<script src="phase4-assessment-ui.js?v=final-symbols-1"></script>
+<script src="phase6-motion.js?v=1"></script><link rel="stylesheet" href="phase6-navigation.css?v=1"></head>
 
-<body>
+<body class="phase2-lesson">
 
 <header class="topbar">
   <a class="brand" href="index.html" data-i18n-ignore="true"><svg class="brand-book" viewBox="0 0 56 56" aria-hidden="true"><path d="M4 8 Q17 5 26.5 14 L26.5 49 Q16 40 4 43 Z M52 8 Q39 5 29.5 14 L29.5 49 Q40 40 52 43 Z" fill="#417C69"/><path d="M10 17 Q16 16 21 20 M10 24 Q16 23 21 27 M10 31 Q16 30 21 34 M35 20 Q40 16 46 17 M35 27 Q40 23 46 24 M35 34 Q40 30 46 31" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-ko" lang="ko">민쌤중국어</span><span class="brand-en" lang="en">CHINESE VOCABULARY LAND</span></span></a>
@@ -874,16 +880,23 @@ h1 {
 </header>
 
 <main class="container">
+<div id="vlLessonPreview" class="phase2-lesson-art" aria-hidden="true" hidden></div>
 
 <!-- STAGE SELECTION -->
 
 <section id="stageSelectionSection" hidden>
+  <div class="phase2-lesson-hero">
+    <div id="phase2LessonArt" class="phase2-lesson-art" aria-hidden="true"></div>
+    <div class="phase2-lesson-copy">
 
   <p class="eyebrow">HSK 1급 · 제1과</p>
   <h1>AI小语，你好！</h1>
   <p class="subtitle">
     학습한 내용을 원하는 단계부터 복습해 보세요.
   </p>
+
+    </div>
+  </div>
 
   <div class="stage-selection-card">
 
@@ -964,7 +977,7 @@ h1 {
 
 <!-- STEP 1: VOCABULARY -->
 
-<section id="vocabSection" hidden>
+<section id="vocabSection" class="phase3-study" hidden>
 
   <button class="text-back"
     id="vocabStageBack" type="button" hidden>
@@ -973,16 +986,21 @@ h1 {
 
   <p class="eyebrow">HSK 1급 · 제1과</p>
   <h1>AI小语，你好！</h1>
-  <p class="subtitle">
-    단어 학습
-  </p>
+  <p class="subtitle study-mode"><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /> </svg><span>단어 학습</span></p>
 
   <div class="progress-top">
-    <span>학습 진행률</span>
+    <span class="study-progress-label"><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M10 12h11" />
+  <path d="M10 18h11" />
+  <path d="M10 6h11" />
+  <path d="M4 10h2" />
+  <path d="M4 6h1v4" />
+  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+</svg>학습 진행률</span>
     <span id="counter">1 / 11</span>
   </div>
 
-  <div class="progress-track">
+  <div class="progress-track" role="progressbar" aria-label="학습 진행률" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
     <div class="progress-fill"
       id="progressFill"></div>
   </div>
@@ -990,44 +1008,33 @@ h1 {
   <div class="word-card">
 
     <div class="card-label" id="cardLabel"></div>
-    <div class="hanzi" id="hanzi"></div>
-    <div class="pinyin" id="pinyin"></div>
-
-    <button class="sound" id="soundBtn"
-      type="button" aria-label="중국어 발음 듣기">
-      <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round">
-        <path d="M11 5 6 9H3v6h3l5 4V5Z"/>
-        <path d="M15.5 8.5a5 5 0 0 1 0 7"/>
-        <path d="M19 5a10 10 0 0 1 0 14"/>
-      </svg>
-    </button>
-
-    <div class="sound-note" id="soundNote">
-      발음 듣기
+    <div class="hanzi" id="hanzi" lang="zh-CN" data-i18n-ignore></div>
+    <div class="pinyin" id="pinyin" lang="zh-Latn" data-i18n-ignore></div>
+    <div class="study-definition">
+      <span class="study-definition-label" data-study-meaning-label data-i18n-ignore></span>
+      <div class="meaning-en" id="meaningEn" data-i18n-ignore></div>
+      <div class="meaning-ko" id="meaningKo" hidden></div>
     </div>
-
-    <div class="card-divider"></div>
-
-    <div class="meaning-en" id="meaningEn"></div>
-    <div class="meaning-ko" id="meaningKo"></div>
-
   </div>
 
-  <div class="navigation">
-    <button class="nav-btn prev" id="prevBtn">
-      ← 이전
-    </button>
-    <button class="nav-btn next" id="nextBtn">
-      다음 단어 →
-    </button>
+  <div class="study-toolbar">
+    <div class="sound-note study-audio-status" id="soundNote" role="status" data-i18n-ignore>발음 듣기</div>
+    <div class="navigation study-controls">
+      <button class="nav-btn prev" id="prevBtn" type="button">
+        <svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m15 18-6-6 6-6" /> </svg><span data-study-label>이전</span>
+      </button>
+      <button class="sound study-pronunciation" id="soundBtn" type="button" aria-label="중국어 발음 듣기" aria-describedby="soundNote" data-i18n-ignore>
+        <svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg><span data-study-audio-label>발음 듣기</span>
+      </button>
+      <button class="nav-btn next" id="nextBtn" type="button">
+        <span data-study-label>다음 단어</span><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m9 18 6-6-6-6" /> </svg>
+      </button>
+    </div>
   </div>
 
   <div class="finish-panel"
     id="completeMessage" hidden>
-    <strong>🎉 단어 학습 완료!</strong>
+    <strong class="study-complete-heading"><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span>단어 학습 완료!</span></strong>
     <p>제1과 단어 11개를 모두 살펴봤어요.</p>
     <button class="nav-btn next full-button"
       id="startFlashBtn">
@@ -1044,7 +1051,7 @@ h1 {
 
 <!-- STEP 2: FLASHCARDS -->
 
-<section id="flashSection" hidden>
+<section id="flashSection" class="phase3-study" hidden>
 
   <button class="text-back"
     id="flashStageBack" type="button" hidden>
@@ -1052,7 +1059,8 @@ h1 {
   </button>
 
   <p class="eyebrow">HSK 1급 · 제1과</p>
-  <h1>플래시카드</h1>
+  <h1 class="study-mode"><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /> <path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /> <path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /> </svg><span>플래시카드</span></h1>
+  <p class="study-unit-title" id="flashUnitTitle" data-i18n-ignore></p>
   <p class="subtitle">
     카드를 눌러 뜻과 병음을 확인하세요.
   </p>
@@ -1060,11 +1068,18 @@ h1 {
   <div id="flashPlay">
 
     <div class="progress-top">
-      <span>플래시카드 진행률</span>
+      <span class="study-progress-label"><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <path d="M10 12h11" />
+  <path d="M10 18h11" />
+  <path d="M10 6h11" />
+  <path d="M4 10h2" />
+  <path d="M4 6h1v4" />
+  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" />
+</svg>플래시카드 진행률</span>
       <span id="flashCounter">1 / 11</span>
     </div>
 
-    <div class="progress-track">
+    <div class="progress-track" role="progressbar" aria-label="플래시카드 진행률" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0">
       <div class="progress-fill"
         id="flashProgress"></div>
     </div>
@@ -1076,35 +1091,32 @@ h1 {
         FLASHCARD
       </div>
 
-      <div class="flash-hanzi" id="flashHanzi"></div>
-
-      <div class="flash-pinyin"
-        id="flashPinyin" hidden></div>
-
-      <div class="flash-en"
-        id="flashEn" hidden></div>
-
-      <div class="flash-ko"
-        id="flashKo" hidden></div>
-
-      <div class="flash-hint" id="flashHint">
-        카드를 눌러 정답 확인하기
+      <div class="study-face" id="flashFace" data-i18n-ignore><span id="flashFaceIcon" aria-hidden="true"></span><span id="flashFaceLabel">앞면</span></div>
+      <div class="flash-hanzi" id="flashHanzi" lang="zh-CN" data-i18n-ignore></div>
+      <div class="flash-pinyin" id="flashPinyin" lang="zh-Latn" data-i18n-ignore hidden></div>
+      <div class="study-definition study-flash-definition">
+        <span class="study-definition-label" data-study-meaning-label data-i18n-ignore></span>
+        <div class="flash-en" id="flashEn" data-i18n-ignore hidden></div>
+        <div class="flash-ko" id="flashKo" hidden></div>
       </div>
-
+      <div class="flash-hint study-card-hint">
+        <svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m2 9 3-3 3 3" /> <path d="M13 18H7a2 2 0 0 1-2-2V6" /> <path d="m22 15-3 3-3-3" /> <path d="M11 6h6a2 2 0 0 1 2 2v10" /> </svg><span id="flashHint">카드를 눌러 정답 확인하기</span>
+      </div>
     </button>
 
-    <div class="flash-actions">
-      <button class="nav-btn prev" id="flashPrevBtn">
-        ← 이전
-      </button>
-
-      <button class="flash-sound" id="flashSoundBtn" type="button">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span>발음 듣기</span>
-      </button>
-
-      <button class="nav-btn next" id="flashNextBtn">
-        다음 →
-      </button>
+    <div class="study-toolbar">
+      <div class="study-audio-status" id="flashSoundNote" role="status" data-i18n-ignore>발음 듣기</div>
+      <div class="flash-actions study-controls">
+        <button class="nav-btn prev" id="flashPrevBtn" type="button">
+          <svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m15 18-6-6 6-6" /> </svg><span data-study-label>이전</span>
+        </button>
+        <button class="flash-sound study-pronunciation" id="flashSoundBtn" type="button" aria-label="중국어 발음 듣기" aria-describedby="flashSoundNote" data-i18n-ignore>
+          <svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /> </svg><span data-study-audio-label>발음 듣기</span>
+        </button>
+        <button class="nav-btn next" id="flashNextBtn" type="button">
+          <span data-study-label>다음</span><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m9 18 6-6-6-6" /> </svg>
+        </button>
+      </div>
     </div>
 
   </div>
@@ -1112,7 +1124,7 @@ h1 {
   <div class="finish-panel"
     id="flashComplete" hidden>
 
-    <strong>🎉 플래시카드 학습 완료!</strong>
+    <strong class="study-complete-heading"><svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /> </svg><span>플래시카드 학습 완료!</span></strong>
 
     <p>
       모든 단어를 복습했어요.<br>
@@ -1130,7 +1142,7 @@ h1 {
 
 <!-- STEP 3: SPEED QUIZ -->
 
-<section id="quizSection" hidden>
+<section id="quizSection" class="assessment-practice" hidden>
 
   <button class="text-back"
     id="quizBackBtn" type="button" hidden>
@@ -1143,7 +1155,7 @@ h1 {
   </button>
 
   <p class="eyebrow">HSK 1급 · 제1과</p>
-  <h1>스피드 퀴즈</h1>
+  <h1 id="quizTitle" data-i18n-ignore>스피드 퀴즈</h1>
   <p class="subtitle">
     단어를 얼마나 잘 기억하고 있는지 확인해 보세요.
   </p>
@@ -1164,7 +1176,7 @@ h1 {
       <button class="mode-card"
         id="practiceModeBtn" type="button">
 
-        <span class="mode-icon">📖</span>
+        <span class="mode-icon"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <circle cx="12" cy="12" r="10" /> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /> <path d="M12 17h.01" /> </svg></span>
         <span class="mode-title">연습 모드</span>
         <span class="mode-time">시간제한 없음</span>
         <span class="mode-detail">
@@ -1177,7 +1189,7 @@ h1 {
       <button class="mode-card"
         id="challengeModeBtn" type="button">
 
-        <span class="mode-icon">⚡</span>
+        <span class="mode-icon"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg></span>
         <span class="mode-title">도전 모드</span>
         <span class="mode-time">문제당 10초</span>
         <span class="mode-detail">
@@ -1200,7 +1212,7 @@ h1 {
       <span id="quizCounter">1 / 22</span>
     </div>
 
-    <div class="progress-track">
+    <div class="progress-track" role="progressbar" aria-label="문제 진행률 / Quiz progress" aria-valuemin="0">
       <div class="progress-fill"
         id="quizProgress"></div>
     </div>
@@ -1208,7 +1220,7 @@ h1 {
     <div class="timer-area"
       id="timerArea" hidden>
 
-      <div class="timer-top">
+      <div class="timer-top"><span id="timerStateIcon" aria-hidden="true"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /> </svg></span>
         <span class="timer-label">
           남은 시간
         </span>
@@ -1256,7 +1268,14 @@ h1 {
 
     <div class="mode-selection">
 
-      <div class="mode-icon">🎉</div>
+      <div class="mode-icon"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+  <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+  <path d="M12 11h4" />
+  <path d="M12 16h4" />
+  <path d="M8 11h.01" />
+  <path d="M8 16h.01" />
+</svg></div>
 
       <h2 id="resultTitle">
         퀴즈 완료!
@@ -1297,7 +1316,7 @@ h1 {
     <div class="review-section" id="reviewSection">
 
       <div class="review-heading">
-        <h2>틀린 단어 복습</h2>
+        <h2 class="assessment-icon-label"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m14.5 7-5 5" /> <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /> <path d="m9.5 7 5 5" /> </svg><span>틀린 단어 복습</span></h2>
         <span class="review-count" id="reviewCount">
           0개
         </span>
@@ -1355,39 +1374,39 @@ h1 {
 
 </section>
 
-<section id="wordMatchSection" hidden data-i18n-ignore>
+<section id="wordMatchSection" class="assessment-game" hidden data-i18n-ignore>
 <button class="text-back" id="wmBack" type="button"></button>
 <p class="eyebrow" id="wmEyebrow"></p>
 <h1 id="wmTitle"></h1><p class="subtitle" id="wmIntro"></p>
 <div id="wmModes" class="mode-selection">
 <h2 id="wmModeTitle"></h2><p class="mode-description" id="wmModeDescription"></p>
 <div class="mode-cards">
-<button id="wmPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">📖</span><span class="mode-title" id="wmPracticeTitle"></span><span class="mode-time" id="wmPracticeTime"></span><span class="mode-detail"><span id="wmPracticeDetail"></span><br><span id="wmPracticeDetail2"></span></span></button>
-<button id="wmChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">⚡</span><span class="mode-title" id="wmChallengeTitle"></span><span class="mode-time" id="wmChallengeTime"></span><span class="mode-detail"><span id="wmChallengeDetail"></span><br><span id="wmChallengeDetail2"></span></span></button>
+<button id="wmPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /> </svg></span><span class="mode-title" id="wmPracticeTitle"></span><span class="mode-time" id="wmPracticeTime"></span><span class="mode-detail"><span id="wmPracticeDetail"></span><br><span id="wmPracticeDetail2"></span></span></button>
+<button id="wmChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg></span><span class="mode-title" id="wmChallengeTitle"></span><span class="mode-time" id="wmChallengeTime"></span><span class="mode-detail"><span id="wmChallengeDetail"></span><br><span id="wmChallengeDetail2"></span></span></button>
 </div></div>
 <div id="wmPlay" class="wm-panel" hidden><div class="wm-meta"><span id="wmRound"></span><span id="wmCount"></span><span id="wmClock"></span></div><div class="progress-track"><div class="progress-fill" id="wmBar"></div></div><div class="wm-grid"><div id="wmLeft"></div><div id="wmRight"></div></div><p id="wmFeedback" role="status"></p><button id="wmNext" class="wm-action" type="button" hidden></button></div>
 <div id="wmResult" class="wm-panel" hidden><p id="wmSummary"></p><p id="wmBest"></p><button id="wmRetry" class="wm-action" type="button"></button><button id="wmMenu" class="wm-action" type="button"></button></div>
 </section>
-<section id="listeningSection" hidden data-i18n-ignore>
+<section id="listeningSection" class="assessment-game" hidden data-i18n-ignore>
 <button class="text-back" id="lqBack" type="button"></button>
 <p class="eyebrow" id="lqEyebrow"></p>
 <h1 id="lqTitle"></h1><p class="subtitle" id="lqIntro"></p>
 <div id="lqModes" class="mode-selection">
 <h2 id="lqModeTitle"></h2><p class="mode-description" id="lqModeDescription"></p>
 <div class="mode-cards">
-<button id="lqPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">📖</span><span class="mode-title" id="lqPracticeTitle"></span><span class="mode-time" id="lqPracticeTime"></span><span class="mode-detail"><span id="lqPracticeDetail"></span><br><span id="lqPracticeDetail2"></span></span></button>
-<button id="lqChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true">⚡</span><span class="mode-title" id="lqChallengeTitle"></span><span class="mode-time" id="lqChallengeTime"></span><span class="mode-detail"><span id="lqChallengeDetail"></span><br><span id="lqChallengeDetail2"></span></span></button>
+<button id="lqPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /> </svg></span><span class="mode-title" id="lqPracticeTitle"></span><span class="mode-time" id="lqPracticeTime"></span><span class="mode-detail"><span id="lqPracticeDetail"></span><br><span id="lqPracticeDetail2"></span></span></button>
+<button id="lqChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg></span><span class="mode-title" id="lqChallengeTitle"></span><span class="mode-time" id="lqChallengeTime"></span><span class="mode-detail"><span id="lqChallengeDetail"></span><br><span id="lqChallengeDetail2"></span></span></button>
 </div></div>
 <div id="lqPlay" class="wm-panel" hidden><div class="wm-meta"><span id="lqCount"></span><span id="lqClock"></span></div><div class="progress-track"><div class="progress-fill" id="lqBar"></div></div><div class="lq-audio"><button id="lqListen" type="button" aria-label="Listen"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></button><p id="lqNote" role="status"></p><small id="lqRemaining"></small></div><div id="lqOptions"></div><div id="lqFeedback" role="status"></div><button id="lqAnswerAudio" class="wm-action" hidden type="button"></button><button id="lqNext" class="wm-action" hidden type="button"></button></div><div id="lqResult" class="wm-panel" hidden><p id="lqSummary"></p><p id="lqBest"></p><button id="lqRetry" class="wm-action" type="button"></button><button id="lqMenu" class="wm-action" type="button"></button></div></section>
-<section id="builderSection" hidden data-i18n-ignore>
+<section id="builderSection" class="assessment-game" hidden data-i18n-ignore>
 <button class="text-back" id="cbBack" type="button"></button>
 <p class="eyebrow" id="cbEyebrow"></p>
 <h1 id="cbTitle"></h1><p class="subtitle" id="cbIntro"></p>
 <div id="cbModes" class="mode-selection">
 <h2 id="cbModeTitle"></h2><p class="mode-description" id="cbModeDescription"></p>
 <div class="mode-cards">
-<button id="cbPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M12 7v14M3 4h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4v14h-4a5 5 0 0 0-5 3 5 5 0 0 0-5-3H3z"/></svg></span><span class="mode-title" id="cbPracticeTitle"></span><span class="mode-time" id="cbPracticeTime"></span><span class="mode-detail"><span id="cbPracticeDetail"></span><br><span id="cbPracticeDetail2"></span></span></button>
-<button id="cbChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></svg></span><span class="mode-title" id="cbChallengeTitle"></span><span class="mode-time" id="cbChallengeTime"></span><span class="mode-detail"><span id="cbChallengeDetail"></span><br><span id="cbChallengeDetail2"></span></span></button>
+<button id="cbPractice" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <rect width="7" height="7" x="14" y="3" rx="1" /> <path d="M10 21V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H3" /> </svg></span><span class="mode-title" id="cbPracticeTitle"></span><span class="mode-time" id="cbPracticeTime"></span><span class="mode-detail"><span id="cbPracticeDetail"></span><br><span id="cbPracticeDetail2"></span></span></button>
+<button id="cbChallenge" class="mode-card" type="button"><span class="mode-icon" aria-hidden="true"><svg class="assessment-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /> </svg></span><span class="mode-title" id="cbChallengeTitle"></span><span class="mode-time" id="cbChallengeTime"></span><span class="mode-detail"><span id="cbChallengeDetail"></span><br><span id="cbChallengeDetail2"></span></span></button>
 </div></div>
 <div id="cbPlay" class="wm-panel" hidden><div class="wm-meta"><span id="cbCount"></span><span id="cbClock"></span></div><div class="progress-track"><div class="progress-fill" id="cbBar"></div></div><div class="cb-prompt"><p id="cbPrompt"></p><h2 id="cbMeaning"></h2><p id="cbPinyin" class="pinyin"></p></div><div id="cbSlots"></div><div id="cbOptions"></div><button id="cbClear" type="button"></button><button id="cbCheck" class="wm-action" type="button"></button><div id="cbFeedback" role="status"></div><button id="cbAnswerAudio" class="wm-action" hidden type="button"></button><button id="cbNext" class="wm-action" hidden type="button"></button></div><div id="cbResult" class="wm-panel" hidden><p id="cbSummary"></p><p id="cbBest"></p><button id="cbRetry" class="wm-action" type="button"></button><button id="cbMenu" class="wm-action" type="button"></button></div></section>
 </main>
@@ -1598,7 +1617,7 @@ function showStage(stage) {
 
   window.scrollTo({
     top: 0,
-    behavior: "smooth"
+    behavior: window.MinssemMotion.scrollBehavior()
   });
 }
 
@@ -1611,7 +1630,9 @@ function showStageSelection() {
   stopSpeech();
 
   updateStageStars();
+  window.MinssemPhase2.decorateLesson(COURSE, lessonNumber);
   showStage("stageSelectionSection");
+  window.MinssemMotion.lessonReady(COURSE, lessonNumber);
   window.GameRecords?.refresh();
 }
 
@@ -1734,12 +1755,7 @@ function renderWord() {
   el("prevBtn").disabled =
     currentWordIndex === 0;
 
-  el("nextBtn").textContent =
-    currentWordIndex === words.length - 1
-      ? "단어 학습 완료 →"
-      : "다음 단어 →";
-
-  el("soundNote").textContent = "발음 듣기";
+  window.MinssemStudyUI.render("word", currentWordIndex, words.length);
 
   el("completeMessage").hidden = true;
   el("nextBtn").hidden = false;
@@ -1753,7 +1769,7 @@ function finishVocabulary() {
   el("nextBtn").hidden = true;
 
   el("completeMessage").scrollIntoView({
-    behavior: "smooth",
+    behavior: window.MinssemMotion.scrollBehavior(),
     block: "nearest"
   });
 }
@@ -1817,6 +1833,7 @@ function startFlash() {
   el("flashPlay").hidden = false;
   el("flashComplete").hidden = true;
 
+  el("flashUnitTitle").textContent = window.minssemLessonName(COURSE, lessonNumber, localStorage.getItem("minssem-language")) || lesson.title;
   showStage("flashSection");
   renderFlash();
 }
@@ -1859,10 +1876,8 @@ function renderFlash() {
   el("flashPrevBtn").disabled =
     flashIndex === 0;
 
-  el("flashNextBtn").textContent =
-    flashIndex === words.length - 1
-      ? "학습 완료 →"
-      : "다음 →";
+  window.MinssemStudyUI.render("flash", flashIndex, words.length);
+  window.MinssemStudyUI.showFace(false);
 }
 
 function flipFlash() {
@@ -1871,6 +1886,8 @@ function flipFlash() {
   el("flashPinyin").hidden = !flashFlipped;
   el("flashEn").hidden = !flashFlipped;
   el("flashKo").hidden = !flashFlipped;
+
+  window.MinssemStudyUI.showFace(flashFlipped);
 
   el("flashHint").textContent =
     flashFlipped
@@ -1881,6 +1898,7 @@ function flipFlash() {
     "aria-pressed",
     String(flashFlipped)
   );
+  window.MinssemMotion.fade(el("flashCard"));
 }
 
 function finishFlash() {
@@ -1891,7 +1909,7 @@ function finishFlash() {
   el("flashComplete").hidden = false;
 
   el("flashComplete").scrollIntoView({
-    behavior: "smooth",
+    behavior: window.MinssemMotion.scrollBehavior(),
     block: "nearest"
   });
 }
@@ -1932,7 +1950,7 @@ el("flashSoundBtn").addEventListener(
     if (!words.length) return;
 
     speakChinese(
-      words[flashIndex].hanzi, undefined, undefined, { pinyin: words[flashIndex].pinyin }
+      words[flashIndex].hanzi, window.MinssemStudyUI.flashAudioNote, undefined, { pinyin: words[flashIndex].pinyin }
     );
   }
 );
@@ -1963,6 +1981,7 @@ let wrongAnswers = [];
 ====================================== */
 
 function showModeSelection() {
+  el("quizTitle").textContent = localStorage.getItem("minssem-language") === "en" ? "Vocabulary Quiz" : "어휘 퀴즈";
   stopTimer();
   stopSpeech();
 
@@ -2130,6 +2149,11 @@ function startQuiz(mode) {
       ? "challenge"
       : "practice";
 
+  const english = localStorage.getItem("minssem-language") === "en";
+  el("quizTitle").textContent = quizMode === "challenge"
+    ? (english ? "Speed Quiz" : "스피드 퀴즈")
+    : (english ? "Vocabulary Quiz" : "어휘 퀴즈");
+
   quizQuestions = createQuizQuestions();
   beginTracking(quizMode);
 
@@ -2174,11 +2198,15 @@ function renderQuizQuestion() {
   el("quizCounter").textContent =
     `${quizIndex + 1} / ${quizQuestions.length}`;
 
+  const meter = el("quizProgress").parentElement;
+  meter.setAttribute("aria-valuemax", String(quizQuestions.length));
+  meter.setAttribute("aria-valuenow", String(quizIndex + 1));
   el("quizProgress").style.width =
     `${(quizIndex + 1) /
       quizQuestions.length * 100}%`;
 
   el("quizFeedback").textContent = "";
+  delete el("quizFeedback").dataset.outcome;
   el("quizAnswerDetail").hidden = true;
   el("quizNextQuestion").hidden = true;
 
@@ -2196,6 +2224,7 @@ function renderQuizQuestion() {
 
     const hanzi = document.createElement("div");
     hanzi.className = "quiz-hanzi";
+    hanzi.lang = "zh-CN";
     hanzi.textContent = word.hanzi;
 
     prompt.appendChild(hanzi);
@@ -2242,6 +2271,7 @@ function renderQuizQuestion() {
     } else {
       const hanzi = document.createElement("span");
       hanzi.className = "quiz-option-hanzi";
+      hanzi.lang = "zh-CN";
       hanzi.textContent = choice.hanzi;
 
       button.appendChild(hanzi);
@@ -2254,6 +2284,7 @@ function renderQuizQuestion() {
     optionsContainer.appendChild(button);
   });
 
+  if (quizMode !== "challenge") window.MinssemMotion.fade(prompt);
   questionStarted = performance.now();
   questionPrompt = prompt.textContent;
   questionLanguage = localStorage.getItem("minssem-language") === "en" ? "en" : "ko";
@@ -2287,7 +2318,7 @@ function checkQuizAnswer(selectedWord, selectedButton) {
     selectedButton.classList.add("correct");
 
     el("quizFeedback").textContent =
-      (questionLanguage === "en" ? "Correct! 🎉" : "정답이에요! 🎉");
+      (questionLanguage === "en" ? "Correct!" : "정답이에요!");
 
     el("quizFeedback").style.color =
       "#23845e";
@@ -2309,8 +2340,11 @@ function checkQuizAnswer(selectedWord, selectedButton) {
     });
   }
 
+  window.MinssemAssessmentUI.feedback(el("quizFeedback"), isCorrect ? "correct" : "wrong");
+  if (isCorrect && quizMode !== "challenge") window.MinssemMotion.stroke(el("quizFeedback"));
   highlightCorrectAnswer(correctWord);
   disableQuizOptions();
+  window.MinssemAssessmentUI.markOptions(el("quizOptions"));
 
   scheduleNextQuestion();
 }
@@ -2402,6 +2436,10 @@ function updateTimerDisplay() {
   const timerFill = el("timerFill");
 
   timerValue.textContent = timeLeft;
+  window.MinssemAssessmentUI.setIcon(
+    el("timerStateIcon"),
+    timeLeft <= 0 ? "timer-off" : timeLeft <= 5 ? "circle-alert" : "timer"
+  );
 
   const percentage =
     Math.max(0, timeLeft / CHALLENGE_TIME * 100);
@@ -2442,13 +2480,15 @@ function handleTimeOut() {
   });
 
   el("quizFeedback").textContent =
-    (questionLanguage === "en" ? "⏰ Time is up! Check the correct answer." : "⏰ 시간 초과! 정답을 확인해 보세요.");
+    (questionLanguage === "en" ? "Time is up! Check the correct answer." : "시간 초과! 정답을 확인해 보세요.");
 
   el("quizFeedback").style.color =
     "#d15c4e";
+  window.MinssemAssessmentUI.feedback(el("quizFeedback"), "timeout");
 
   highlightCorrectAnswer(correctWord);
   disableQuizOptions();
+  window.MinssemAssessmentUI.markOptions(el("quizOptions"));
 
   scheduleNextQuestion();
 }
@@ -2500,15 +2540,17 @@ function finishQuiz() {
     isChallenge
       ? "다시 도전하기 →"
       : "다시 연습하기 →";
+  window.MinssemAssessmentUI.prependIcon(el("retryQuizBtn"), "refresh-cw");
 
   renderWrongAnswerReview();
+  if (!isChallenge) window.MinssemMotion.fade(el("reviewSection"), "panel");
   finishTracking();
 
   updateBackLinks();
 
   window.scrollTo({
     top: 0,
-    behavior: "smooth"
+    behavior: window.MinssemMotion.scrollBehavior()
   });
 }
 
@@ -2697,7 +2739,7 @@ function retryWrongWords() {
 
   window.scrollTo({
     top: 0,
-    behavior: "smooth"
+    behavior: window.MinssemMotion.scrollBehavior()
   });
 }
 

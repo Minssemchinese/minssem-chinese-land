@@ -1,0 +1,246 @@
+/* Learning records, existing achievements, and administrator information architecture. */
+.records-page:not(.records-account) main {
+  box-sizing: border-box;
+  max-inline-size: calc(var(--vl-records-max) + 2 * var(--vl-gutter));
+  padding-inline: var(--vl-gutter);
+}
+.records-page .mp-head,
+.records-management .management-header,
+.records-management .library-header {
+  max-inline-size: none;
+  padding-inline: max(var(--vl-gutter), calc((100% - var(--vl-records-max)) / 2));
+}
+.records-page :is(.management-heading,.library-summary,.management-tools,.student-filters) > * {
+  min-inline-size: 0;
+}
+.records-page :is(.mp-card,.mp-menu,.management-stat,.student-surface,.detail-section,.detail-course,.library-summary,.selection-panel,.account-card) {
+  border-color: var(--vl-border);
+  border-radius: var(--vl-card-radius);
+  box-shadow: none;
+}
+.records-page :is(.muted,.panel-copy,.student-activity,.library-note) {
+  color: var(--vl-muted);
+}
+.records-page :is(#title,#name,.student-name,.dashboard-name,.mp-menu-text,.student-person,.library-summary,.records-cell-value) {
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
+}
+.records-page #status:not(:empty) {
+  padding: 12px 16px;
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-control-radius);
+  background: var(--vl-surface);
+  color: var(--vl-muted);
+}
+.records-page #status[data-state="error"] {
+  color: var(--vl-error);
+  border-color: var(--vl-error);
+  background: #faf0ed;
+}
+.records-page #status:empty { display: none; }
+.records-page :is(.back,.management-back,#accountBack,.mp-btn,.quiet-button,.solid-button,.detail-tab,#filters button,.student-row-actions button,.account-submit,.password-field button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--vl-control-min);
+  min-inline-size: var(--vl-control-min);
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.records-page :is(button,a,input,select,[tabindex]):focus-visible {
+  outline: var(--vl-focus-size) solid var(--vl-focus-color);
+  outline-offset: 2px;
+}
+
+.learning-dashboard #content { gap: 16px; }
+.learning-dashboard .dashboard-resume {
+  display: grid;
+  gap: 12px;
+  background: var(--vl-sage);
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-learning-radius);
+  padding: var(--vl-card-space);
+}
+.dashboard-resume-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--vl-primary);
+}
+.dashboard-resume-heading .mp-icon { margin: 0; flex: none; }
+.dashboard-resume-heading h2 { margin: 0; }
+.learning-dashboard .dashboard-position { margin: 0; color: var(--vl-ink); font-weight: var(--vl-weight-title); }
+.learning-dashboard .dashboard-resume .mp-btn { justify-self: start; margin: 0; }
+.learning-dashboard .dashboard-resume .bar { margin: 0; background: var(--vl-surface); }
+.learning-dashboard .bar span,
+.achievement-collection .badge-progress-bar span { background: var(--vl-primary); }
+.dashboard-identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block-start: 10px;
+  border-block-start: 1px solid var(--vl-border);
+}
+.learning-dashboard .dashboard-empty { margin: 0; color: var(--vl-muted); }
+.learning-dashboard .dashboard-metrics,
+.learning-dashboard .dashboard-record-links {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.learning-dashboard .dashboard-metrics .mp-card { min-inline-size: 0; }
+.learning-dashboard .dashboard-metrics .metric { font-variant-numeric: tabular-nums; }
+.learning-dashboard .dashboard-section-title { margin: 12px 0 0; }
+.learning-dashboard .dashboard-record-links { grid-template-columns: minmax(0,1fr); }
+.learning-dashboard .mp-menu { height: 100%; }
+.learning-dashboard .mp-menu .mp-chevron { color: var(--vl-primary); }
+.learning-dashboard .mp-stars { display: inline-flex; gap: 3px; }
+.learning-dashboard .mp-stars svg {
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--vl-muted);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linejoin: round;
+}
+.learning-dashboard .mp-stars svg.earned { color: var(--vl-reward); fill: currentColor; }
+.learning-dashboard .mp-list > .mp-row { gap: 10px; }
+.learning-dashboard .mp-select { max-inline-size: 100%; }
+
+.achievement-collection #summary { padding: var(--vl-card-space); }
+.achievement-collection #filters button[aria-pressed="true"] {
+  background: var(--vl-sage);
+  color: var(--vl-primary);
+  border-color: var(--vl-primary);
+}
+.achievement-collection #badges {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+.achievement-collection .achievement { min-inline-size: 0; padding: 16px 12px; }
+.achievement-collection .achievement:not(.locked) {
+  border-color: var(--vl-reward);
+  box-shadow: 0 2px 10px rgb(36 55 42 / .06);
+}
+.achievement-collection .achievement.locked :is(strong,.badge-state) { color: var(--vl-muted); }
+.achievement-collection .achievement:not(.locked) .badge-state { color: var(--vl-reward); }
+
+.records-management .management-main,
+.records-management .assessment-library { padding-block-start: 24px; }
+.records-management .management-heading { gap: 16px; }
+.records-management .student-surface,
+.records-management .detail-section,
+.records-management .library-summary { padding: var(--vl-card-space); }
+.student-management .student-filters { align-items: end; gap: 12px; }
+.student-management .student-filters :is(input,select) { inline-size: 100%; min-inline-size: 0; }
+.student-management .student-row { gap: 12px; grid-template-columns: minmax(0,1fr); }
+.student-management .student-row :is(.student-activity,.student-row-actions) { padding-inline-start: 0; }
+.student-management .student-row-actions { justify-content: flex-start; gap: 8px; }
+.student-management .student-row-actions > * { flex: 0 1 auto; }
+.student-management .student-avatar { flex: none; background: var(--vl-sage); color: var(--vl-primary); }
+.records-management :is(.course-badge,.course-option:has(input:checked),.detail-tab[aria-current="page"]) {
+  color: var(--vl-primary);
+  background: var(--vl-sage);
+  border-color: var(--vl-border);
+}
+.records-management .management-tools { max-inline-size: 100%; flex-wrap: wrap; }
+.records-management :is(.management-dialog,.permission-drawer) {
+  border-radius: var(--vl-modal-radius);
+  max-inline-size: calc(100% - 2 * var(--vl-gutter));
+}
+.records-management :is(.drawer-actions,.management-dialog-actions) { flex-wrap: wrap; }
+.records-management .detail-tabs { gap: 6px; }
+.records-management .detail-tab { flex: 1 1 auto; text-align: center; }
+.records-management .detail-section { container: detail-table / inline-size; }
+.records-management .detail-table-wrap { margin-inline: 0; }
+.records-management .detail-table-wrap table { table-layout: fixed; inline-size: 100%; min-inline-size: 0; }
+.records-management .detail-table-wrap :is(th,td) { overflow-wrap: anywhere; white-space: normal; }
+.records-management .detail-session-select { max-inline-size: 100%; }
+.records-management .records-cell-label { display: none; }
+.records-sr-only {
+  position: absolute !important;
+  clip-path: inset(50%);
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.records-empty { border-inline-start: 3px solid var(--vl-border); padding-inline-start: 12px; }
+.assessment-management :is(.bank-filters,.library-selector) { min-inline-size: 0; }
+.assessment-management :is(.bank-filters,.library-selector) > * { min-inline-size: 0; }
+.assessment-management :is(#viewBank,#tryExam,#resetFilters,.answer-toggle) { min-block-size: 44px; }
+.records-account #accountIdentity { overflow-wrap: anywhere; }
+.records-account .account-card { padding: var(--vl-card-space); }
+.assessment-formal .test-history {
+  padding: var(--vl-card-space);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-learning-radius);
+}
+.assessment-formal .test-history:empty { display: none; }
+.assessment-formal .test-history-link {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--vl-control-min);
+  color: var(--vl-primary);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) {
+  .learning-dashboard .dashboard-record-links { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .achievement-collection #badges { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .student-management .student-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 1024px) {
+  .learning-dashboard .dashboard-metrics,
+  .achievement-collection #badges { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .student-management .student-row { grid-template-columns: 1.2fr 1fr 1fr minmax(0,auto); }
+}
+@container detail-table (max-width: 530px) {
+  .records-management .detail-table-wrap { overflow: visible; border: 0; }
+  .records-management .detail-table-wrap table,
+  .records-management .detail-table-wrap tbody { display: block; }
+  .records-management .detail-table-wrap thead {
+    position: absolute;
+    clip-path: inset(50%);
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+  }
+  .records-management .detail-table-wrap tbody tr {
+    display: grid;
+    margin-block-end: 10px;
+    background: var(--vl-surface);
+    border: 1px solid var(--vl-border);
+    border-radius: var(--vl-card-radius);
+    overflow: hidden;
+  }
+  .records-management .detail-table-wrap td {
+    display: grid;
+    grid-template-columns: minmax(0,2fr) minmax(0,3fr);
+    gap: 10px;
+    padding: 8px 12px;
+    text-align: start;
+  }
+  .records-management .records-cell-label { display: block; color: var(--vl-muted); font-weight: var(--vl-weight-label); }
+}
+
+.learning-dashboard .course-level-navigation {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  overflow-x: visible;
+}
+.learning-dashboard .course-level-tab {
+  min-inline-size: var(--vl-control-min);
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.student-management :is(.subtle-action,.new-students-summary,.icon-close) {
+  min-block-size: var(--vl-control-min);
+  min-inline-size: var(--vl-control-min);
+}
+.student-management .student-row-actions .danger-action { color: var(--vl-error); }

@@ -39,13 +39,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  book:'M12 6v16M2 3h5a5 5 0 0 1 5 3 5 5 0 0 1 5-3h5v16h-5a5 5 0 0 0-5 3 5 5 0 0 0-5-3H2z',
  route:'M6 6a3 3 0 1 0 0-6 3 3 0 0 0 0 6M18 24a3 3 0 1 0 0-6 3 3 0 0 0 0 6M6 6v5a4 4 0 0 0 4 4h4a4 4 0 0 1 4 4',
  bolt:'m13 2-9 12h7l-1 8 10-12h-7z'};
-function svg(name){const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('class','action-svg');e.setAttribute('aria-hidden','true');const p=document.createElementNS(e.namespaceURI,'path');p.setAttribute('d',paths[name]||paths.book);e.append(p);return e;}
+// Lucide Outline, approved shared controls. See licenses/Lucide.txt.
+const sharedIcons = Object.freeze({
+  "library": "<path d=\"M12 7v14\" /> <path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\" />",
+  "assess": "<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /> <path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /> <path d=\"m9 14 2 2 4-4\" />",
+  "settings": "<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" />",
+  "search": "<circle cx=\"11\" cy=\"11\" r=\"8\" /> <path d=\"m21 21-4.3-4.3\" />"
+});
+function svg(name, shared = false) {
+  const e = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  e.setAttribute('viewBox', '0 0 24 24');
+  e.setAttribute('class', 'action-svg');
+  e.setAttribute('aria-hidden', 'true');
+  e.setAttribute('focusable', 'false');
+  if (shared && sharedIcons[name]) {
+    e.innerHTML = sharedIcons[name];
+  } else {
+    const p = document.createElementNS(e.namespaceURI, 'path');
+    p.setAttribute('d', paths[name] || paths.book);
+    e.append(p);
+  }
+  return e;
+}
 const controls={viewBank:'library',tryExam:'assess',testPreviewLink:'assess',openInvite:'userPlus',accountLink:'settings',resetFilters:'search'};
-function decorate(){for(const[id,name]of Object.entries(controls)){const e=document.getElementById(id);if(e&&!e.querySelector('.action-svg'))e.prepend(svg(name));}
+function decorate(){for(const[id,name]of Object.entries(controls)){const e=document.getElementById(id);if(e&&!e.querySelector('.action-svg'))e.prepend(svg(name, true));}
  const tiles={'#chooseVocabBtn .stage-choice-icon':'book','#chooseFlashBtn .stage-choice-icon':'flash','#chooseQuizBtn .stage-choice-icon':'bolt','#chooseMatchBtn .stage-choice-icon':'puzzle','#chooseListeningBtn .stage-choice-icon':'headset','#chooseBuilderBtn .stage-choice-icon':'library','#chooseAssessmentBtn .stage-choice-icon':'assess'};
  for(const[selector,name]of Object.entries(tiles)){const e=document.querySelector(selector);if(e&&!e.dataset.semanticIcon){const s=svg(name);s.setAttribute('class','ui-icon');e.replaceChildren(s);e.dataset.semanticIcon=name;}}
  for(const [selector,name]of [['#hsk79Link','compass'],['#startLink','book']]){const tile=document.querySelector(selector)?.closest('.course')?.querySelector('.course-icon');if(tile&&!tile.dataset.semanticIcon){const s=svg(name);s.setAttribute('class','ui-icon');tile.replaceChildren(s);tile.dataset.semanticIcon=name;}}
 }
-function init(){decorate();for(const id of Object.keys(controls)){const e=document.getElementById(id);if(e)new MutationObserver(()=>{if(!e.querySelector('.action-svg'))e.prepend(svg(controls[id]));}).observe(e,{childList:true});}}
+function init(){decorate();for(const id of Object.keys(controls)){const e=document.getElementById(id);if(e)new MutationObserver(()=>{if(!e.querySelector('.action-svg'))e.prepend(svg(controls[id], true));}).observe(e,{childList:true});}}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

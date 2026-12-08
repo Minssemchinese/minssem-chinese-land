@@ -1,0 +1,34 @@
+/* Opt in only on the map and lesson documents. The script skips unmatched routes. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  :root:has([data-vl-shared]) { view-transition-name: none; }
+  [data-vl-shared] { view-transition-name: vl-lesson-art; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(vl-lesson-art) {
+    animation-duration: var(--vl-motion-map-lesson);
+    animation-timing-function: var(--vl-motion-standard);
+  }
+  ::view-transition-old(vl-lesson-art),
+  ::view-transition-new(vl-lesson-art) {
+    animation-duration: var(--vl-motion-map-lesson);
+    animation-timing-function: var(--vl-motion-standard);
+  }
+}
+
+/* A decorative cover can be the named target during the existing access check.
+   The lesson section itself retains its original visibility and access rules. */
+.container:has(> #vlLessonPreview) { position: relative; }
+#vlLessonPreview:not([hidden]) {
+  position: absolute;
+  inset-block-start: calc(44px + var(--vl-card-space));
+  inset-inline-start: calc(21px + var(--vl-card-space));
+  visibility: visible;
+  pointer-events: none;
+}
+@media (max-width: 640px) {
+  #vlLessonPreview:not([hidden]) {
+    inset-block-start: calc(28px + var(--vl-card-space));
+    inset-inline-start: calc(16px + var(--vl-card-space));
+  }
+}

@@ -9,7 +9,6 @@
 <title>HSK 1급 · 새싹 마을 | 민쌤중국어 어휘랜드</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
 
 :root {
   --bg: #f8faf9;
@@ -577,12 +576,15 @@ h1 {
 }
 </style>
 <link rel="stylesheet" href="language.css?v=ux-1">
-<link rel="stylesheet" href="ui.css?v=finish-1">
-<script defer src="icons.js?v=studio-polish-1"></script>
+<link rel="stylesheet" href="ui.css?v=finish-1-phase1">
+<script defer src="icons.js?v=studio-polish-1-phase1"></script>
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=expressions-1"></script>
-<link rel="stylesheet" href="design-system.css?v=studio-polish-1"></head>
+<link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase6"><link rel="stylesheet" href="phase2.css?v=1">
+<script src="phase2-art.js?v=units-final-1"></script>
+<script src="phase2-design.js?v=units-final-1"></script>
+<script src="phase6-motion.js?v=1"></script><link rel="stylesheet" href="phase6-navigation.css?v=1"></head>
 
-<body>
+<body class="phase2-map">
 
 <header class="topbar">
   <a class="brand" href="index.html" data-i18n-ignore="true"><svg class="brand-book" viewBox="0 0 56 56" aria-hidden="true"><path d="M4 8 Q17 5 26.5 14 L26.5 49 Q16 40 4 43 Z M52 8 Q39 5 29.5 14 L29.5 49 Q40 40 52 43 Z" fill="#417C69"/><path d="M10 17 Q16 16 21 20 M10 24 Q16 23 21 27 M10 31 Q16 30 21 34 M35 20 Q40 16 46 17 M35 27 Q40 23 46 24 M35 34 Q40 30 46 31" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/></svg><span class="brand-copy"><span class="brand-ko" lang="ko">민쌤중국어</span><span class="brand-en" lang="en">CHINESE VOCABULARY LAND</span></span></a>
@@ -927,7 +929,7 @@ function openArea(areaId) {
   el("mapEyebrow").style.color = currentArea.color;
 
   renderAreaMap();
-  window.scrollTo({top:0, behavior:"smooth"});
+  window.scrollTo({top:0, behavior:window.MinssemMotion.scrollBehavior()});
 }
 
 function renderAreaMap() {
@@ -1035,7 +1037,7 @@ container.appendChild(path);
       );
       circle.addEventListener("click", () => {
         window.location.href =
-          `lesson.html?lesson=${lesson}`;
+          `lesson.html?course=hsk1&lesson=${lesson}`;
       });
     }
 
@@ -1067,6 +1069,12 @@ container.appendChild(path);
 
     node.append(circle, number, starRow, status);
     container.appendChild(node);
+  });
+
+  window.MinssemPhase2.decorateMap({
+    container, course: "hsk1", start: area.start, progress,
+    playable: lesson => availableLessons.has(lesson) && isLessonUnlocked(lesson),
+    summary: el("mapProgressCard")
   });
 
   const finish = el("areaFinish");
@@ -1109,7 +1117,7 @@ function goBack() {
   el("areaMap").hidden = true;
   el("areaSelection").hidden = false;
   renderAreaSelection();
-  window.scrollTo({top:0,behavior:"smooth"});
+  window.scrollTo({top:0,behavior:window.MinssemMotion.scrollBehavior()});
 }
 
 el("backButton").addEventListener("click", goBack);
