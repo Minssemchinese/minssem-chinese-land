@@ -135,7 +135,6 @@
   text-align: center;
   font-size: .8125rem;
 }
-.phase3-study .study-audio-status[data-audio-ready="true"] { visibility: hidden; }
 .phase3-study .study-controls {
   display: grid;
   grid-template-columns: minmax(44px, 1fr) minmax(44px, 1fr) minmax(44px, 1fr);
@@ -220,4 +219,47 @@ main.container:has(> .phase3-study:not([hidden])) {
   height: var(--vl-icon-quiet);
   vertical-align: middle;
   stroke-width: var(--vl-icon-quiet-stroke);
+}
+
+.phase3-study #flashCard.study-swipe-enabled { touch-action: pan-y pinch-zoom; }
+
+/* Keep the same reading rhythm for the word and reveal surfaces. */
+.phase3-study :is(.hanzi, .flash-hanzi) { line-break: strict; }
+.phase3-study :is(.pinyin, .flash-pinyin) { line-height: 1.5; }
+.phase3-study .study-definition { padding-block-start: 16px; }
+.phase3-study :is(#meaningEn, #flashEn):lang(ko) { word-break: keep-all; }
+
+.phase3-study .study-audio-status {
+  min-block-size: 1.5em;
+  line-height: 1.5;
+}
+.phase3-study .study-audio-status[data-study-audio="ready"] { visibility: hidden; }
+.phase3-study .study-audio-status[data-study-audio="error"] { color: var(--vl-error); }
+.phase3-study .study-audio-status[data-study-audio="ended"] { color: var(--vl-success); }
+.phase3-study .study-controls .study-pronunciation[data-audio-state="error"] {
+  color: var(--vl-error);
+  border-color: currentColor;
+}
+.phase3-study .study-controls .study-pronunciation[data-audio-state="loading"] svg { opacity: .55; }
+.phase3-study .study-controls .study-pronunciation[data-audio-state="playing"] { border-color: var(--vl-primary); }
+
+.phase2-lesson #stageSelectionSection [data-mode-purpose="learn"] { background: var(--vl-bg); }
+.phase2-lesson #stageSelectionSection [data-mode-purpose="review"] .stage-choice-icon {
+  background: var(--vl-bg);
+  border: 1px solid var(--vl-border);
+}
+
+@media (max-width: 599px) {
+  .phase3-study .progress-top { margin-block-start: 16px; }
+  .phase3-study .flash-card { min-block-size: 264px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .phase3-study .study-controls > button:not(:disabled),
+  .phase2-lesson #stageSelectionSection .stage-choice:not(:disabled) {
+    transition: background-color 120ms var(--vl-motion-direct), border-color 120ms var(--vl-motion-direct);
+  }
+  .phase3-study .study-controls > button:not(:disabled):active,
+  .phase2-lesson #stageSelectionSection .stage-choice:not(:disabled):active {
+    transform: translateY(1px);
+  }
 }

@@ -4,7 +4,6 @@
   const art = window.MinssemPhase2Art;
   const translate = (ko, en) => document.documentElement.lang === 'en' ? en : ko;
   const svgNS = 'http://www.w3.org/2000/svg';
-  const levelCounts = {hsk1: 15, hsk2: 15, hsk3: 18};
   const activityIcons = {
     chooseVocabBtn: 'book-open',
     chooseFlashBtn: 'layers',
@@ -33,6 +32,12 @@
   // Split the existing cubic path at the nodes, preserving its control points.
   function drawRoute(svg, earned) {
     const original = svg.querySelector('path:not([class])');
+    const existing = svg.querySelectorAll('[data-vl-route]');
+    if (existing.length) {
+      existing.forEach((path, index) => path.setAttribute('class', earned[index] > 0
+        ? 'phase2-route-complete' : 'phase2-route-incomplete'));
+      return;
+    }
     if (!original) return;
     const segments = original.getAttribute('d').match(/[MCS][^MCS]+/g);
     const coords = command => command.slice(1).trim().split(/\s+/).map(Number);
@@ -48,6 +53,7 @@
         `M${x} ${y} C${a} ${b} ${c} ${d} ${endX} ${endY}`,
         earned[index] > 0 ? 'phase2-route-complete' : 'phase2-route-incomplete'
       );
+      path.setAttribute('data-vl-route', '');
       [x, y, controlX, controlY] = [endX, endY, c, d];
       return path;
     });
@@ -62,11 +68,14 @@
   }
 
   function decorateMap({container, course, start, progress, playable, summary}) {
+    const startLabel = container.closest('.map-board')?.querySelector('.map-board-heading');
+    if (startLabel) startLabel.textContent = translate('시작 ↓', 'START ↓');
     const nodes = [...container.querySelectorAll('.lesson-node')];
     const earned = progress.stars.slice(start - 1, start - 1 + nodes.length);
     const currentIndex = progress.stars.findIndex((stars, i) => !stars && playable(i + 1));
     const currentNode = nodes[currentIndex - (start - 1)];
-    drawRoute(container.querySelector('.path-svg'), earned);
+    const svg = container.querySelector('.path-svg');
+    drawRoute(svg, earned);
 
     nodes.forEach((node, index) => {
       const lesson = start + index;
@@ -88,7 +97,7 @@
         : isCurrent ? translate('현재 단원', 'Current lesson')
         : translate('학습 가능', 'Available');
       node.dataset.lesson = lesson;
-      if(!button.disabled) window.MinssemMotion.bindMapNode(button, course, lesson, progress, playable);
+      if(!button.disabled) window.MinssemMotion.bindMapNode(button, course, lesson, start, progress, playable);
       node.style.left = node.style.left.match(/\d+(?:\.\d+)?%/)?.[0] || node.style.left;
       button.classList.toggle('current', isCurrent);
       button.classList.toggle('completed', complete);
@@ -111,7 +120,7 @@
       }
     });
 
-    window.MinssemMotion.showUnlock(nodes, course, progress, playable);
+    window.MinssemMotion.showUnlock(nodes, svg, course, progress, playable);
     const stats = progress.range(start, start + nodes.length - 1);
     const meter = summary.querySelector('.progress-track');
     meter.setAttribute('role', 'progressbar');
@@ -123,17 +132,41 @@
     const note = document.createElement('div');
     note.className = 'phase2-map-summary';
     note.dataset.i18nIgnore = '';
-    const location = document.createElement('span');
-    location.innerHTML = art.icons.target;
+    const location = document.createElement('div');
+    location.className = 'map-current-position';
     if (currentIndex >= 0) {
       const label = window.minssemLessonName?.(course, currentIndex + 1, document.documentElement.lang) || String(currentIndex + 1);
-      location.append(translate(`현재 학습 위치 · ${label}`, `Current lesson · ${label}`));
+      const heading = document.createElement('span');
+      heading.textContent = translate('현재 학습 위치', 'Current lesson');
+      const title = document.createElement('strong');
+      title.textContent = label;
+      location.append(heading, title);
+      const target = currentNode?.querySelector('button:not(:disabled)');
+      if (target) {
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'map-resume';
+        action.textContent = translate('이어서 학습하기', 'Continue learning');
+        action.addEventListener('click', () => target.click());
+        location.append(action);
+      }
     } else {
-      location.append(translate('현재 열려 있는 미완료 단원이 없습니다.', 'There are no unfinished lessons open.'));
+      location.textContent = translate('현재 열려 있는 미완료 단원이 없습니다.', 'There are no unfinished lessons open.');
     }
-    const stars = document.createElement('span');
+    const stars = document.createElement('p');
+    stars.className = 'map-context';
     stars.textContent = translate(`획득한 별 ${stats.stars} / ${stats.maxStars}`, `Stars earned ${stats.stars} / ${stats.maxStars}`);
     note.append(location, stars);
+    if (currentIndex >= 0 && currentIndex + 1 < progress.lessonCount) {
+      const next = currentIndex + 2;
+      const name = window.minssemLessonName?.(course, next, document.documentElement.lang) || String(next);
+      const recommendation = document.createElement('p');
+      recommendation.className = 'map-context';
+      recommendation.textContent = playable(next)
+        ? translate(`다음 추천 단원 · ${name}`, `Recommended next · ${name}`)
+        : translate(`다음 단원 · ${name} (잠김)`, `Next lesson · ${name} (locked)`);
+      note.append(recommendation);
+    }
     summary.append(note);
   }
 
@@ -162,52 +195,5 @@
     }
   }
 
-  function showLevelProgress() {
-    let lastScope = '';
-    let revision = 0;
-    const cards = [...document.querySelectorAll('.grid > a.card.active')];
-    const draw = async (card, course, userId, currentRevision) => {
-      const stats = await window.MinssemProgress.load({userId, course, lessonCount: levelCounts[course]});
-      if (revision !== currentRevision || card.hidden) return;
-      const node = document.createElement('div');
-      node.className = 'phase2-level-progress';
-      const label = document.createElement('span');
-      label.textContent = translate(`학습 진행 ${stats.completed} / ${stats.lessonCount}`, `Progress ${stats.completed} / ${stats.lessonCount}`);
-      const meter = document.createElement('progress');
-      meter.max = stats.lessonCount;
-      meter.value = stats.completed;
-      meter.setAttribute('aria-label', translate('급수별 학습 진행률', 'Level learning progress'));
-      node.append(label, meter);
-      card.querySelector('.status').before(node);
-      if (stats.completed > 0 && stats.completed < stats.lessonCount) {
-        card.querySelector('.status').textContent = translate('이어서 학습하기 →', 'Continue learning →');
-      }
-    };
-    async function refresh() {
-      const denied = document.documentElement.matches('.course-access-pending,.course-access-denied');
-      const available = denied ? [] : cards.filter(card => !card.hidden);
-      const scope = [document.documentElement.lang, ...available.map(card => card.href)].join('|');
-      if (scope === lastScope) return;
-      lastScope = scope;
-      const currentRevision = ++revision;
-      document.querySelectorAll('.phase2-level-progress').forEach(node => node.remove());
-      if (!available.length) return;
-      try {
-        const {data, error} = await window.MinssemAuth.getUser();
-        if (error || !data?.user || revision !== currentRevision) return;
-        await Promise.allSettled(available.map(card => {
-          const course = card.getAttribute('href').replace('.html', '');
-          return draw(card, course, data.user.id, currentRevision);
-        }));
-      } catch {
-        // The existing course links remain available if progress cannot load.
-      }
-    }
-    const observer = new MutationObserver(refresh);
-    observer.observe(document.documentElement, {attributes: true, attributeFilter: ['lang', 'class']});
-    cards.forEach(card => observer.observe(card, {attributes: true, attributeFilter: ['hidden']}));
-    refresh();
-  }
-
-  window.MinssemPhase2 = {decorateMap: attachMap, decorateLesson, showLevelProgress, setLessonArt};
+  window.MinssemPhase2 = {decorateMap: attachMap, decorateLesson, setLessonArt};
 })();

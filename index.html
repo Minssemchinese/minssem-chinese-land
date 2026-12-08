@@ -245,17 +245,13 @@
 <link rel="stylesheet" href="ui.css?v=new-students-1-phase1">
 <script defer src="icons.js?v=studio-polish-1-phase1"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1"><style>header .header-right,header .auth-area{gap:12px!important}header .auth-area .auth-link,header .auth-area .auth-name{min-width:0!important;width:auto!important;padding-inline:4px!important;white-space:nowrap} @media(max-width:600px){header .header-right,header .auth-area{gap:8px!important}}</style>
-<style id="course-spacing-update">
-#courses .courses > .course { box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; padding: 28px; min-height: 240px; height: auto; gap: 0; }
-#courses .course .course-icon { margin: 0 0 20px; }
-#courses .course h3 { margin: 0 0 16px; }
-#courses .course p:not(.comingSoon) { margin: 0 0 24px; min-height: 0; }
-#courses .course .course-link, #courses .course #startLink, #courses .course .comingSoon { margin: auto 0 0; padding: 0; min-height: 0; line-height: 1.6; }
-@media (max-width: 700px) { #courses .courses > .course { min-height: 0; padding: 24px; } }
-</style>
+
 <style>
 @media(max-width:700px){body>header{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center!important;gap:12px 16px!important;padding:16px 20px!important}body>header>.brand{grid-column:1;grid-row:1;min-width:0;width:100%;max-width:none}body>header>.header-right{display:contents!important}body>header .language-select{grid-column:2;grid-row:1;min-height:44px;margin:0!important}body>header .auth-area{grid-column:1/-1;grid-row:2;display:flex;justify-content:flex-start;gap:8px 14px!important;border-top:1px solid #e4ece7;padding-top:10px}body>header .auth-area .auth-link{font-size:13px;min-height:44px;padding:6px 0!important}body>header .auth-area .auth-name{flex-basis:100%;font-size:13px;color:#60746b}body>header .brand-copy{min-width:0}body>header .brand-ko{white-space:nowrap}body>header .brand-en{font-size:9px;white-space:nowrap}}
 </style><style>@media(max-width:700px){body>header{display:flex!important;flex-direction:column;align-items:stretch!important;position:relative}body>header>.brand{width:calc(100% - 104px);min-height:44px}body>header>.header-right{display:flex!important;flex-direction:column;align-items:stretch;width:100%;min-width:0}body>header .language-select{position:absolute;top:16px;right:20px}body>header .auth-area{width:100%;margin-top:0}}</style><link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase1"><link rel="stylesheet" href="phase2.css?v=1">
+<link rel="stylesheet" href="navigation-evolution.css?v=1">
+<script defer src="phase2-art.js?v=units-final-1"></script>
+<script src="learner-navigation.js?v=1"></script>
 </head>
 
 <body class="phase2-home">
@@ -283,19 +279,35 @@
 
 <main>
 
-  <section class="phase2-hero">
+  <section class="phase2-hero" aria-labelledby="heroTitle">
     <div class="phase2-hero-copy">
-      <p class="phase2-kicker"><span lang="ko">민쌤중국어 어휘랜드</span></p>
-      <h1 id="heroTitle">오늘의 중국어, 한 걸음</h1>
-      <p class="intro" id="heroIntro">단어와 발음을 익히고, 플래시카드와 퀴즈로 확인하세요. 내 급수와 단원에서 학습을 이어갈 수 있어요.</p>
-      <a class="phase2-start" href="hsk.html" id="heroStart">학습 시작하기 →</a>
+      <span class="home-subject" id="homeSubject">HSK 중국어 어휘</span>
+      <h1 id="heroTitle">한 단어씩, 중국어를 내 것으로</h1>
+      <p class="intro" id="heroIntro">한자와 병음을 읽고, 발음을 듣고, 플래시카드와 퀴즈로 익힌 단어를 확인해 보세요.</p>
+      <div class="home-actions">
+        <a class="phase2-start" href="login.html" id="heroStart">로그인하고 시작</a>
+        <button class="phase2-start" type="button" id="homeRetry" hidden>다시 확인</button>
+        <a href="#courses" id="heroCourses">학습 과정 보기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <p id="homeEntryStatus" class="home-entry-status" role="status"></p>
     </div>
-    <div class="phase2-course-spot">
-      <span class="phase2-course-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /> </svg></span>
-      <p class="phase2-kicker">HSK 3.0</p>
-      <h2 id="heroCourse">한 과씩 익히는 중국어</h2>
-      <a href="#courses" id="heroCourses">학습 코스 보기 ↓</a>
-    </div>
+    <figure class="home-lesson-preview">
+      <div class="home-lesson-sheet">
+        <figcaption class="home-preview-caption" id="heroCourse">HSK 1급 · 1과 학습 예시</figcaption>
+        <div class="home-preview-word">
+          <!-- Existing course sample hsk1-01-01. -->
+          <strong lang="zh-Hans">你好</strong>
+          <div><span class="home-pinyin" lang="zh-Latn-pinyin">nǐ hǎo</span><span id="homeMeaning">안녕하세요</span></div>
+        </div>
+        <div class="home-preview-route" aria-hidden="true">
+          <svg class="home-route-line" viewBox="0 0 420 124" preserveAspectRatio="none"><path d="M42 79 C105 79 143 35 210 35 S319 79 378 79" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+          <span class="home-route-node home-route-current" data-home-unit="1"></span>
+          <span class="home-route-node" data-home-unit="2"></span>
+          <span class="home-route-node" data-home-unit="3"></span>
+        </div>
+        <p class="home-map-caption" id="homeMapCaption">HSK 1급 · 새싹의 시작</p>
+      </div>
+    </figure>
   </section>
 
   <section id="courses">
@@ -306,28 +318,25 @@
 
     <div class="courses">
 
-      <div class="course">
-        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M12 7v14" /> <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /> </svg></div>
+      <article class="course">
         <h3>HSK 3.0</h3>
 
         <p id="hskDescription">
           급수별·과별 단어 학습과 게임형 테스트
         </p>
 
-        <a href="hsk.html" id="startLink" class="course-link">
+        <a href="login.html" id="startLink" class="course-link">
           학습 시작하기 →
         </a>
-      </div>
+      </article>
 
-      <div class="course">
-        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg></div>
+      <article class="course">
         <h3 id="hsk79Title">HSK 7–9급</h3>
         <p id="hsk79Description">35개 주제로 배우는 고급 어휘와 성어·표현</p>
         <a href="hsk79.html" id="hsk79Link" class="course-link">코스 안내 보기</a>
-      </div>
+      </article>
 
-      <div class="course disabled">
-        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /> <path d="M11 12 5.12 2.2" /> <path d="m13 12 5.88-9.8" /> <path d="M8 7h8" /> <circle cx="12" cy="17" r="5" /> <path d="M12 18v-2h-.5" /> </svg></div>
+      <article class="course disabled">
         <h3>IB Chinese</h3>
 
         <p id="ibDescription">
@@ -337,10 +346,9 @@
         <p class="comingSoon">
           추후 오픈
         </p>
-      </div>
+      </article>
 
-      <div class="course disabled">
-        <div class="course-icon" aria-hidden="true" data-semantic-icon="approved"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg></div>
+      <article class="course disabled">
         <h3>AP Chinese</h3>
 
         <p id="apDescription">
@@ -350,7 +358,7 @@
         <p class="comingSoon">
           추후 오픈
         </p>
-      </div>
+      </article>
 
     </div>
   </section>
@@ -362,7 +370,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="admin-notifications.js?v=new-students-1"></script>
+<script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="progress.js?v=1"></script><script src="lesson-names.js?v=friendly-all-1"></script><script src="admin-notifications.js?v=new-students-1"></script>
 
 <script>
   "use strict";
@@ -387,9 +395,9 @@
     ko: {
       brand: "✦ 민쌤중국어 어휘랜드",
       heroTitle:
-        "오늘의 중국어, 한 걸음",
+        "한 단어씩, 중국어를 내 것으로",
       heroIntro:
-        "단어와 발음을 익히고, 플래시카드와 퀴즈로 확인하세요. 내 급수와 단원에서 학습을 이어갈 수 있어요.",
+        "한자와 병음을 읽고, 발음을 듣고, 플래시카드와 퀴즈로 익힌 단어를 확인해 보세요.",
       courseTitle: "학습 코스 선택",
       hskDescription:
         "급수별·과별 단어 학습과 게임형 테스트",
@@ -411,7 +419,7 @@
     en: {
       brand: "✦ Min's Chinese Vocabulary Land",
       heroTitle:
-        "Chinese vocabulary, one step at a time",
+        "Build real Chinese vocabulary, one lesson at a time",
       heroIntro:
         "Learn words and pronunciation, then put them to work with flashcards and quizzes. Continue at your level, one lesson at a time.",
       courseTitle: "Choose Your Learning Course",
@@ -447,6 +455,18 @@
 
   let currentLanguage = getSavedLanguage();
   let currentProfile = null;
+  let entry = {state: 'pending'};
+  let authRevision = 0;
+  const nav = window.MinssemLearnerNavigation;
+  document.getElementById('homeRetry').addEventListener('click', loadAuthState);
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const node of document.querySelectorAll('[data-home-unit]')) {
+      const art = window.MinssemPhase2Art.units.hsk1[node.dataset.homeUnit];
+      node.innerHTML = art.svg;
+      node.style.setProperty('--unit-ink', art.ink);
+      node.style.setProperty('--unit-surface', art.surface);
+    }
+  });
 
   function t(key) {
     return translations[currentLanguage][key];
@@ -462,9 +482,11 @@
       currentLanguage;
 
 
-    document.getElementById("heroStart").textContent = t("startLink");
-    document.getElementById("heroCourse").textContent = document.documentElement.lang === "en" ? "Chinese, lesson by lesson" : "한 과씩 익히는 중국어";
-    document.getElementById("heroCourses").textContent = document.documentElement.lang === "en" ? "Explore courses ↓" : "학습 코스 보기 ↓";
+    document.getElementById("heroCourse").textContent = nav.tr('HSK 1급 · 1과 학습 예시','HSK 1 · Lesson 1 sample');
+    document.getElementById("homeSubject").textContent = nav.tr('HSK 중국어 어휘','Chinese vocabulary for HSK');
+    document.getElementById("homeMeaning").textContent = nav.tr('안녕하세요','hello');
+    document.getElementById("homeMapCaption").textContent = nav.tr('HSK 1급 · 새싹의 시작','HSK 1 · First steps');
+    document.getElementById("heroCourses").textContent = nav.tr('학습 과정 보기 ↓','Explore courses ↓');
     [
       "heroTitle",
       "heroIntro",
@@ -502,6 +524,7 @@
     }
 
     renderAuthArea();
+    renderEntry();
   }
 
   document.getElementById("minssemLanguage")
@@ -593,8 +616,11 @@
         return;
       }
 
+      authRevision++;
       currentProfile = null;
+      entry = {state: 'guest'};
       renderAuthArea();
+      renderEntry();
     });
 
     area.appendChild(logout);
@@ -604,43 +630,73 @@
   // 4. Supabase 사용자 정보 불러오기
   // ==========================================
 
+  function renderEntry() {
+    const button = document.getElementById('heroStart');
+    const retry = document.getElementById('homeRetry');
+    const status = document.getElementById('homeEntryStatus');
+    const courses = document.getElementById('startLink');
+    courses.href = entry.state === 'guest' || entry.state === 'pending' ? 'login.html' : 'hsk.html';
+    button.hidden = entry.state === 'error';
+    retry.hidden = entry.state !== 'error';
+    status.textContent = '';
+    button.href = 'hsk.html';
+    button.textContent = nav.tr('급수 선택','Choose a level');
+    if (entry.state === 'pending' || entry.state === 'guest') {
+      button.href = 'login.html';
+      button.textContent = nav.tr('로그인하고 시작','Log in to start');
+    } else if (entry.state === 'empty') {
+      button.textContent = nav.tr('배정 상태 확인','Check assignment');
+      status.textContent = nav.tr('아직 배정된 급수가 없어요. 선생님에게 학습 급수 지정을 요청해 주세요.',
+        'Your level has not been assigned. Ask your teacher to assign it.');
+    } else if (entry.state === 'error') {
+      retry.textContent = nav.tr('다시 확인','Try again');
+      status.textContent = nav.tr('학습 정보를 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.',
+        'Unable to load your learning information. Check your connection and try again.');
+    } else if (entry.state === 'resume') {
+      button.href = entry.href;
+      button.textContent = entry.lesson ? nav.tr('이어서 학습하기','Continue learning') : nav.tr('학습 지도 보기','Open your map');
+      const title = entry.lesson && window.minssemLessonName?.(entry.course, entry.lesson, currentLanguage);
+      status.textContent = [nav.levelName(entry.course), title || (entry.lesson ? nav.tr(entry.lesson+'과','Lesson '+entry.lesson) : '')].filter(Boolean).join(' · ');
+    }
+  }
+
   async function loadAuthState() {
+    const revision = ++authRevision;
     try {
-      const { data, error } =
-        await window.MinssemAuth.getUser();
-
-      if (error || !data.user) {
+      const {data,error} = await window.MinssemAuth.getUser();
+      if (error && !nav.missingSession(error)) throw error;
+      if (revision !== authRevision) return;
+      if (error || !data?.user) {
         currentProfile = null;
+        entry = {state:'guest'};
+      } else {
+        const userId = data.user.id;
+        const {data:profile,error:profileError} = await window.MinssemAuth.getProfile(userId);
+        if (profileError || !profile || !['student','admin'].includes(profile.role)) throw profileError || Error('Profile unavailable');
+        if (revision !== authRevision) return;
+        currentProfile = profile;
+        entry = {state:'levels'};
         renderAuthArea();
-        return;
+        renderEntry();
+        if (profile.role === 'student') {
+          const allowed = await nav.assignments(userId);
+          const selected = allowed.length > 1 ? await nav.latestCourse(userId, allowed) : allowed[0];
+          if (revision !== authRevision) return;
+          if (!allowed.length) entry = {state:'empty'};
+          else if (selected) {
+            const stats = await nav.progress(userId, selected);
+            if (revision !== authRevision) return;
+            entry = {state:'resume',course:selected,...nav.destination(stats)};
+          }
+        }
       }
-
-      const { data: profile, error: profileError } =
-        await window.MinssemAuth.getProfile(data.user.id);
-
-      if (
-        profileError ||
-        !profile ||
-        !["admin", "student"].includes(profile.role)
-      ) {
-        console.warn(
-          "Profile unavailable:",
-          profileError?.message
-        );
-
-        currentProfile = null;
-        renderAuthArea();
-        return;
-      }
-
-      currentProfile = profile;
       renderAuthArea();
-
+      renderEntry();
     } catch (error) {
-      console.error("Authentication check failed:", error);
-
-      currentProfile = null;
+      if (revision !== authRevision) return;
+      entry = {state:'error'};
       renderAuthArea();
+      renderEntry();
     }
   }
 
