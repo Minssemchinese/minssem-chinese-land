@@ -2786,13 +2786,20 @@ async function initializeLesson() {
       return;
   }
 
-  if(COURSE==='hsk1'&&[1,2].includes(lessonNumber)){
+  let canStartLessonTest=false;
+  if(COURSE==='hsk1'){
+    try {
+      const access=await window.MinssemBackend.client.rpc('minssem_lesson_test_info',{p_course:COURSE,p_lesson:lessonNumber});
+      canStartLessonTest=!access.error&&access.data?.serverManaged===true;
+    } catch { /* Keep the unavailable control when server access cannot be verified. */ }
+  }
+  if(canStartLessonTest){
     const testButton=el('chooseAssessmentBtn');testButton.disabled=false;testButton.classList.remove('stage-choice-pending');
     testButton.querySelector('.stage-choice-title').textContent='Lesson Test';testButton.querySelector('.stage-choice-title').dataset.menuEn='Lesson Test';
     const desc=testButton.querySelector('.stage-choice-description');desc.textContent='20문제 · 100점 · 정식 평가';desc.dataset.menuEn='20 questions · 100 points · Official test';
     if(localStorage.getItem('minssem-language')==='en')desc.textContent=desc.dataset.menuEn;
     testButton.querySelector('.stage-choice-arrow').innerHTML='<svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
-    testButton.onclick=()=>location.href='lesson-test.html?course=hsk1&lesson='+lessonNumber;
+    testButton.onclick=()=>location.href='lesson-test.html?'+new URLSearchParams({course:COURSE,lesson:lessonNumber});
     document.querySelector('.stage-best').classList.remove('assessment-pending');
     const badge=el('stageCompletedBadge');badge.textContent=getBestStars()>0?'학습 완료':'응시 가능';badge.dataset.menuEn=getBestStars()>0?'Completed':'Available';if(localStorage.getItem('minssem-language')==='en')badge.textContent=badge.dataset.menuEn;
   }

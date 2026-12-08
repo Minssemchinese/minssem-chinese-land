@@ -1,0 +1,17 @@
+.quality-tabs{margin-block:16px}
+.quality-tabs [aria-pressed=true]{background:#dfeae1;border-color:#285140}
+.quality-pair{border-top:1px solid #cedbd1;padding:12px 0}
+.quality-pair summary{min-height:44px;cursor:pointer}
+.quality-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.quality-compare article,.quality-paper article{border:1px solid #cedbd1;border-radius:12px;padding:16px;min-width:0}
+.quality-paper{display:grid;gap:12px;margin-block:16px}
+.quality-line{border-bottom:1px solid #cedbd1;padding:10px 0}
+.quality-line .actions{margin-top:8px}
+.quality-line a{display:inline-flex;align-items:center;min-height:44px}
+.exchange textarea,.exchange input[type=number],.exchange input[type=search]{display:block;box-sizing:border-box;width:100%;min-height:44px;font:inherit;border:1px solid #a3b8a8;border-radius:8px;padding:8px}
+.exchange select[multiple]{height:auto}
+.quality-scroll{overflow:auto;max-height:440px}
+.quality-table{width:100%;border-collapse:collapse;text-align:left}
+.quality-table th,.quality-table td{padding:8px 6px;border-bottom:1px solid #cedbd1}
+.quality-table th{background:#f5f7f3;position:sticky;top:0}
+.quality-status{display:inline-block;border-radius:6px;padding:2px 8px;background:#dfeae1}

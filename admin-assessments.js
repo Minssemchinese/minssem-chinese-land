@@ -1,37 +1,671 @@
-/* Administrator-only, read-only question-bank library. Never stores banks locally. */
-(()=>{'use strict';
-const $=id=>document.getElementById(id),client=window.MinssemBackend.client,E=window.MinssemLessonTest;
-let lang=localStorage.getItem('minssem-language')==='en'?'en':'ko',catalog=[],bank=null,request=0,audio=null,ready=false;
-const tr=(ko,en)=>lang==='en'?en:ko,make=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
-const selected=()=>catalog.find(x=>x.course===$('course').value&&String(x.lesson)===$('lesson').value);
-const localized=(q,key)=>q[key+(lang==='en'?'En':'Ko')]||'';
-const typeName=t=>bank?.typeLabels?.[t]?.[lang]||E.types[t]?.[lang]||t;
-function stopAudio(){audio?.cancel();audio=null;}
-function clearPrivate(){request++;stopAudio();bank=null;catalog=[];ready=false;$('questions').replaceChildren();$('library').hidden=true;}
-function chinese(root){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let t;while((t=walker.nextNode()))if(/[\u3400-\u9fff]/.test(t.nodeValue)&&!t.parentElement.closest('.test-hanzi'))nodes.push(t);for(const t of nodes){const frag=document.createDocumentFragment();for(const part of t.nodeValue.split(/([\u3400-\u9fff]+)/g)){if(!part)continue;const el=/^[\u3400-\u9fff]+$/.test(part)?make('span','test-hanzi',part):document.createTextNode(part);if(el.nodeType===1)el.lang='zh-CN';frag.append(el);}t.replaceWith(frag);}}
-function labels(){document.documentElement.lang=lang;document.title=tr('평가 미리보기','Assessment preview')+' | 민쌤중국어';$('language').value=lang;for(const[id,ko,en]of[
- ['back','← 학생 관리','← Student management'],['title','평가 미리보기','Assessment preview'],['intro','전체 문제를 검토하고 실제 출제 흐름을 확인하세요.','Review the full question bank and try the student test flow.'],['courseLabel','급수','HSK level'],['lessonLabel','과','Lesson'],['viewBank','전체 문제 보기','View all questions'],['previewNote','관리자 전용 · 학생 성적·별·진도에 반영되지 않습니다.','Administrators only · Student scores, stars and progress are unaffected.'],['bankTitle','전체 문제은행','Full question bank'],['answerLabel','정답·해설 표시','Show answers and explanations'],['searchLabel','문항 검색','Find a question'],['typeLabel','문제 유형','Question type'],['resetFilters','필터 초기화','Reset filters'],['empty','조건에 맞는 문항이 없습니다.','No questions match these filters.']])$(id).textContent=tr(ko,en);$('search').placeholder=tr('문항 ID 또는 내용으로 검색','Search by question ID or content');}
-function lessons(preferred){const course=$('course').value;$('lesson').replaceChildren();for(const b of catalog.filter(x=>x.course===course)){const o=make('option','',tr(`${b.lesson}과 · `,`Lesson ${b.lesson} · `)+(window.minssemLessonName?.(b.course,b.lesson,lang)||b.title));o.value=b.lesson;$('lesson').append(o);}if([...$('lesson').options].some(o=>o.value===String(preferred)))$('lesson').value=preferred;summary();}
-function summary(){const b=selected();if(!b)return;$('lessonTitle').textContent=window.minssemLessonName?.(b.course,b.lesson,lang)||b.title;$('publication').dataset.published=String(b.published);$('publication').textContent=b.published?tr('학생 평가 공개','Open to students'):tr('관리자 미리보기','Admin preview');$('bankSummary').textContent=tr(`문제은행 ${b.bankSize}문항 · 실제 시험 ${b.questionCount}문항`,`Bank: ${b.bankSize} questions · Test: ${b.questionCount} questions`);const a=$('tryExam');a.textContent=tr(`${b.questionCount}문항 시험 미리보기 →`,`Try ${b.questionCount}-question test →`);a.href=`lesson-test.html?course=${encodeURIComponent(b.course)}&lesson=${b.lesson}&preview=1`;chinese($('lessonTitle'));}
-function invalidate(){request++;stopAudio();bank=null;$('questions').replaceChildren();$('bankView').hidden=true;$('viewBank').disabled=false;$('status').textContent='';$('search').value='';$('showAnswers').checked=false;summary();}
-function render(){if(!bank)return;stopAudio();const query=$('search').value.trim().toLocaleLowerCase(),type=$('type').value,show=$('showAnswers').checked;
- const rows=bank.questions.map(E.recordedQuestion).filter(q=>(!type||q.type===type)&&(!query||[q.id,q.prompt,q.passage,...(q.dialogue||[]),localized(q,'prompt'),localized(q,'context'),...E.optionsFor(q,lang)].filter(Boolean).join(' ').toLocaleLowerCase().includes(query)));
- $('questions').replaceChildren();$('bankCount').textContent=tr(`전체 ${bank.questions.length}문항 중 ${rows.length}문항 · 대체 문항도 모두 표시합니다.`,`Showing ${rows.length} of ${bank.questions.length} questions, including all alternatives.`);$('empty').hidden=!!rows.length;
- for(const q of rows){const card=make('article','bank-question'),meta=make('div','question-meta');meta.append(make('h3','',q.id),make('span','',typeName(q.type)));card.append(meta);
- const cue=localized(q,'context');if(cue&&q.contextStyle==='hint')card.append(make('div','question-cue',cue));
- const stem=q.type==='reading_comprehension'?q.passage:q.type==='word_position'?tr('넣을 단어: ','Word to insert: ')+q.targetWord+'\n'+q.prompt:q.dialogue?.join('\n')||q.prompt;
- if(stem){const p=make('div','question-stem',stem);p.lang='zh-CN';card.append(p);}const ask=localized(q,'prompt');if(ask)card.append(make('p','question-ask',ask));
- const options=E.optionsFor(q,lang),list=make('ol','bank-options');options.forEach((text,i)=>{const li=make('li',show&&i===q.answerIndex?'is-answer':''),ox=q.type==='listening_judgment';if(!ox)li.append(make('span','option-letter',String.fromCharCode(65+i)));const value=make('span','option-text'+(ox?' '+(i===0?'ox-o':'ox-x'):''),ox?(i===0?'O':'X'):text);if(q.options)value.lang='zh-CN';li.append(value);list.append(li);});card.append(list);
- if(show){const answer=make('div','answer-content'),value=q.type==='listening_judgment'?(q.answerIndex===0?'O':'X'):String.fromCharCode(65+q.answerIndex)+'. '+options[q.answerIndex];answer.append(make('strong',q.type==='listening_judgment'?(q.answerIndex===0?'ox-o':'ox-x'):'',tr('정답: ','Answer: ')+value),make('p','',localized(q,'explanation')));card.append(answer);}
- if(E.types[q.type]?.audio){const area=make('div','question-audio'),button=make('button'),icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('aria-hidden','true');const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d','M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12');icon.append(path);button.append(icon,make('span','',tr('듣기 확인','Play audio')));button.type='button';button.setAttribute('aria-label',q.id+tr(' 듣기 확인',' Play audio'));const note=make('span','audio-note');note.setAttribute('role','status');button.onclick=()=>{stopAudio();$('questions').querySelectorAll('.audio-note').forEach(e=>e.textContent='');audio=window.MinssemTestAudio.create({speak:window.speakChinese,stop:window.stopSpeech,maxPlays:Infinity,onSpeaker:s=>note.textContent=s?tr('현재 화자 ','Speaker ')+E.speakerName(s,lang):''});audio.play(q.id,E.audioLines(q),note,()=>note.textContent=tr('음성을 재생하지 못했습니다.','Audio could not play.'));};area.append(button,note);card.append(area);const details=make('details'),transcript=make('p','transcript',E.audioLines(q).map(x=>(x.speaker?E.speakerName(x.speaker,lang)+'：':'')+x.text).join('\n'));transcript.lang='zh-CN';details.append(make('summary','',tr('듣기 대본 보기','View audio transcript')),transcript);card.append(details);}
- $('questions').append(card);
- }chinese($('questions'));
+/* Administrator question bank. Bank records and audio stay in memory. */
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const client = window.MinssemBackend.client;
+const engine = window.MinssemLessonTest;
+const mobile = matchMedia('(max-width: 900px)');
+const courseNames = ['hsk1', 'hsk2', 'hsk3', 'hsk4', 'hsk5', 'hsk6', 'hsk79'];
+const filters = ['course', 'lesson', 'type', 'slot', 'publication'];
+const storageKey = 'minssem-admin-bank-navigation-v1';
+const defaults = { view: 'dashboard', query: '', course: '', lesson: '', type: '', slot: '', publication: '',
+  sort: '', size: 50, page: 1, scroll: 0, detail: '' };
+let state = { ...defaults };
+let lang = localStorage.getItem('minssem-language') === 'en' ? 'en' : 'ko';
+let catalog = [], rows = null, byKey = new Map(), results = [], pageRows = [];
+let selected = new Set(), owner = null, generation = 0, checking = false, lastCheck = 0;
+let reauthorize = false;
+let loading = false, notice = 'checking', opener = null, pendingScroll = 0;
+
+const tr = (ko, en) => lang === 'en' ? en : ko;
+const lessonLabel = n => tr(n + '과', 'Lesson ' + n);
+const courseLabel = course => course === 'hsk79expr' ? tr('HSK 7–9 · 표현', 'HSK 7–9 · Expressions')
+  : 'HSK ' + (course === 'hsk79' ? '7–9' : course.replace(/^hsk/, ''));
+const publication = bank => bank.published ? tr('학생 공개', 'Open to students') : tr('관리자 전용', 'Admin only');
+const count = n => tr(n + '문항', n + (n === 1 ? ' question' : ' questions'));
+const typeLabel = (type, bank) => bank?.typeLabels?.[type]?.[lang] || engine.types[type]?.[lang] || type;
+const lessonTitle = bank => window.minssemLessonName?.(bank.course, bank.lesson, lang) || bank.title;
+const localized = (q, key) => q[key + (lang === 'en' ? 'En' : 'Ko')] || '';
+const bankKey = (course, lesson) => course + '/' + lesson;
+const rowKey = (course, lesson, id) => bankKey(course, lesson) + '/' + id;
+const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text != null) node.textContent = text;
+  return node;
 }
-function types(){const value=$('type').value;const all=make('option','',tr('모든 유형','All types'));all.value='';$('type').replaceChildren(all);for(const t of [...new Set(bank.questions.map(q=>q.type))]){const o=make('option','',typeName(t));o.value=t;$('type').append(o);}if([...$('type').options].some(o=>o.value===value))$('type').value=value;}
-$('resetFilters').onclick=()=>{$('search').value='';$('type').value='';render();};
-$('course').onchange=()=>{lessons();invalidate();};$('lesson').onchange=invalidate;$('search').oninput=render;$('type').onchange=render;$('showAnswers').onchange=render;
-$('language').onchange=()=>{stopAudio();lang=$('language').value;localStorage.setItem('minssem-language',lang);labels();if(!ready)return;const n=$('lesson').value;lessons(n);if(bank){types();render();}};
-$('viewBank').onclick=async()=>{if(!ready)return;const b=selected(),ticket=++request;$('viewBank').disabled=true;$('status').textContent=tr('전체 문제를 불러오는 중…','Loading the full question bank…');try{const r=await client.rpc('admin_lesson_test_bank',{p_course:b.course,p_lesson:b.lesson});if(ticket!==request)return;if(r.error)throw r.error;bank=r.data.bank;types();$('bankView').hidden=false;render();$('status').textContent='';$('bankTitle').setAttribute('tabindex','-1');$('bankTitle').focus();}catch(e){if(ticket!==request)return;bank=null;$('questions').replaceChildren();$('bankView').hidden=true;$('status').textContent=tr('문제를 불러오지 못했습니다. 관리자 로그인과 연결 상태를 확인해 주세요.','Unable to load questions. Check your administrator sign-in and connection.');}finally{if(ticket===request)$('viewBank').disabled=false;}};
-window.addEventListener('pagehide',()=>{stopAudio();});client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){clearPrivate();$('status').textContent=tr('관리자 로그인 후 이용해 주세요.','Please sign in as an administrator.');}});
-(async()=>{labels();try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user)throw Error('AUTH_REQUIRED');const r=await client.rpc('admin_lesson_test_bank',{});if(r.error)throw r.error;catalog=r.data.banks;ready=true;if(!catalog.length){$('status').textContent=tr('등록된 평가가 없습니다.','No assessments have been registered.');return;}for(const course of [...new Set(catalog.map(b=>b.course))]){const o=make('option','','HSK '+course.replace('hsk','').replace('79','7–9'));o.value=course;$('course').append(o);}const p=new URLSearchParams(location.search);if(catalog.some(x=>x.course===p.get('course')))$('course').value=p.get('course');lessons(p.get('lesson'));$('library').hidden=false;$('status').textContent='';}catch(e){clearPrivate();$('status').textContent=tr('관리자만 이용할 수 있습니다. 관리자 계정으로 로그인해 주세요.','Administrators only. Please sign in with an administrator account.');}})();
+function button(text, action, cls) {
+  const node = el('button', cls, text);
+  node.type = 'button';
+  node.onclick = action;
+  return node;
+}
+function options(id, pairs, value) {
+  const node = $(id);
+  node.replaceChildren(...pairs.map(([key, text]) => new Option(text, key)));
+  if (pairs.some(([key]) => String(key) === String(value))) node.value = value;
+  return node.value;
+}
+const markChinese = root => window.MinssemAdminQuestionPreview.markChinese(root);
+function saveState() {
+  if (!owner) return;
+  try {
+    // Persist only the administrator's controls, typed search, and selected detail ID.
+    sessionStorage.setItem(storageKey, JSON.stringify({ owner, ...state, scroll: window.scrollY }));
+  } catch { /* Private browsing can disable storage. */ }
+}
+function restoreState() {
+  state = { ...defaults };
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    if (saved?.owner === owner) {
+      for (const [key, value] of Object.entries(defaults)) {
+        if (typeof saved[key] === typeof value) state[key] = saved[key];
+      }
+      state.size = [25, 50, 100].includes(state.size) ? state.size : 50;
+      state.query = state.query.slice(0, 160);
+    } else if (saved) sessionStorage.removeItem(storageKey);
+  } catch { /* Invalid stored controls fall back to defaults. */ }
+  const params = new URLSearchParams(location.search);
+  const course = params.get('course'), lesson = params.get('lesson');
+  if (catalog.some(bank => bank.course === course && String(bank.lesson) === lesson)) {
+    if (state.course !== course || state.lesson !== lesson || state.view !== 'list') {
+      state = { ...defaults, view: 'list', course, lesson, size: state.size };
+    }
+    const url = new URL(location.href);
+    url.searchParams.delete('course');
+    url.searchParams.delete('lesson');
+    history.replaceState(null, '', url);
+  }
+  pendingScroll = Math.max(0, state.scroll);
+}
+
+function labels() {
+  document.documentElement.lang = lang;
+  document.title = tr('문제은행', 'Question bank') + ' | 민쌤중국어';
+  $('language').value = lang;
+  for (const [id, ko, en] of [
+    ['title','문제은행','Question bank'], ['back','← 학생 관리','← Student management'],
+    ['intro','급수별 시험 현황과 전체 문항을 검토합니다.','Review assessment coverage and browse all questions.'],
+    ['publishBank','게시 및 버전 관리','Publishing and versions'],
+    ['newBankQuestion','신규 문항 등록','Add a question'], ['qualityRules','출제 규칙 관리','Selection rules'],
+    ['qualitySimulation','시험지 시뮬레이션','Test simulation'], ['bankQuality','문항 검수','Question review'], ['reviewList','선택 문항 검수','Review selected questions'],
+    ['bankExchange','일괄 등록·내보내기','Import and export'], ['exportList','목록 내보내기','Export this list'],
+    ['draftWorkspace','문항 편집·휴지통','Drafts and trash'], ['dashboardTab','대시보드','Dashboard'], ['questionsTab','전체 문제 관리','All questions'],
+    ['dashboardTitle','문제은행 현황','Bank overview'], ['bankTitle','전체 문제 관리','All questions'],
+    ['searchLabel','문항 검색','Find a question'], ['courseLabel','급수','HSK level'], ['lessonLabel','과','Lesson'],
+    ['typeLabel','문제 유형','Question type'], ['slotLabel','슬롯','Slot'], ['publicationLabel','은행 공개 상태','Bank visibility'],
+    ['operationLabel','문항 출제 상태','Item availability'], ['reviewLabel','검수 상태','Review status'],
+    ['sortLabel','정렬','Sort by'], ['resetFilters','필터 초기화','Reset filters'],
+    ['selectPageLabel','이 페이지 선택','Select this page'], ['clearSelection','전체 선택 해제','Clear selection'],
+    ['pageSizeLabel','페이지당','Per page'], ['previousPage','이전','Previous'], ['nextPage','다음','Next'],
+    ['closeDetail','닫기','Close'], ['empty','조건에 맞는 문항이 없습니다.','No questions match these filters.'],
+    ['retry','다시 시도','Retry'],
+    ['previewNote','별도 관리자 응시 · 시작하면 시험 세션이 생성됩니다.','Separate administrator test. Starting it creates a session.'],
+  ]) $(id).textContent = tr(ko, en);
+  $('search').placeholder = tr('ID, 한자, 병음, 한영 문구', 'ID, Chinese, pinyin, Korean or English');
+  $('bankNav').setAttribute('aria-label', tr('문제은행 메뉴', 'Question bank sections'));
+  $('pagination').setAttribute('aria-label', tr('문항 페이지', 'Question pages'));
+  $('pageJump').setAttribute('aria-label', tr('페이지 이동', 'Jump to page'));
+}
+function renderNotice() {
+  const messages = {
+    checking: tr('관리자 권한을 확인하는 중…', 'Checking administrator access…'),
+    denied: tr('이 화면은 관리자 계정으로 이용할 수 있습니다.', 'This page requires an administrator account.'),
+    error: tr('연결을 확인한 후 다시 시도해 주세요.', 'Check your connection and try again.'),
+  };
+  $('status').textContent = messages[notice] || '';
+  $('retry').hidden = notice !== 'error';
+}
+function statusError(error) {
+  return /ADMIN_REQUIRED|AUTH_REQUIRED|ACCESS_DENIED|JWT expired|PGRST301/i.test(error?.message || '') ||
+    [401, 403].includes(error?.status);
+}
+function stopAudio() {
+  window.MinssemAdminQuestionPreview.stop();
+}
+function closeDetail(restoreFocus = true, forget = true) {
+  stopAudio();
+  if (forget) state.detail = '';
+  if ($('detail').open) $('detail').close();
+  $('detailBody').replaceChildren();
+  $('detailTitle').textContent = '';
+  document.querySelector('.qb-layout').classList.remove('has-detail');
+  $('questions').querySelectorAll('[aria-expanded="true"]').forEach(node => {
+    node.setAttribute('aria-expanded', 'false');
+    node.closest('.qb-row').classList.remove('is-open');
+  });
+  if (restoreFocus) {
+    const target = opener?.isConnected ? opener : $('bankTitle');
+    target.focus({ preventScroll: true });
+  }
+  opener = null;
+}
+function clearPrivate(dropState) {
+  generation++;
+  closeDetail(false, false);
+  catalog = [];
+  rows = null;
+  byKey.clear();
+  selected.clear();
+  results = pageRows = [];
+  loading = false;
+  $('library').hidden = true;
+  for (const id of ['questions', 'levels', 'metrics', 'lesson', 'type', 'slot', 'course', 'pageJump']) {
+    $(id).replaceChildren();
+  }
+  $('search').value = '';
+  for (const id of ['listStatus', 'selectionCount', 'tryExam']) $(id).textContent = '';
+  $('tryExam').removeAttribute('href');
+  if (dropState) {
+    owner = null;
+    state = { ...defaults };
+    pendingScroll = 0;
+    try { sessionStorage.removeItem(storageKey); } catch { /* Storage unavailable. */ }
+  }
+}
+async function readBank(args) {
+  const response = await client.rpc('admin_lesson_test_bank', args);
+  if (response.error) {
+    throw Object.assign(new Error(response.error.message), { status: response.status || response.error.status });
+  }
+  return response.data;
+}
+async function authorize() {
+  if (checking) {
+    reauthorize = true;
+    return;
+  }
+  checking = true;
+  let ticket = generation;
+  try {
+    const user = await window.MinssemAuth.getUser();
+    if (ticket !== generation) return;
+    if (!user.data?.user) {
+      if (user.error && !statusError(user.error) && !/session/i.test(user.error.name || '')) throw user.error;
+      throw Error('AUTH_REQUIRED');
+    }
+    const id = user.data.user.id;
+    if (owner && owner !== id) {
+      clearPrivate(true);
+      ticket = generation;
+    }
+    const data = await readBank({});
+    if (ticket !== generation) return;
+    const prior = owner;
+    const changed = JSON.stringify(catalog) !== JSON.stringify(data.banks);
+    if (prior && changed) saveState();
+    owner = id;
+    catalog = data.banks;
+    lastCheck = Date.now();
+    notice = '';
+    renderNotice();
+    $('library').hidden = false;
+    if (!prior || changed) {
+      generation++;
+      loading = false;
+      rows = null;
+      byKey.clear();
+      restoreState();
+      renderDashboard();
+      setView(state.view, false);
+    }
+  } catch (error) {
+    if (ticket !== generation) return;
+    const denied = statusError(error);
+    if (!denied) saveState();
+    clearPrivate(denied);
+    // The account may remain signed in, but a retry must restore the authorized view.
+    owner = null;
+    notice = denied ? 'denied' : 'error';
+    renderNotice();
+  } finally {
+    checking = false;
+    if (reauthorize) {
+      reauthorize = false;
+      if (!document.hidden) void authorize();
+    }
+  }
+}
+
+function renderDashboard() {
+  const total = catalog.reduce((sum, bank) => sum + bank.bankSize, 0);
+  const open = catalog.filter(bank => bank.published);
+  const openTotal = open.reduce((sum, bank) => sum + bank.bankSize, 0);
+  const levels = new Set(catalog.map(bank => bank.course));
+  $('metrics').replaceChildren(...[
+    [tr('전체 문항','Total questions'),total], [tr('등록 급수','Registered levels'),levels.size],
+    [tr('등록 은행','Banks'),catalog.length], [tr('학생 공개 은행','Student-accessible banks'),open.length,count(openTotal)],
+    [tr('관리자 전용 은행','Admin-only banks'),catalog.length-open.length,count(total-openTotal)],
+  ].map(([title, number, sub]) => {
+    const item = el('div');
+    item.append(el('dt','',title), el('dd','',number));
+    if (sub) item.append(el('small','',sub));
+    return item;
+  }));
+  $('levels').replaceChildren();
+  const listed = [...new Set([...courseNames, ...levels])];
+  for (const course of listed) {
+    const banks = catalog.filter(bank => bank.course === course);
+    const section = el('section','qb-level'), top = el('div','qb-level-top'), heading = el('h3','',courseLabel(course));
+    top.append(heading);
+    if (!banks.length) {
+      top.append(el('small','',tr('미등록','No bank registered')));
+    } else {
+      const n = banks.reduce((sum, bank) => sum + bank.bankSize, 0);
+      const jump = button(count(n) + ' →', () => openBank(course));
+      jump.setAttribute('aria-label', courseLabel(course) + ' · ' + count(n));
+      top.append(jump);
+    }
+    section.append(top);
+    if (banks.length) {
+      const list = el('ul');
+      for (const bank of banks) {
+        const row = el('li','qb-lesson');
+        row.append(button(lessonLabel(bank.lesson) + ' · ' + lessonTitle(bank), () => openBank(course, bank.lesson)),
+          el('small','',count(bank.bankSize) + ' · ' + publication(bank)));
+        list.append(row);
+      }
+      section.append(list);
+    }
+    $('levels').append(section);
+  }
+  markChinese($('levels'));
+}
+function openBank(course, lesson) {
+  state = { ...defaults, view: 'list', size: state.size, course, lesson: lesson ? String(lesson) : '' };
+  pendingScroll = 0;
+  setView('list', true);
+}
+function setView(view, focus) {
+  const list = view === 'list';
+  if (!list) closeDetail(false);
+  state.view = list ? 'list' : 'dashboard';
+  $('dashboard').hidden = list;
+  $('bankView').hidden = !list;
+  for (const [id, current] of [['dashboardTab', !list], ['questionsTab', list]]) {
+    if (current) $(id).setAttribute('aria-current', 'page');
+    else $(id).removeAttribute('aria-current');
+  }
+  if (list) {
+    drawList();
+    if (rows === null && !loading) void loadQuestions();
+  }
+  if (focus) $(list ? 'bankTitle' : 'dashboardTitle').focus({ preventScroll: true });
+  saveState();
+}
+function normalized(value) {
+  return value.normalize('NFKC').toLocaleLowerCase().normalize('NFD').replace(/u\u0308/g, 'v')
+    .replace(/\p{M}/gu, '').replace(/u:/g, 'v').replace(/\s+/g, ' ').trim();
+}
+function searchText(q) {
+  const keys = ['id','prompt','passage','dialogue','promptKo','promptEn','contextKo','contextEn','pinyin',
+    'promptPinyin','optionPinyin','optionsPinyin','targetWord','targetPinyin','lessonTarget','options','optionsKo',
+    'optionsEn','audioText','audioDialogue'];
+  return normalized(keys.flatMap(key => {
+    const value = q[key];
+    if (typeof value === 'string') return [value];
+    if (Array.isArray(value)) return value.map(item => typeof item === 'string' ? item : item?.text || '');
+    return [];
+  }).join(' '));
+}
+function bankRows(item, bank) {
+  const linked = new Map(bank.questions.map(question => [question.id, []]));
+  for (const rule of bank.similarityRules || []) {
+    const ids = (rule.questionIds || []).filter(id => linked.has(id));
+    for (const id of ids) linked.get(id).push({ kind: 'group', ids: ids.filter(other => other !== id), max: rule.max, reason: rule.reason });
+  }
+  for (const match of engine.exposureConflicts(bank.questions, bank)) {
+    linked.get(match.target)?.push({ kind: 'source', ids: [match.source], reason: match.reason, pattern: match.pattern });
+    linked.get(match.source)?.push({ kind: 'target', ids: [match.target], reason: match.reason, pattern: match.pattern });
+  }
+  for (const rule of bank.answerExposureRules || []) {
+    for (const id of rule.targetIds || []) {
+      const target = linked.get(id);
+      if (!target) continue;
+      for (const pattern of rule.patterns || []) {
+        if (!target.some(match => match.kind === 'source' && match.pattern === pattern)) {
+          target.push({ kind: 'source', ids: [], reason: rule.reason, pattern });
+        }
+      }
+    }
+  }
+  return bank.questions.map(q => {
+    const rules = linked.get(q.id) || [];
+    return { key: rowKey(item.course,item.lesson,q.id), item, bank, q, rules, search: searchText(q),
+      relatedCount: new Set(rules.flatMap(rule => rule.ids)).size };
+  });
+}
+async function loadQuestions() {
+  loading = true;
+  const ticket = generation;
+  const all = [];
+  try {
+    // The existing read RPC includes audio; use a small parallel batch and keep it in memory.
+    for (let i = 0; i < catalog.length; i += 3) {
+      const group = await Promise.all(catalog.slice(i,i+3).map(async item => {
+        const data = await readBank({ p_course: item.course, p_lesson: item.lesson });
+        if (ticket !== generation) return [];
+        if (data.published !== item.published || data.bank.questions.length !== item.bankSize) throw Error('BANK_CHANGED');
+        return bankRows(item, data.bank);
+      }));
+      if (ticket !== generation) return;
+      all.push(...group.flat());
+    }
+    rows = all;
+    byKey = new Map(rows.map(row => [row.key,row]));
+  } catch (error) {
+    if (ticket !== generation) return;
+    const denied = statusError(error);
+    if (!denied) saveState();
+    clearPrivate(denied);
+    owner = null;
+    notice = denied ? 'denied' : 'error';
+    renderNotice();
+    return;
+  }
+  if (ticket !== generation) return;
+  loading = false;
+  if (state.view !== 'list') return;
+  drawList();
+  const savedDetail = byKey.get(state.detail);
+  if (savedDetail) showDetail(savedDetail, false);
+  if (pendingScroll) {
+    window.scrollTo(0, pendingScroll);
+    pendingScroll = 0;
+  }
+}
+function fillFilters() {
+  const all = tr('전체','All');
+  state.course = options('course', [['',all],...Array.from(new Set(catalog.map(x=>x.course))).map(x=>[x,courseLabel(x)])], state.course);
+  const banks = catalog.filter(x => !state.course || x.course === state.course);
+  state.lesson = options('lesson', [['',all],...Array.from(new Set(banks.map(x=>x.lesson))).sort((a,b)=>a-b).map(n=>[n,lessonLabel(n)])], state.lesson);
+  const scoped = (rows || []).filter(x => !state.course || x.item.course === state.course);
+  const types = Array.from(new Set(scoped.map(x=>x.q.type))).map(x=>[x,typeLabel(x)]);
+  state.type = rows ? options('type',[['',all],...types],state.type) : state.type;
+  const slots = Array.from(new Set(scoped.map(x=>x.q.slot).filter(Number.isInteger))).sort((a,b)=>a-b);
+  state.slot = rows ? options('slot',[['',all],...slots.map(n=>[n,n])],state.slot) : state.slot;
+  $('type').disabled = $('slot').disabled = rows === null;
+  state.publication = options('publication', [['',all],['open',publication({published:true})],['admin',publication({published:false})]],state.publication);
+  options('operation',[['',tr('문항별 상태 미지원','No item-level status')]],'');
+  options('review',[['',tr('미설정','Not set')]],'');
+  state.sort = options('sort',[['',tr('급수 → 과 → 슬롯 → ID','Level → lesson → slot → ID')],
+    ['course',tr('급수','Level')],['lesson',tr('과','Lesson')],['slot',tr('슬롯','Slot')],['id',tr('문항 ID','Question ID')],
+    ['type',tr('문제 유형','Question type')]],state.sort);
+  $('search').value = state.query;
+  $('pageSize').value = state.size;
+  const bank = catalog.find(x => state.course === x.course && Number(state.lesson) === x.lesson);
+  $('tryExam').hidden = $('previewNote').hidden = !bank;
+  if (bank) {
+    $('tryExam').href = 'lesson-test.html?' + new URLSearchParams({course:bank.course,lesson:bank.lesson,preview:'1'});
+    $('tryExam').textContent = tr('관리자 시험 응시 ↗','Take administrator test ↗');
+  }
+}
+function compare(a, b) {
+  const by = {
+    course: () => collator.compare(a.item.course,b.item.course),
+    lesson: () => a.item.lesson-b.item.lesson,
+    slot: () => (a.q.slot ?? Infinity)-(b.q.slot ?? Infinity),
+    id: () => collator.compare(a.q.id,b.q.id),
+    type: () => collator.compare(typeLabel(a.q.type,a.bank),typeLabel(b.q.type,b.bank)),
+  };
+  return (by[state.sort]?.() || 0) || by.course() || by.lesson() || by.slot() || by.id();
+}
+function drawList() {
+  fillFilters();
+  const query = normalized(state.query);
+  results = (rows || []).filter(({item,q,search}) => (!state.course || item.course === state.course)
+    && (!state.lesson || item.lesson === Number(state.lesson)) && (!state.type || q.type === state.type)
+    && (!state.slot || q.slot === Number(state.slot)) && (!state.publication || item.published === (state.publication === 'open'))
+    && (!query || search.includes(query) || (query.includes('u') && search.includes(query.replace(/u/g,'v'))))).sort(compare);
+  const pages = Math.max(1, Math.ceil(results.length/state.size));
+  if (rows !== null) state.page = Math.min(pages,Math.max(1,Math.floor(state.page)));
+  pageRows = results.slice((state.page-1)*state.size,state.page*state.size);
+  $('listStatus').textContent = rows === null
+    ? tr('전체 문제은행을 불러오는 중…','Loading all question banks…')
+    : tr('검색 결과 '+count(results.length)+' / 전체 '+count(rows.length), count(results.length)+' found · '+count(rows.length)+' total');
+  $('empty').hidden = rows === null || results.length > 0;
+  $('previousPage').disabled = state.page <= 1;
+  $('nextPage').disabled = state.page >= pages;
+  $('pageJump').disabled = rows === null;
+  options('pageJump',Array.from({length:pages},(_,i)=>[i+1,(i+1)+' / '+pages]),state.page);
+  $('questions').replaceChildren(...pageRows.map(row => {
+    const q = row.q, card = el('article','qb-row');
+    const identity = el('label'), check = el('input');
+    check.type = 'checkbox';
+    check.checked = selected.has(row.key);
+    check.setAttribute('aria-label',tr('문항 선택 ','Select question ')+q.id);
+    check.onchange = () => {
+      if (check.checked) selected.add(row.key);
+      else selected.delete(row.key);
+      selectionStatus();
+    };
+    identity.append(check);
+    const show = button('', () => showDetail(row,true,show),'qb-row-open');
+    show.dataset.key = row.key;
+    show.setAttribute('aria-controls','detail');
+    show.setAttribute('aria-expanded',String(row.key === state.detail));
+    if (row.key === state.detail) card.classList.add('is-open');
+    show.append(el('strong','',q.id),el('small','',[courseLabel(row.item.course),lessonLabel(row.item.lesson),typeLabel(q.type,row.bank),
+      tr('슬롯 ','Slot ')+(q.slot ?? '—')].join(' · ')),
+      el('span','qb-row-copy',localized(q,'prompt') || q.prompt || q.passage || q.dialogue?.join(' ') || '—'));
+    const meta = el('div','qb-row-state');
+    meta.append(el('small','',publication(row.item)),el('small','',tr('출제 상태 없음 · 검수 미설정','No item status · Review unset')),
+      el('small','',tr('충돌 관계 ','Related conflicts ')+row.relatedCount+' · '+tr('수정일 —','Modified —')));
+    card.append(identity,show,meta);
+    return card;
+  }));
+  markChinese($('questions'));
+  selectionStatus();
+}
+function selectionStatus() {
+  const pageCount = pageRows.filter(row => selected.has(row.key)).length;
+  const hidden = selected.size - results.filter(row => selected.has(row.key)).length;
+  $('selectPage').checked = pageCount > 0 && pageCount === pageRows.length;
+  $('selectPage').indeterminate = pageCount > 0 && pageCount < pageRows.length;
+  $('selectPage').disabled = !pageRows.length;
+  $('selectionCount').textContent = tr(selected.size+'개 선택',selected.size+' selected') +
+    (hidden ? tr(' · 필터 밖 '+hidden+'개',' · '+hidden+' outside filters') : '');
+  $('clearSelection').disabled = !selected.size;
+  $('exportList').disabled = !results.length && !selected.size;
+  $('reviewList').disabled = !selected.size;
+}
+
+function field(list, label, value) {
+  const row = el('div');
+  row.append(el('dt','',label),el('dd','',value || '—'));
+  list.append(row);
+}
+function renderDetail(row) {
+  stopAudio();
+  $('detailTitle').textContent = row.q.id;
+  const meta = el('dl','qb-detail-meta');
+  field(meta,tr('급수·과','Level and lesson'),courseLabel(row.item.course)+' · '+lessonLabel(row.item.lesson));
+  field(meta,tr('유형·슬롯','Type and slot'),typeLabel(row.q.type,row.bank)+' · '+(row.q.slot ?? '—'));
+  field(meta,tr('은행 공개 상태','Bank visibility'),publication(row.item));
+  field(meta,tr('문항 출제·검수 상태','Item availability and review'),tr('미제공 · 미설정','Unavailable · Not set'));
+  if (row.q.skillTag) field(meta,'skillTag',row.q.skillTag);
+  if (row.q.lessonTarget) field(meta,'lessonTarget',row.q.lessonTarget);
+  if (row.q.pinyin) field(meta,tr('병음','Pinyin'),row.q.pinyin);
+  field(meta,tr('문항 버전','Item version'),tr('미제공','Unavailable'));
+  const revision = row.bank.revision || row.bank.version;
+  if (revision) field(meta,tr('은행 버전','Bank revision'),String(revision));
+  const body = $('detailBody');
+  const edit = el('a','qb-edit-link',tr('작업 초안 편집','Edit working draft'));
+  edit.href = 'admin-question-editor.html?' + new URLSearchParams({course:row.item.course,lesson:row.item.lesson,id:row.q.id});
+  body.replaceChildren(edit,meta,window.MinssemAdminQuestionPreview.render(row.q,lang),el('h4','',tr('출제 규칙·충돌 관계','Selection rules and related conflicts')));
+  const list = el('ul','qb-rule-list');
+  for (const rule of row.rules) {
+    const line = el('li');
+    const label = rule.kind === 'group' ? tr('유사 묶음 · 최대 '+rule.max,'Similarity group · Max '+rule.max)
+      : rule.kind === 'source' ? tr('정답 단서를 제공하는 문항','Source of an answer clue') : tr('정답 단서가 노출되는 문항','Question whose answer is exposed');
+    line.append(el('strong','',label));
+    if (rule.reason || rule.pattern) line.append(el('p','',[rule.reason,rule.pattern].filter(Boolean).join(' · ')));
+    for (const id of rule.ids) {
+      const related = byKey.get(rowKey(row.item.course,row.item.lesson,id));
+      if (related) line.append(button(id,() => showDetail(related,true),'qb-rule-link'));
+    }
+    list.append(line);
+  }
+  body.append(row.rules.length ? list : el('p','',tr('등록된 관련 규칙이 없습니다.','No related rules are registered.')));
+  markChinese(body);
+}
+function showDetail(row, focus, trigger) {
+  if (!owner || state.view !== 'list') return;
+  if (trigger) opener = trigger;
+  state.detail = row.key;
+  for (const element of $('questions').querySelectorAll('.qb-row-open')) {
+    const current = element.dataset.key === row.key;
+    element.setAttribute('aria-expanded',String(current));
+    element.closest('.qb-row').classList.toggle('is-open',current);
+  }
+  const panel = $('detail');
+  document.querySelector('.qb-layout').classList.add('has-detail');
+  renderDetail(row);
+  if (!panel.open) {
+    if (mobile.matches) panel.showModal();
+    else panel.show();
+  }
+  panel.scrollTop = 0;
+  if (focus || mobile.matches) $('detailTitle').focus({preventScroll:true});
+  saveState();
+}
+
+$('dashboardTab').onclick = () => setView('dashboard',true);
+$('questionsTab').onclick = () => setView('list',true);
+$('retry').onclick = () => { notice = 'checking'; renderNotice(); void authorize(); };
+$('search').oninput = event => {
+  const input = event.currentTarget;
+  const start = input.selectionStart, end = input.selectionEnd;
+  state.query = input.value;
+  state.page = 1;
+  drawList();
+  if (start !== null) input.setSelectionRange(start,end);
+  saveState();
+};
+for (const key of [...filters,'sort']) {
+  $(key).onchange = event => {
+    state[key] = event.currentTarget.value;
+    if (key === 'course') state.lesson = state.type = state.slot = '';
+    state.page = 1;
+    drawList();
+    saveState();
+  };
+}
+$('resetFilters').onclick = () => {
+  for (const key of [...filters,'query','sort']) state[key] = '';
+  state.page = 1;
+  drawList();
+  saveState();
+};
+function movePage(page) {
+  state.page = page;
+  drawList();
+  saveState();
+}
+$('previousPage').onclick = () => movePage(state.page-1);
+$('nextPage').onclick = () => movePage(state.page+1);
+$('pageJump').onchange = event => movePage(Number(event.currentTarget.value));
+$('pageSize').onchange = event => {
+  state.size = Number(event.currentTarget.value);
+  movePage(1);
+};
+$('selectPage').onchange = event => {
+  const checked = event.currentTarget.checked;
+  for (const row of pageRows) {
+    if (checked) selected.add(row.key);
+    else selected.delete(row.key);
+  }
+  $('questions').querySelectorAll('input[type=checkbox]').forEach(el => { el.checked = checked; });
+  selectionStatus();
+};
+$('clearSelection').onclick = () => {
+  selected.clear();
+  $('questions').querySelectorAll('input[type=checkbox]').forEach(el => { el.checked = false; });
+  selectionStatus();
+};
+$('closeDetail').onclick = () => { closeDetail(); saveState(); };
+$('detail').addEventListener('cancel', event => {
+  event.preventDefault();
+  closeDetail();
+  saveState();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && $('detail').open && !mobile.matches) {
+    closeDetail();
+    saveState();
+  }
+});
+mobile.addEventListener('change', () => {
+  const row = byKey.get(state.detail);
+  if (!row || !$('detail').open) return;
+  $('detail').close();
+  showDetail(row,true);
+});
+$('language').onchange = () => {
+  lang = $('language').value;
+  localStorage.setItem('minssem-language',lang);
+  labels();
+  renderNotice();
+  if (!owner) return;
+  renderDashboard();
+  if (state.view === 'list') drawList();
+  const row = byKey.get(state.detail);
+  if (row && $('detail').open) renderDetail(row);
+};
+$('exportList').onclick = () => {
+  if (!owner) return;
+  const referral = { owner, selected: [...selected], filtered: results.map(row => row.key), scope: selected.size ? 'selected' : 'filtered' };
+  try { sessionStorage.setItem('minssem-admin-exchange-selection', JSON.stringify(referral)); } catch { /* Storage unavailable. */ }
+  location.href = 'admin-question-exchange.html';
+};
+$('reviewList').onclick = () => {
+  if (!owner || !selected.size) return;
+  const byBank = Object.create(null);
+  for (const key of selected) {
+    const row = byKey.get(key);
+    if (!row) continue;
+    const bank = bankKey(row.item.course,row.item.lesson);
+    (byBank[bank] ||= []).push(row.q.id);
+  }
+  const first = Object.keys(byBank)[0];
+  if (!first) return;
+  try { sessionStorage.setItem('minssem-quality-selection',JSON.stringify({owner,bank:first,byBank})); } catch { /* Storage unavailable. */ }
+  location.href = 'admin-question-quality.html?bank='+encodeURIComponent(first);
+};
+let scrollSave;
+window.addEventListener('scroll', () => {
+  clearTimeout(scrollSave);
+  scrollSave = setTimeout(saveState,120);
+},{passive:true});
+window.addEventListener('pagehide', () => {
+  clearTimeout(scrollSave);
+  saveState();
+  clearPrivate(false);
+  owner = null;
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) void authorize();
+});
+function recheck() {
+  if (!document.hidden && owner && Date.now()-lastCheck > 5000) void authorize();
+}
+window.addEventListener('focus',recheck);
+document.addEventListener('visibilitychange',recheck);
+setInterval(recheck,30000);
+client.auth.onAuthStateChange((event,session) => {
+  if (event === 'SIGNED_OUT') reauthorize = false;
+  if (event === 'SIGNED_OUT' || (event === 'SIGNED_IN' && owner && session?.user?.id && owner !== session.user.id)) {
+    clearPrivate(true);
+    notice = 'denied';
+    renderNotice();
+    if (event === 'SIGNED_IN') setTimeout(() => void authorize(),0);
+  }
+});
+labels();
+renderNotice();
+void authorize();
 })();

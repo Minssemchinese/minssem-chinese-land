@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>출제 품질 관리 | 민쌤중국어</title>
+<link rel="stylesheet" href="admin-assessments.css"><link rel="stylesheet" href="design-system.css"><link rel="stylesheet" href="admin-question-exchange.css"><link rel="stylesheet" href="admin-question-quality.css">
+</head><body><main class="exchange">
+<header><a href="admin-assessments.html" data-en="← Question bank">← 문제은행</a>
+<label><span data-en="Language">언어</span> <select id="language"><option value="ko">한국어</option><option value="en">English</option></select></label></header>
+<h1 data-en="Assessment quality">출제 품질 관리</h1>
+<p id="notice" role="status"></p>
+<div id="workspace" hidden>
+<section>
+<div class="controls">
+<label><span data-en="Level and lesson">급수와 과</span><select id="bank"></select></label>
+<label><span data-en="Bank source">검사 대상</span><select id="source"><option value="draft" data-en="Shared draft">공유 초안</option><option value="published" data-en="Published bank">운영본</option></select></label>
+</div>
+<div class="actions"><button id="reload" type="button" data-en="Reload bank">최신본 불러오기</button>
+<a id="exchangeLink" href="admin-question-exchange.html" data-en="Import and export">일괄 등록·내보내기</a>
+<a id="releaseLink" href="admin-question-release.html" data-en="Publishing and versions">게시 및 버전 관리</a>
+<span id="revision"></span></div>
+</section>
+<nav id="tabs" class="actions quality-tabs" aria-label="출제 품질 메뉴">
+<button type="button" data-tab="candidates" aria-pressed="true" data-en="Review candidates">유사 문항 검수</button>
+<button type="button" data-tab="rules" aria-pressed="false" data-en="Selection rules">출제 규칙</button>
+<button type="button" data-tab="preview" aria-pressed="false" data-en="Preview and simulation">시험지와 시뮬레이션</button>
+<button type="button" data-tab="exact" aria-pressed="false" data-en="Exact feasibility">출제 가능성</button>
+</nav>
+<div id="bankArea" hidden>
+<section data-panel="candidates">
+<h2 data-en="Question pairs">유사 문항 쌍</h2>
+<p data-en="Review the evidence before deciding. Findings never change rules automatically.">탐지 근거를 검토한 후 판단하세요. 탐지 결과만으로 출제 규칙이 바뀌지는 않습니다.</p>
+<div class="controls"><label><span data-en="Scan scope">검사 범위</span><select id="scanScope"><option value="all" data-en="Full lesson">과 전체</option><option value="selected" data-en="Specific or selected questions">특정·선택 문항</option><option value="changed" data-en="New, edited or imported draft items">신규·수정·일괄 등록 초안</option><option value="batch" hidden data-en="Just imported batch">방금 등록한 문항</option></select></label>
+<label><span data-en="Questions (choose one or more)">문항 선택</span><select id="scanIds" multiple size="5"></select></label>
+<label><span data-en="Show risk">위험도 필터</span><select id="riskFilter"><option value="" data-en="All">전체</option><option value="high" data-en="High">높음</option><option value="medium" data-en="Medium">중간</option><option value="low" data-en="Low">낮음</option></select></label></div>
+<div class="actions"><button type="button" id="scan" class="primary" data-en="Run scan">검사 시작</button><button type="button" id="scanMore" hidden data-en="Scan next batch">다음 비교 묶음 검사</button></div>
+<p id="scanStatus" role="status"></p><div id="findings"></div>
+</section>
+<section data-panel="rules" hidden>
+<h2 data-en="Selection rules">출제 규칙</h2>
+<p data-en="A pair is a group with a limit of one. Exposure rules match an existing visible-text pattern against target questions.">두 문항의 동시 출제 금지는 그룹 최대치를 1로 설정합니다. 정답 노출 규칙은 학생에게 보이는 문자열과 대상 문항으로 설정합니다.</p>
+<label><span data-en="Search rules">규칙 검색</span> <input id="ruleSearch" type="search"></label>
+<div id="ruleList"></div>
+<form id="ruleForm">
+<h3 id="ruleTitle" data-en="Add a draft rule">초안 규칙 등록</h3>
+<div class="controls">
+<label><span data-en="Rule type">규칙 종류</span><select id="ruleKind"><option value="similarityRules" data-en="Pair or group limit">문항 쌍 또는 그룹 제한</option><option value="answerExposureRules" data-en="Answer exposure">정답 노출 제한</option></select></label>
+<label><span data-en="Question IDs">대상 문항 ID</span><select id="ruleIds" multiple size="6"></select></label>
+<label id="maxField"><span data-en="Maximum per test">시험당 최대 출제 수</span><input id="ruleMax" type="number" min="1" max="199" value="1"></label>
+<label id="patternsField" hidden><span data-en="Exposed patterns, one per line">노출 문자열, 한 줄에 하나</span><textarea id="rulePatterns" rows="4"></textarea></label>
+<label><span data-en="Reason for change">변경 사유</span><textarea id="ruleReason" rows="3" maxlength="2000" required></textarea></label>
+</div>
+<div class="actions"><button type="submit" id="saveRule" class="primary" data-en="Save draft rule">초안 규칙 저장</button><button type="button" id="cancelRule" hidden data-en="Reset edit">편집 취소</button></div>
+</form>
+<details><summary data-en="Review and rule history">검수·규칙 변경 이력</summary><div id="history"></div></details>
+</section>
+<section data-panel="preview" hidden>
+<h2 data-en="Generate preview and simulate">시험지 생성과 대량 시뮬레이션</h2>
+<p data-en="These operations create no attempt, score or progress record. Simulation counts are observations; valid forms do not have equal selection probabilities.">응시·성적·진도 기록이 생성되지 않습니다. 시뮬레이션은 관측 결과이며 유효한 조합의 출제 확률이 모두 같지는 않습니다.</p>
+<div class="actions"><button type="button" id="generate" class="primary" data-en="Generate test form">시험지 생성</button>
+<label><input type="checkbox" id="answers"> <span data-en="Show answers and explanations">정답과 해설 표시</span></label></div>
+<div id="paper"></div>
+<hr>
+<div class="actions"><label><span data-en="Number of runs">실행 횟수</span> <select id="runs"><option>10</option><option>50</option><option selected>100</option><option>500</option><option>1000</option></select></label>
+<button type="button" id="simulate" class="primary" data-en="Simulate">시뮬레이션</button>
+<button type="button" id="cancelSim" disabled data-en="Stop after current batch">현재 묶음 후 중단</button></div>
+<p id="simStatus" role="status"></p><div id="statistics"></div>
+</section>
+<section data-panel="exact" hidden>
+<h2 data-en="Exact feasibility">출제 가능성 정밀 검사</h2>
+<p data-en="A finished proof can confirm impossibility. Hitting the search limit leaves the outcome incomplete.">탐색을 끝낸 경우에만 출제 불가능으로 판정합니다. 탐색 한도에 도달하면 검사 미완료로 표시합니다.</p>
+<button id="exact" type="button" class="primary" data-en="Run exact check">정밀 검사 실행</button>
+<div id="exactResults" aria-live="polite"></div>
+</section>
+</div>
+</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase-client.js"></script><script src="auth.js"></script>
+<script src="audio.js?v=recorded-2"></script><script src="lesson-test-audio.js?v=google-voices-1"></script>
+<script src="lesson-test-engine.js"></script><script src="admin-question-preview.js"></script><script src="admin-question-quality.js?v=phase5"></script>
+</body></html>

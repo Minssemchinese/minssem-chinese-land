@@ -1,0 +1,25 @@
+[hidden]{display:none!important}
+body{margin:0;background:#f5f7f3;color:#192e25;font:16px/1.5 var(--font-sans,system-ui,sans-serif);overflow-wrap:anywhere}
+.exchange{max-width:1184px;margin:auto;padding:clamp(16px,3vw,32px)}
+.exchange header,.actions,.exchange fieldset{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.exchange header{justify-content:space-between}
+.exchange a{color:#285140;text-underline-offset:3px}
+.exchange section{background:white;border:1px solid #cedbd1;border-radius:16px;margin-block:20px;padding:clamp(16px,3vw,24px)}
+.exchange h2{margin-block:0 8px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-block:16px}
+.controls label{min-width:0}
+.controls label span{display:block;margin-bottom:4px}
+.exchange button,.exchange select,.exchange input[type=file]{min-height:44px;border:1px solid #a3b8a8;border-radius:8px;background:white;color:inherit;font:inherit;padding:6px 12px;box-sizing:border-box}
+.exchange input[type=file],.controls select{width:100%;max-width:100%}
+.exchange button:enabled{cursor:pointer}
+.exchange button:disabled{opacity:.5}
+.exchange button.primary{background:#285140;color:white;border-color:#285140}
+.exchange :focus-visible{outline:2px solid #285140;outline-offset:3px}
+.exchange fieldset{margin:16px 0;border:1px solid #cedbd1;border-radius:8px}
+.exchange fieldset label,.review-row label{display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.exchange input[type=checkbox]{accent-color:#285140;width:18px;height:18px;flex:none}
+.review-row{border-top:1px solid #cedbd1;padding:6px 0}
+.review-row pre{white-space:pre-wrap;padding:12px;background:#f5f7f3}
+.review-row summary{cursor:pointer}
+#replaceWarning{display:block;margin:16px 0;color:#744b13}
+#exportLink{display:inline-block;padding:8px}
