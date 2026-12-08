@@ -152,10 +152,9 @@ footer {
 <link rel="stylesheet" href="ui.css?v=finish-1-phase1">
 <script defer src="icons.js?v=studio-polish-1-phase1"></script>
 <link rel="stylesheet" href="bilingual-layout.css?v=ux-1">
-<style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=expressions-1"></script>
+<style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=final-polish-1"></script>
 <link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase1"><link rel="stylesheet" href="phase2.css?v=1">
-<script src="phase2-art.js?v=1"></script>
-<script src="phase2-design.js?v=1"></script>
+<link rel="stylesheet" href="navigation-evolution.css?v=2">
 </head>
 <body class="phase2-levels">
 
@@ -179,33 +178,42 @@ footer {
 
   
   <h1 id="pageTitle">HSK 3.0 학습 코스</h1>
-  <p class="intro" id="pageIntro">
-    나에게 맞는 급수를 선택하고 중국어 학습 모험을 시작해 보세요.<br>
-    단어를 익히고, 퀴즈에 도전하고, 별을 모아 성장할 수 있어요.
-  </p>
+  <p class="intro" id="pageIntro">배정된 급수를 선택해 학습 지도를 열 수 있어요.</p>
 
   <div class="grid">
-    <a class="card active" href="hsk1.html">
+    <a class="card active" href="hsk1.html" data-level="hsk1" data-map="hsk1.html">
       <div class="icon" aria-hidden="true">01</div>
       <h2 id="level1">HSK 1급</h2>
       <p id="desc1">중국어 기초 단어부터 차근차근 시작해요.</p>
+      <div class="phase2-level-progress"><progress max="1" value="0" hidden></progress><span class="level-progress-label" hidden></span></div>
       <div class="status" id="status1">학습 시작하기 →</div>
     </a>
 
-    <a class="card active" href="hsk2.html">
+    <a class="card active" href="hsk2.html" data-level="hsk2" data-map="hsk2.html">
       <div class="icon" aria-hidden="true">02</div>
       <h2 id="level2">HSK 2급</h2>
       <p id="desc2">기초 표현과 어휘를 확장해요.</p>
+      <div class="phase2-level-progress"><progress max="1" value="0" hidden></progress><span class="level-progress-label" hidden></span></div>
       <div class="status" id="status2">학습 시작하기 →</div>
     </a>
 
-    <a class="card active" href="hsk3.html">
+    <a class="card active" href="hsk3.html" data-level="hsk3" data-map="hsk3.html">
       <div class="icon" aria-hidden="true">03</div>
       <h2 id="level3">HSK 3급</h2>
       <p id="desc3">다양한 상황에서 사용하는 어휘를 배워요.</p>
+      <div class="phase2-level-progress"><progress max="1" value="0" hidden></progress><span class="level-progress-label" hidden></span></div>
       <div class="status" id="status3">학습 시작하기 →</div>
     </a>
 
+    <a class="card active" href="hsk79.html" data-level="hsk79" data-map="hsk79.html">
+      <div class="icon" aria-hidden="true">7–9</div>
+      <h2 id="levelAdvanced">HSK 7–9급</h2>
+      <p id="descAdvanced">고급 어휘와 사자성어·표현을 공부해요.</p>
+      <div class="phase2-level-progress"><progress max="1" value="0" hidden></progress><span class="level-progress-label" hidden></span></div>
+      <div class="status"></div>
+    </a>
+
+    <div class="level-future-label" id="futureLabel">준비 중인 급수</div>
     <div class="card locked">
       <div class="icon" aria-hidden="true">04</div>
       <h2 id="level4">HSK 4급</h2>
@@ -243,9 +251,6 @@ const translations = {
     brand: "✦ 민쌤중국어 어휘랜드",
     backLink: "← 홈으로 돌아가기",
     pageTitle: "HSK 3.0 학습 코스",
-    pageIntro:
-      "나에게 맞는 급수를 선택하고 중국어 학습 모험을 시작해 보세요.<br>" +
-      "단어를 익히고, 퀴즈에 도전하고, 별을 모아 성장할 수 있어요.",
     level: n => `HSK ${n}급`,
     descriptions: [
       "중국어 기초 단어부터 차근차근 시작해요.",
@@ -264,9 +269,6 @@ const translations = {
     brand: "✦ Min's Chinese Vocabulary Land",
     backLink: "← Back to Home",
     pageTitle: "HSK 3.0 Learning Courses",
-    pageIntro:
-      "Choose your HSK level and begin your Chinese learning adventure.<br>" +
-      "Learn vocabulary, take quizzes, collect stars, and grow your skills.",
     level: n => `HSK Level ${n}`,
     descriptions: [
       "Start step by step with essential Chinese vocabulary.",
@@ -303,10 +305,10 @@ function setLanguage(language) {
 
   document.getElementById("backLink").textContent = t.backLink;
   document.getElementById("pageTitle").textContent = t.pageTitle;
-  document.getElementById("pageIntro").innerHTML = t.pageIntro;
-  document.getElementById("status1").textContent = t.start;
-  document.getElementById("status2").textContent = t.start;
-  document.getElementById("status3").textContent = t.start;
+  document.getElementById("pageIntro").textContent = selected === 'en' ? 'Choose an assigned level to open its learning map.' : '배정된 급수를 선택해 학습 지도를 열 수 있어요.';
+  document.getElementById("futureLabel").textContent = selected === 'en' ? 'Upcoming levels' : '준비 중인 급수';
+  document.getElementById("levelAdvanced").textContent = selected === 'en' ? 'HSK Levels 7–9' : 'HSK 7–9급';
+  document.getElementById("descAdvanced").textContent = selected === 'en' ? 'Study advanced vocabulary and idiomatic expressions.' : '고급 어휘와 사자성어·표현을 공부해요.';
   document.getElementById("footer").textContent = t.footer;
 
   for (let n = 1; n <= 6; n++) {
@@ -335,6 +337,6 @@ setLanguage(getSavedLanguage());
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="progress.js?v=1"></script>
-<script>window.MinssemPhase2.showLevelProgress();</script>
+<script src="learner-navigation.js?v=final-polish-1"></script>
 </body>
 </html>

@@ -19,7 +19,7 @@ function render(){
  el('areas').replaceChildren();HSK79_AREAS.forEach((a,i)=>{const start=i*5+1,end=start+4,count=HSK79_UNITS.slice(start-1,end).reduce((n,u)=>n+u.count,0);const card=document.createElement('article');card.className='area-card '+(unlocked(start)?'unlocked':'locked');card.style.setProperty('--area-color',colors[i]);card.style.setProperty('--area-light',colors[i]+'18');card.innerHTML=`<div class="area-heading"><div><div class="area-label">AREA ${String(i+1).padStart(2,'0')} · LESSON ${String(start).padStart(2,'0')}–${String(end).padStart(2,'0')}</div><h3 class="area-name">${a[lang==='en'?1:0]}</h3><p class="area-description">${a[lang==='en'?3:2]}</p></div><div class="area-icon" aria-hidden="true">${areaSvg(i)}${!unlocked(start)?`<span class="area-lock-badge">${lockSvg()}</span>`:''}</div></div><div class="area-meta"><span>${tr('학습 진행률','Progress')} <strong>${progress?progress.range(start,end).completed:0} / 5</strong></span><span>★ ${progress?progress.range(start,end).stars:0} / 15</span></div><div class="area-progress" role="progressbar" aria-label="${tr('학습 진행률','Learning progress')}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${progress?progress.range(start,end).completed:0}"><div class="area-progress-fill" style="width:${progress?progress.range(start,end).completed/5*100:0}%"></div></div>${progress&&!unlocked(start)?`<div class="unlock-note">${lockSvg()}<span>${tr(`${i}구역의 5개 레슨을 완료하면 열립니다.`,`Complete all five lessons in Area ${i} to unlock.`)}</span></div>`:''}<button class="area-button">${progress?.range(start,end).completed===5?tr('구역 다시 둘러보기 →','Review this area →'):tr((i+1)+'구역 입장하기 →','Enter Area '+(i+1)+' →')}</button>`;const button=card.querySelector('button');button.disabled=!unlocked(start);if(button.disabled)button.textContent=tr('잠금 상태','Locked');else button.onclick=()=>open(i+1);el('areas').append(card);});
  if(current)drawMap();
 }
-function open(id){if(!unlocked((id-1)*5+1))return;current=id;el('selection').hidden=true;el('map').hidden=false;drawMap();window.scrollTo(0,0);}
+function open(id){if(!unlocked((id-1)*5+1))return;current=id;el('selection').hidden=true;el('map').hidden=false;drawMap();if(!window.MinssemMotion.restoreMap([...el('path').querySelectorAll('.lesson-node')],(id-1)*5+1,progress))window.scrollTo(0,0);}
 function drawMap(){const i=current-1,a=HSK79_AREAS[i],start=i*5+1;el('mapEyebrow').textContent=`HSK 7–9 · AREA ${String(current).padStart(2,'0')}`;el('mapTitle').textContent=a[lang==='en'?1:0];el('mapSubtitle').textContent=a[lang==='en'?3:2];el('back').setAttribute('aria-label',tr('구역 선택으로 돌아가기','Back to Area Selection'));['mapBoard','mapSummary','finish'].forEach(id=>{el(id).style.setProperty('--area-color',colors[i]);el(id).style.setProperty('--area-light',colors[i]+'18');el(id).style.setProperty('--area-border',colors[i]+'44');});const done=progress.range(start,start+4).completed;el('mapSummary').innerHTML=`<div class="map-progress-top"><span>${tr('구역 학습 진행률','Area Learning Progress')}</span><span>${done} / 5</span></div><div class="progress-track" role="progressbar" aria-label="${tr('구역 학습 진행률','Area Learning Progress')}" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${done}" style="margin-top:12px"><div class="progress-fill" style="width:${done/5*100}%;background:${colors[i]}"></div></div>`;
  el('path').innerHTML=`<svg class="path-svg" viewBox="0 0 400 850" preserveAspectRatio="none" aria-hidden="true"><path d="M200 68 C200 150 95 150 95 230 S305 310 305 391 S95 470 95 553 S200 630 200 714" fill="none" stroke="#e4ebe6" stroke-width="17" stroke-linecap="round"/><path d="M200 68 C200 150 95 150 95 230 S305 310 305 391 S95 470 95 553 S200 630 200 714" fill="none" stroke="${colors[i]}" stroke-width="3" stroke-dasharray="5 10"/></svg>`;
  const pos=[[50,8],[23.75,27],[76.25,46],[23.75,65],[50,84]];HSK79_UNITS.slice(start-1,start+4).forEach((u,j)=>{const node=document.createElement('div');node.className='lesson-node';node.style.left='clamp(75px,'+pos[j][0]+'%,calc(100% - 75px))';node.style.top=pos[j][1]+'%';node.innerHTML=`<button class="node-circle ${unlocked(u.id)?'current':'locked'}" ${unlocked(u.id)?'':'disabled'} aria-label="${tr('제'+u.id+'단원','Unit '+u.id)} · ${unlocked(u.id)?tr('학습 시작','Start learning'):tr('잠김','Locked')}">${unlocked(u.id)?u.id:lockSvg()}</button><div class="node-number">${u[lang]}</div><div class="node-stars" role="img" aria-label="${tr('획득한 별','Stars earned')} ${progress.stars[u.id-1]} / 3">${[1,2,3].map(n=>starSvg(n<=progress.stars[u.id-1])).join('')}</div><div class="node-status">${unlocked(u.id)?progress.stars[u.id-1]>0?tr('완료 · 다시 학습 가능','Completed · Review available'):tr('학습 시작','Start learning'):tr('잠금','Locked')}</div>`;node.querySelector('button').onclick=()=>{if(unlocked(u.id))location.href='lesson.html?course='+COURSE_ID+'&lesson='+u.id;};el('path').append(node);});
@@ -32,5 +32,29 @@ if(done===5){heading.textContent=tr('🎉 구역 완료!','🎉 Area complete!')
 else{heading.textContent=current===AREA_TOTAL?tr('HSK 7–9급 최종 목표','HSK 7–9 Final Goal'):tr('다음 구역 잠금 해제','Unlock the Next Area');message.textContent=current===AREA_TOTAL?tr('5개 레슨을 모두 완료하면 HSK 7–9급 학습 여정이 완성됩니다.','Complete all five lessons to finish your HSK 7–9 learning journey.'):tr(`이 구역에서 ${5-done}개 레슨을 더 완료하면 다음 구역으로 나아갈 수 있어요.`,`Complete ${5-done} more lessons in this area to move on to the next area.`);finish.append(heading,message);}
 el('mapFootnote').textContent=tr('별 1개 이상을 획득하면 해당 레슨이 완료됩니다.','Earn at least one star to complete a lesson.');}
  el('back').onclick=()=>{current=0;el('map').hidden=true;el('selection').hidden=false;window.scrollTo(0,0);};el('minssemLanguage').onchange=e=>{lang=e.target.value;try{localStorage.setItem('minssem-language',lang);}catch(_){}render();};try{lang=localStorage.getItem('minssem-language')==='en'?'en':'ko';}catch(_){}render();
-async function load(){try{const u=await window.MinssemAuth.getUser();if(u.error||!u.data?.user){location.replace('login.html');return;}const p=await window.MinssemAuth.getProfile(u.data.user.id);if(p.error||!p.data)throw Error('Profile unavailable');admin=p.data.role==='admin';progress=await window.MinssemProgress.load({userId:u.data.user.id,course:COURSE_ID,lessonCount:TOTAL});render();}catch(e){console.error(e);el('notice').textContent=tr('진행률 조회 실패. 새로고침해 주세요.','Unable to load progress. Please refresh.');}}load();window.addEventListener('pageshow',load);
+async function load() {
+  try {
+    const u = await window.MinssemAuth.getUser();
+    if (u.error || !u.data?.user) { location.replace('login.html'); return; }
+    const p = await window.MinssemAuth.getProfile(u.data.user.id);
+    if (p.error || !p.data) throw p.error || Error('Profile unavailable');
+    admin = p.data.role === 'admin';
+    progress = await window.MinssemProgress.load({userId:u.data.user.id,course:COURSE_ID,lessonCount:TOTAL});
+    const start = window.MinssemMotion.returnArea(progress);
+    if (start && unlocked(start)) current = (start - 1) / 5 + 1;
+    else if (current && !unlocked((current - 1) * 5 + 1)) current = 0;
+    el('selection').hidden = Boolean(current);
+    el('map').hidden = !current;
+    render();
+    if (current) {
+      const nodes = [...el('path').querySelectorAll('.lesson-node')];
+      window.MinssemMotion.restoreMap(nodes, (current - 1) * 5 + 1, progress);
+    }
+  } catch (error) {
+    console.error(error);
+    el('notice').textContent = tr('진행률 조회 실패. 새로고침해 주세요.','Unable to load progress. Please refresh.');
+  }
+}
+// The initial pageshow also fires for normal navigation. Run only one load per visit.
+window.addEventListener('pageshow', load);
 })();

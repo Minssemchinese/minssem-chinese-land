@@ -62,3 +62,25 @@
 .test-review-answer-line{display:block}.test-review-answer-line .test-judgment-o,.test-review-answer-line .test-judgment-x{font-weight:700}
 
 .test-hanzi{font-family:var(--vl-font-zh)!important;font-style:normal}
+
+.test-result-progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-block: 16px;
+}
+.test-result-progress[hidden] { display: none; }
+.test-result-progress > div {
+  padding: 12px;
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-control-radius);
+}
+.test-result-progress dt { color: var(--vl-muted); font-size: .875rem; }
+.test-result-progress dd { margin: 4px 0 0; font-weight: var(--vl-weight-label); }
+
+@media (max-width: 599px) {
+  .test-result-progress > :last-child { grid-column: 1 / -1; }
+}
+@media (min-width: 600px) {
+  .test-result-progress { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -1,0 +1,180 @@
+/* Forest Green entry pages reuse the lesson art and the existing learning map. */
+.phase2-home main { padding-block: clamp(36px, 5.4vw, 80px) 56px; }
+.phase2-home .phase2-hero { gap: clamp(28px, 5.5vw, 76px); align-items: center; }
+.phase2-home .phase2-hero-copy { max-width: 31rem; }
+.phase2-home #heroTitle {
+  font-size: clamp(2.35rem, 5.5vw, 4.5rem);
+  line-height: 1.11;
+  letter-spacing: -.025em;
+  word-break: keep-all;
+  text-wrap: balance;
+  margin-block: 16px 24px;
+  max-width: 15ch;
+  overflow-wrap: anywhere;
+}
+.phase2-home .phase2-hero-copy > p { word-break: keep-all; overflow-wrap: anywhere; }
+.home-subject { color: var(--vl-primary); font-size: .875rem; font-weight: 600; }
+.home-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 20px; margin-top: 28px; }
+.home-actions .phase2-start { margin: 0; }
+.home-actions .phase2-start[hidden] { display: none; }
+.home-actions > #heroCourses { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--vl-primary); text-underline-offset: .2em; }
+.home-entry-status { color: var(--vl-muted); font-size: .875rem; margin: 12px 0 0; }
+.home-entry-status:empty { display: none; }
+
+.home-lesson-preview {
+  margin: 0;
+  min-width: 0;
+  background: var(--vl-sage);
+  padding: clamp(16px, 4vw, 52px);
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-learning-radius);
+}
+.home-lesson-sheet {
+  padding: clamp(16px, 3vw, 36px);
+  background: var(--vl-surface);
+  border: 1px solid var(--vl-border);
+  border-radius: var(--vl-card-radius);
+}
+.home-preview-caption { color: var(--vl-primary); font-weight: 600; font-size: .875rem; }
+.home-preview-word {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: clamp(16px, 3vw, 36px);
+  row-gap: 0;
+  padding-block: clamp(16px, 3vw, 32px);
+  border-bottom: 1px solid var(--vl-border);
+}
+.home-preview-word strong {
+  font: 500 clamp(3.25rem, 6.7vw, 6rem)/1.1 var(--vl-font-zh);
+  color: var(--vl-primary);
+}
+.home-preview-word div { display: grid; gap: 4px; }
+.home-pinyin { font: 500 clamp(1.125rem, 2vw, 1.55rem)/1.35 var(--vl-font-pinyin); }
+#homeMeaning { color: var(--vl-muted); font-size: .875rem; }
+.home-preview-route { position: relative; height: clamp(88px, 10vw, 128px); margin-block: 12px 0; }
+.home-route-line { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--vl-accent); }
+.home-route-node {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--vl-border);
+  border-radius: 50%;
+  background: var(--unit-surface, var(--vl-sage));
+  color: var(--unit-ink, var(--vl-primary));
+}
+.home-route-current { border-color: var(--vl-primary); box-shadow: 0 0 0 3px var(--vl-sage); left: 10%; top: 64%; }
+.home-route-node:nth-of-type(2) { left: 50%; top: 28%; }
+.home-route-node:nth-of-type(3) { left: 90%; top: 64%; }
+.home-route-node svg { width: 19px; height: 19px; }
+.home-map-caption { margin: 0; font-size: .8125rem; color: var(--vl-muted); }
+
+.phase2-home #courses .courses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--vl-border);
+}
+.phase2-home #courses .course {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--vl-border);
+  border-radius: 0;
+  background: transparent;
+}
+.phase2-home #courses .course :is(h3,p,a) { min-width: 0; margin: 0; word-break: keep-all; }
+.phase2-home #courses .course.disabled { opacity: 1; color: var(--vl-muted); }
+.phase2-home #courses .course .course-link { white-space: normal; }
+/* Keep the existing phase2.css card grid, with room for the live status. */
+.phase2-levels .grid .card.level-current {
+  border-color: var(--vl-primary) !important;
+}
+.phase2-levels .grid .card[data-level].locked {
+  opacity: 1;
+}
+.phase2-levels .grid .card[data-level].locked .status {
+  color: var(--vl-muted);
+}
+.phase2-levels .phase2-level-progress:not(:has(progress:not([hidden]))) {
+  display: none;
+}
+.phase2-levels .level-progress-label {
+  font-variant-numeric: tabular-nums;
+}
+.level-future-label {
+  grid-column: 1 / -1;
+  margin-top: 16px;
+  color: var(--vl-muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.phase2-map .phase2-map-summary { display: grid; justify-content: stretch; gap: 12px; }
+.map-current-position { display: grid; gap: 6px; }
+.map-current-position strong { color: var(--vl-ink); font-size: 1.0625rem; word-break: keep-all; }
+.map-resume {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 0 16px;
+  min-height: var(--vl-control-min);
+  border: 1px solid transparent;
+  border-radius: var(--vl-control-radius);
+  background: var(--vl-primary);
+  color: #fff;
+}
+.map-resume:hover { background: var(--vl-hover); }
+.phase2-map :is(.footnote,#mapFootnote) { color: var(--vl-muted); }
+.map-context { margin: 0; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+.phase2-map .node-number { word-break: keep-all; text-wrap: balance; }
+
+@media (min-width: 960px) {
+  .phase2-home .phase2-hero { grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); }
+  .phase2-map :is(#areaMap,#map):not([hidden]) {
+    display: grid;
+    grid-template-areas: "head head" "context board" "finish board" ". board" "foot board";
+    grid-template-columns: minmax(220px, 290px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr auto;
+    align-items: start;
+    gap: 16px 24px;
+  }
+  .phase2-map .map-header { grid-area: head; }
+  .phase2-map .map-progress-card { grid-area: context; }
+  .phase2-map .map-board { grid-area: board; }
+  .phase2-map .area-finish { grid-area: finish; }
+  .phase2-map :is(.footnote,#mapFootnote) { grid-area: foot; }
+  .phase2-map :is(.map-header,.map-progress-card,.map-board,.area-finish,.footnote,#mapFootnote) { margin: 0; min-width: 0; }
+}
+
+@media (max-width: 720px) {
+  .phase2-map:lang(ko) .map-subtitle { word-break: keep-all; overflow-wrap: anywhere; }
+  .phase2-home #courses .course { grid-template-columns: minmax(0,1fr) auto; gap: 4px 16px; padding-block: 16px; }
+  .phase2-home #courses .course h3 { grid-column: 1; }
+  .phase2-home #courses .course p:not(.comingSoon) { grid-row: 2; grid-column: 1; }
+  .phase2-home #courses .course :is(a,.comingSoon) { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .phase2-home .phase2-start,
+  .phase2-map .map-resume { transition: background-color 150ms var(--vl-motion-direct), transform 100ms var(--vl-motion-direct); }
+  .phase2-levels .grid > a.card.active {
+    transition: border-color 150ms var(--vl-motion-direct), transform 150ms var(--vl-motion-direct);
+  }
+  .phase2-levels .grid > a.card.active:active { transform: translateY(1px); }
+  .phase2-home .phase2-start:active, .phase2-map .map-resume:active { transform: scale(.98); }
+  html:not(.course-access-pending):not(.course-access-denied) .phase2-levels main,
+  .phase2-map :is(#areaMap,#map):not([hidden]) > .map-header {
+    animation: navigation-arrive 160ms var(--vl-motion-direct);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phase2-levels .grid > a.card.active:hover { transform: none; }
+}
+@keyframes navigation-arrive { from { opacity: .83; transform: translateY(3px); } to { opacity: 1; transform: none; } }

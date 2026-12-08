@@ -581,8 +581,8 @@ h1 {
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=expressions-1"></script>
 <link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase6"><link rel="stylesheet" href="phase2.css?v=1">
 <script src="phase2-art.js?v=units-final-1"></script>
-<script src="phase2-design.js?v=units-final-1"></script>
-<script src="phase6-motion.js?v=1"></script><link rel="stylesheet" href="phase6-navigation.css?v=1"></head>
+<script src="phase2-design.js?v=final-polish-1"></script>
+<script src="phase6-motion.js?v=motion-evolution-1"></script><link rel="stylesheet" href="phase6-navigation.css?v=motion-evolution-1"><link rel="stylesheet" href="navigation-evolution.css?v=final-polish-1"></head>
 
 <body class="phase2-map">
 
@@ -760,7 +760,9 @@ async function refreshAdminAccess(){
  const p=await window.MinssemAuth.getProfile(data.user.id); if(p.error||!p.data)throw p.error||Error('Profile missing');
  const next=await window.MinssemProgress.load({userId:data.user.id}); if(version!==roleCheckVersion)return;
  progress=next;stars=next.stars;isAdmin=p.data.role==='admin';
- if(currentArea&&isAreaUnlocked(currentArea.id))openArea(currentArea.id);else {currentArea=null;renderAreaSelection();}
+ const start=window.MinssemMotion.returnArea(progress);
+ const returning=areas.find(area=>area.start===start&&isAreaUnlocked(area.id));
+ if(returning)openArea(returning.id);else if(currentArea&&isAreaUnlocked(currentArea.id))openArea(currentArea.id,{scroll:false});else {currentArea=null;renderAreaSelection();}
  }catch(e){if(version===roleCheckVersion){console.error(e);el('areaList').textContent='Unable to load progress / 진행률 조회 실패. 새로고침해 주세요.';}}
 }
 function countCompleted(start,end){return progress.range(start,end).completed;}
@@ -904,7 +906,7 @@ function renderAreaSelection() {
   });
 }
 
-function openArea(areaId) {
+function openArea(areaId, {scroll = true} = {}) {
   if (!progress) return;
 
   if (!isAreaUnlocked(areaId)) return;
@@ -929,7 +931,10 @@ function openArea(areaId) {
   el("mapEyebrow").style.color = currentArea.color;
 
   renderAreaMap();
-  window.scrollTo({top:0, behavior:window.MinssemMotion.scrollBehavior()});
+  const nodes = [...el('areaMap').querySelectorAll('.lesson-node')];
+  if (!window.MinssemMotion.restoreMap(nodes, currentArea.start, progress) && scroll) {
+    window.scrollTo({top:0, behavior:window.MinssemMotion.scrollBehavior()});
+  }
 }
 
 function renderAreaMap() {

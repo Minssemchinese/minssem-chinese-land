@@ -865,12 +865,12 @@ h1 {
 <style>.course-access-pending body{visibility:hidden}.course-access-denied body>:not(#course-access-notice){display:none!important}</style><script src="course-access.js?v=expressions-1"></script>
 <link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase6"><link rel="stylesheet" href="phase2.css?v=1">
 <script src="phase2-art.js?v=units-final-1"></script>
-<script src="phase2-design.js?v=units-final-1"></script>
-<link rel="stylesheet" href="phase3-study.css?v=final-symbols-1">
-<script defer src="phase3-study.js?v=final-symbols-1"></script>
-<link rel="stylesheet" href="phase4-assessment.css?v=1">
+<script src="phase2-design.js?v=motion-evolution-1"></script>
+<link rel="stylesheet" href="phase3-study.css?v=learning-ux-1">
+<script defer src="phase3-study.js?v=learning-ux-1"></script>
+<link rel="stylesheet" href="phase4-assessment.css?v=learning-ux-1">
 <script src="phase4-assessment-ui.js?v=final-symbols-1"></script>
-<script src="phase6-motion.js?v=1"></script><link rel="stylesheet" href="phase6-navigation.css?v=1"></head>
+<script src="phase6-motion.js?v=motion-evolution-1"></script><link rel="stylesheet" href="phase6-navigation.css?v=motion-evolution-1"></head>
 
 <body class="phase2-lesson">
 
@@ -907,27 +907,27 @@ h1 {
       <span class="stage-best-badge" id="stageCompletedBadge" data-i18n-ignore data-menu-en="Coming Soon">준비 중</span>
     </div>
 
-    <h2 class="stage-heading">
-      어떤 학습을 시작할까요?
+    <h2 class="stage-heading" data-i18n-ignore data-menu-en="Study this lesson">
+      이 단원에서 할 학습
     </h2>
 
     <div class="stage-choices">
-      <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Learning">학습하기</h3>
+      <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Learn & review">학습과 복습</h3>
 
       <button class="stage-choice"
-        id="chooseVocabBtn" type="button">
+        id="chooseVocabBtn" type="button" data-mode-purpose="learn">
         <span class="stage-choice-icon">📖</span>
         <span class="stage-choice-copy">
           <span class="stage-choice-title">단어 학습</span>
           <span class="stage-choice-description">
-            11개 단어를 처음부터 다시 학습
+            11개 단어의 발음과 뜻 익히기
           </span>
         </span>
         <span class="stage-choice-arrow">›</span>
       </button>
 
       <button class="stage-choice"
-        id="chooseFlashBtn" type="button">
+        id="chooseFlashBtn" type="button" data-mode-purpose="review">
         <span class="stage-choice-icon">🗂️</span>
         <span class="stage-choice-copy">
           <span class="stage-choice-title">플래시카드</span>
@@ -938,7 +938,7 @@ h1 {
         <span class="stage-choice-arrow">›</span>
       </button>
 
-      <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Games">게임하기</h3>
+      <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Practice games">게임으로 연습</h3>
       <button class="stage-choice"
         id="chooseQuizBtn" type="button">
         <span class="stage-choice-icon">⚡</span>
@@ -956,7 +956,7 @@ h1 {
       </button>
 <button class="stage-choice" id="chooseListeningBtn" type="button"><span class="stage-choice-icon ui-tone" style="--icon-bg:#E0F2F4;--icon-fg:#388A96"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="3" y="13" width="5" height="8" rx="2"/><rect x="16" y="13" width="5" height="8" rx="2"/></svg></span><span class="stage-choice-copy"><span class="stage-choice-title" data-i18n-ignore data-menu-en="Listening Quiz">듣기 퀴즈</span><span class="stage-choice-description" data-i18n-ignore data-menu-en="Listen and choose the meaning">발음을 듣고 뜻 선택하기</span></span><span class="stage-choice-arrow">›</span></button>
 <button class="stage-choice" id="chooseBuilderBtn" type="button"><span class="stage-choice-icon ui-tone" style="--icon-bg:#E9EDFA;--icon-fg:#687BB8"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/></svg></span><span class="stage-choice-copy"><span class="stage-choice-title" data-i18n-ignore data-menu-en="Character Builder">한자 조합</span><span class="stage-choice-description" data-i18n-ignore data-menu-en="Build words with Chinese characters">한자를 올바른 순서로 조합하기</span></span><span class="stage-choice-arrow">›</span></button>
-      <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Assessment">평가하기</h3>
+      <h3 class="stage-group-heading" data-i18n-ignore data-menu-en="Assessment">단원 평가</h3>
       <button class="stage-choice stage-choice-pending" id="chooseAssessmentBtn" type="button" disabled>
         <span class="stage-choice-icon ui-tone" style="--icon-bg:#E5ECE9;--icon-fg:#4B6B60"><svg class="ui-icon" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-4"/></svg></span>
         <span class="stage-choice-copy">
@@ -1007,7 +1007,7 @@ h1 {
 
   <div class="word-card">
 
-    <div class="card-label" id="cardLabel"></div>
+    <div class="card-label" id="cardLabel" data-i18n-ignore></div>
     <div class="hanzi" id="hanzi" lang="zh-CN" data-i18n-ignore></div>
     <div class="pinyin" id="pinyin" lang="zh-Latn" data-i18n-ignore></div>
     <div class="study-definition">
@@ -1018,7 +1018,7 @@ h1 {
   </div>
 
   <div class="study-toolbar">
-    <div class="sound-note study-audio-status" id="soundNote" role="status" data-i18n-ignore>발음 듣기</div>
+    <div class="sound-note study-audio-status" id="soundNote" data-study-audio="ready" role="status" data-i18n-ignore>발음 듣기</div>
     <div class="navigation study-controls">
       <button class="nav-btn prev" id="prevBtn" type="button">
         <svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m15 18-6-6 6-6" /> </svg><span data-study-label>이전</span>
@@ -1087,7 +1087,7 @@ h1 {
     <button class="flash-card" id="flashCard"
       type="button" aria-pressed="false">
 
-      <div class="card-label" id="flashLabel">
+      <div class="card-label" id="flashLabel" data-i18n-ignore>
         FLASHCARD
       </div>
 
@@ -1105,7 +1105,7 @@ h1 {
     </button>
 
     <div class="study-toolbar">
-      <div class="study-audio-status" id="flashSoundNote" role="status" data-i18n-ignore>발음 듣기</div>
+      <div class="study-audio-status" id="flashSoundNote" data-study-audio="ready" role="status" data-i18n-ignore>발음 듣기</div>
       <div class="flash-actions study-controls">
         <button class="nav-btn prev" id="flashPrevBtn" type="button">
           <svg class="study-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"> <path d="m15 18-6-6 6-6" /> </svg><span data-study-label>이전</span>
@@ -1156,7 +1156,7 @@ h1 {
 
   <p class="eyebrow">HSK 1급 · 제1과</p>
   <h1 id="quizTitle" data-i18n-ignore>스피드 퀴즈</h1>
-  <p class="subtitle">
+  <p class="subtitle" id="quizSubtitle" data-i18n-ignore>
     단어를 얼마나 잘 기억하고 있는지 확인해 보세요.
   </p>
 
@@ -1208,7 +1208,7 @@ h1 {
   <div id="quizPlay" hidden>
 
     <div class="progress-top">
-      <span id="quizModeLabel">도전 모드</span>
+      <span id="quizModeLabel" data-i18n-ignore>도전 모드</span>
       <span id="quizCounter">1 / 22</span>
     </div>
 
@@ -1414,7 +1414,7 @@ h1 {
 <script src="data/hsk1-vocabulary.js?v=consistent-2"></script>
 <script src="data/hsk2-vocabulary.js?v=consistent-2"></script>
 <script src="data/hsk3-vocabulary.js?v=hsk3-1"></script><script src="data/hsk79-vocabulary.js?v=data-1"></script><script src="data/hsk79-expressions.js?v=expressions-1"></script>
-<script src="audio.js?v=recorded-2"></script>
+<script src="audio.js?v=learning-ux-1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="supabase-client.js?v=1"></script><script src="auth.js?v=2"></script><script src="progress.js?v=1"></script>
 <script>
@@ -1534,7 +1534,9 @@ function setLessonLabels() {
 
   if (vocabCount) {
     vocabCount.textContent =
-      `${words.length}개 단어를 처음부터 다시 학습`;
+      localStorage.getItem("minssem-language") === "en"
+        ? `Learn the pronunciation and meaning of ${words.length} words`
+        : `${words.length}개 단어의 발음과 뜻 익히기`;
   }
 
   const completeText = document.querySelector(
@@ -1731,13 +1733,13 @@ function resetVocab() {
   renderWord();
 }
 
-function renderWord() {
+function renderWord(direction = 0) {
   if (!words.length) return;
 
   const word = words[currentWordIndex];
 
   el("cardLabel").textContent =
-    `VOCABULARY ${String(
+    `${document.documentElement.lang === "en" ? "VOCABULARY" : "단어"} ${String(
       currentWordIndex + 1
     ).padStart(2, "0")}`;
 
@@ -1755,7 +1757,7 @@ function renderWord() {
   el("prevBtn").disabled =
     currentWordIndex === 0;
 
-  window.MinssemStudyUI.render("word", currentWordIndex, words.length);
+  window.MinssemStudyUI.render("word", currentWordIndex, words.length, direction);
 
   el("completeMessage").hidden = true;
   el("nextBtn").hidden = false;
@@ -1774,7 +1776,7 @@ function finishVocabulary() {
   });
 }
 
-el("prevBtn").addEventListener("click", () => {
+el("prevBtn").addEventListener("click", event => {
   if (currentWordIndex <= 0) return;
 
   stopSpeech();
@@ -1782,15 +1784,15 @@ el("prevBtn").addEventListener("click", () => {
   currentWordIndex--;
   vocabFinished = false;
 
-  renderWord();
+  renderWord(event.detail ? -1 : 0);
 });
 
-el("nextBtn").addEventListener("click", () => {
+el("nextBtn").addEventListener("click", event => {
   stopSpeech();
 
   if (currentWordIndex < words.length - 1) {
     currentWordIndex++;
-    renderWord();
+    renderWord(event.detail ? 1 : 0);
   } else {
     finishVocabulary();
   }
@@ -1838,7 +1840,7 @@ function startFlash() {
   renderFlash();
 }
 
-function renderFlash() {
+function renderFlash(direction = 0) {
   if (!words.length) return;
 
   const word = words[flashIndex];
@@ -1846,7 +1848,7 @@ function renderFlash() {
   flashFlipped = false;
 
   el("flashLabel").textContent =
-    `FLASHCARD ${String(
+    `${document.documentElement.lang === "en" ? "FLASHCARD" : "카드"} ${String(
       flashIndex + 1
     ).padStart(2, "0")}`;
 
@@ -1876,18 +1878,18 @@ function renderFlash() {
   el("flashPrevBtn").disabled =
     flashIndex === 0;
 
-  window.MinssemStudyUI.render("flash", flashIndex, words.length);
+  window.MinssemStudyUI.render("flash", flashIndex, words.length, direction);
   window.MinssemStudyUI.showFace(false);
 }
 
-function flipFlash() {
+function flipFlash(event) {
   flashFlipped = !flashFlipped;
 
   el("flashPinyin").hidden = !flashFlipped;
   el("flashEn").hidden = !flashFlipped;
   el("flashKo").hidden = !flashFlipped;
 
-  window.MinssemStudyUI.showFace(flashFlipped);
+  window.MinssemStudyUI.showFace(flashFlipped, Boolean(event.detail));
 
   el("flashHint").textContent =
     flashFlipped
@@ -1898,7 +1900,6 @@ function flipFlash() {
     "aria-pressed",
     String(flashFlipped)
   );
-  window.MinssemMotion.fade(el("flashCard"));
 }
 
 function finishFlash() {
@@ -1919,30 +1920,22 @@ el("flashCard").addEventListener(
   flipFlash
 );
 
-el("flashPrevBtn").addEventListener(
-  "click",
-  () => {
-    if (flashIndex <= 0) return;
+function moveFlash(direction, animate) {
+  const next = flashIndex + direction;
+  if (next < 0 || next >= words.length) return false;
+  stopSpeech();
+  flashIndex = next;
+  renderFlash(animate ? direction : 0);
+  return true;
+}
 
-    stopSpeech();
-    flashIndex--;
-    renderFlash();
-  }
-);
-
-el("flashNextBtn").addEventListener(
-  "click",
-  () => {
-    stopSpeech();
-
-    if (flashIndex < words.length - 1) {
-      flashIndex++;
-      renderFlash();
-    } else {
-      finishFlash();
-    }
-  }
-);
+el("flashPrevBtn").addEventListener("click", event => moveFlash(-1, Boolean(event.detail)));
+el("flashNextBtn").addEventListener("click", event => {
+  if (!moveFlash(1, Boolean(event.detail))) finishFlash();
+});
+document.addEventListener("DOMContentLoaded", () => {
+  window.MinssemStudyUI.enableFlashSwipe(direction => moveFlash(direction, true));
+});
 
 el("flashSoundBtn").addEventListener(
   "click",
@@ -1950,7 +1943,7 @@ el("flashSoundBtn").addEventListener(
     if (!words.length) return;
 
     speakChinese(
-      words[flashIndex].hanzi, window.MinssemStudyUI.flashAudioNote, undefined, { pinyin: words[flashIndex].pinyin }
+      words[flashIndex].hanzi, el("flashSoundNote"), undefined, { pinyin: words[flashIndex].pinyin }
     );
   }
 );
@@ -1980,8 +1973,24 @@ let wrongAnswers = [];
    QUIZ MODE SELECTION
 ====================================== */
 
+function setQuizPresentation(mode) {
+  const english = localStorage.getItem("minssem-language") === "en";
+  const timed = mode === "challenge";
+  const review = mode === "review";
+  const title = review ? (english ? "Review missed words" : "오답 복습")
+    : timed ? (english ? "Speed Quiz" : "스피드 퀴즈")
+    : (english ? "Vocabulary Quiz" : "어휘 퀴즈");
+  el("quizTitle").textContent = title;
+  el("quizSubtitle").textContent = review
+    ? (english ? "Try the words you missed again at your own pace." : "틀린 단어를 시간 제한 없이 다시 풀어 보세요.")
+    : (english ? "Check how well you remember the words." : "단어를 얼마나 잘 기억하고 있는지 확인해 보세요.");
+  el("quizModeLabel").textContent = review || timed ? title : (english ? "Practice" : "연습 모드");
+  el("timerArea").hidden = !timed;
+  el("quizPlay").dataset.timed = String(timed);
+}
+
 function showModeSelection() {
-  el("quizTitle").textContent = localStorage.getItem("minssem-language") === "en" ? "Vocabulary Quiz" : "어휘 퀴즈";
+  setQuizPresentation("select");
   stopTimer();
   stopSpeech();
 
@@ -2149,10 +2158,7 @@ function startQuiz(mode) {
       ? "challenge"
       : "practice";
 
-  const english = localStorage.getItem("minssem-language") === "en";
-  el("quizTitle").textContent = quizMode === "challenge"
-    ? (english ? "Speed Quiz" : "스피드 퀴즈")
-    : (english ? "Vocabulary Quiz" : "어휘 퀴즈");
+  setQuizPresentation(quizMode);
 
   quizQuestions = createQuizQuestions();
   beginTracking(quizMode);
@@ -2165,14 +2171,6 @@ function startQuiz(mode) {
   el("modeSelection").hidden = true;
   el("quizPlay").hidden = false;
   el("quizResult").hidden = true;
-
-  el("quizModeLabel").textContent =
-    quizMode === "challenge"
-      ? "도전 모드"
-      : "연습 모드";
-
-  el("timerArea").hidden =
-    quizMode !== "challenge";
 
   updateBackLinks();
   renderQuizQuestion();
@@ -2311,6 +2309,7 @@ function checkQuizAnswer(selectedWord, selectedButton) {
   const isCorrect =
     selectedWord.hanzi === correctWord.hanzi;
 
+  selectedButton.dataset.chosen = "true";
   recordAttempt(question, selectedWord, isCorrect);
   if (isCorrect) {
     quizCorrectCount++;
@@ -2318,7 +2317,7 @@ function checkQuizAnswer(selectedWord, selectedButton) {
     selectedButton.classList.add("correct");
 
     el("quizFeedback").textContent =
-      (questionLanguage === "en" ? "Correct!" : "정답이에요!");
+      (questionLanguage === "en" ? "Your answer is correct" : "선택한 답이 맞아요");
 
     el("quizFeedback").style.color =
       "#23845e";
@@ -2327,7 +2326,7 @@ function checkQuizAnswer(selectedWord, selectedButton) {
     selectedButton.classList.add("wrong");
 
     el("quizFeedback").textContent =
-      (questionLanguage === "en" ? "Incorrect. Check the correct answer." : "아쉬워요! 정답을 확인해 보세요.");
+      (questionLanguage === "en" ? "Your answer is marked ×. The correct answer is marked ✓." : "선택한 답은 ×, 정답은 ✓로 표시했어요.");
 
     el("quizFeedback").style.color =
       "#d15c4e";
@@ -2345,6 +2344,7 @@ function checkQuizAnswer(selectedWord, selectedButton) {
   highlightCorrectAnswer(correctWord);
   disableQuizOptions();
   window.MinssemAssessmentUI.markOptions(el("quizOptions"));
+  labelQuizFeedbackOptions();
 
   scheduleNextQuestion();
 }
@@ -2361,6 +2361,16 @@ function highlightCorrectAnswer(correctWord) {
     if (button.dataset.hanzi === correctWord.hanzi) {
       button.classList.add("correct");
     }
+  });
+}
+
+function labelQuizFeedbackOptions() {
+  const english = questionLanguage === "en";
+  el("quizOptions").querySelectorAll(".quiz-option.correct, .quiz-option.wrong").forEach(button => {
+    const labels = [];
+    if (button.dataset.chosen) labels.push(english ? "Your answer" : "선택한 답");
+    if (button.classList.contains("correct")) labels.push(english ? "Correct answer" : "정답");
+    button.setAttribute("aria-label", [button.innerText.trim(), ...labels].join(" · "));
   });
 }
 
@@ -2489,6 +2499,7 @@ function handleTimeOut() {
   highlightCorrectAnswer(correctWord);
   disableQuizOptions();
   window.MinssemAssessmentUI.markOptions(el("quizOptions"));
+  labelQuizFeedbackOptions();
 
   scheduleNextQuestion();
 }
@@ -2729,10 +2740,7 @@ function retryWrongWords() {
   el("quizResult").hidden = true;
   el("quizPlay").hidden = false;
 
-  el("quizModeLabel").textContent =
-    "오답 복습 모드";
-
-  el("timerArea").hidden = true;
+  setQuizPresentation("review");
 
   updateBackLinks();
   renderQuizQuestion();

@@ -32,3 +32,14 @@
     inset-inline-start: calc(16px + var(--vl-card-space));
   }
 }
+
+.vl-return-preview {
+  position: fixed;
+  pointer-events: none;
+}
+.phase2-map .vl-unlock-cover {
+  fill: none;
+  stroke: var(--vl-surface);
+  stroke-width: 4px;
+  stroke-linecap: butt;
+}

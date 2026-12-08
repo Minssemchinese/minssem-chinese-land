@@ -7,10 +7,14 @@
   const duration = name => Number.parseFloat(css(name));
   const canAnimate = () => !reduced.matches && !document.hidden;
   const lessonKey = 'minssem-motion-lesson';
+  const mapKey = 'minssem-motion-map';
   const unlockKey = 'minssem-motion-unlock';
   const lifetime = 45 * 60 * 1000;
   const isLessonPage = location.pathname.endsWith('/lesson.html');
   let outgoing;
+  let returning;
+  let restored = false;
+  let nativeReturn = false;
   let nativeStarted = false;
   let incoming = isLessonPage ? readMarker(lessonKey) : null;
   if (incoming && (Date.now() - incoming.created > 12_000 || performance.getEntriesByType('navigation')[0]?.type === 'reload')) incoming = null;
@@ -48,6 +52,7 @@
     active.set(target, animation);
     const cleanup = () => { if (active.get(target) === animation) active.delete(target); };
     animation.finished.then(cleanup, cleanup);
+    return animation;
   }
 
   function fade(target, token = 'word-flash') {
@@ -89,6 +94,64 @@
       Number(target.searchParams.get('lesson')) === marker.lesson;
   }
 
+  function destinationMatches(url, marker) {
+    return Boolean(url && marker && new URL(url, location.href).href === marker.map);
+  }
+
+  function returnJourney(source, historyTraversal = false) {
+    if (!returning) {
+      const marker = readMarker(mapKey);
+      if (destinationMatches(location.href, marker) && (historyTraversal || lessonMatches(source, marker))) {
+        returning = marker;
+      }
+    }
+    return returning;
+  }
+
+  function navigationSource() {
+    return window.navigation?.activation?.from?.url || document.referrer;
+  }
+
+  function returnArea(progress) {
+    const historyTraversal = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+    const marker = returnJourney(navigationSource(), historyTraversal);
+    if (!restored && marker?.course === progress.course && marker.owner === progress.userId) {
+      return marker.start;
+    }
+  }
+
+  function restoreMap(nodes, start, progress) {
+    if (returnArea(progress) !== start) return false;
+    const target = nodes.find(node => Number(node.dataset.lesson) === returning.lesson);
+    const button = target?.querySelector('.node-circle:not(:disabled)');
+    restored = true;
+    removeMarker(mapKey);
+    if (!button) return false;
+    // Anchor to the same node if fonts, orientation or viewport changed.
+    window.scrollTo({top: window.scrollY + button.getBoundingClientRect().top - returning.top, behavior: 'instant'});
+    button.focus({preventScroll: true});
+    requestAnimationFrame(() => {
+      if (!nativeReturn && button.isConnected) fade(button, 'fallback');
+    });
+    return true;
+  }
+
+  document.addEventListener('click', event => {
+    if (!isLessonPage || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    const marker = readMarker(mapKey);
+    const map = window.MinssemCourse?.map;
+    if (!link || !map || !lessonMatches(location.href, marker) ||
+        new URL(link.href).href !== new URL(map, location.href).href) return;
+    const previousMap = new URL(marker.map, location.href);
+    const expectedMap = new URL(map, location.href);
+    if (previousMap.origin === expectedMap.origin && previousMap.pathname === expectedMap.pathname &&
+        previousMap.searchParams.get('section') === expectedMap.searchParams.get('section')) {
+      link.href = previousMap.href;
+    }
+  });
+
   function readyArt() {
     const art = document.getElementById('phase2LessonArt');
     if (document.documentElement.matches('.course-access-pending,.course-access-denied') ||
@@ -111,7 +174,16 @@
   window.addEventListener('pageswap', event => {
     const transition = event.viewTransition;
     if (!transition) return;
-    if (!canAnimate() || !lessonMatches(event.activation?.entry?.url, outgoing) || !outgoing?.button.isConnected) {
+    const destination = event.activation?.entry?.url;
+    const marker = isLessonPage && readMarker(mapKey);
+    if (canAnimate() && lessonMatches(location.href, marker) && destinationMatches(destination, marker)) {
+      const art = readyArt();
+      if (art && art.getBoundingClientRect().bottom > 0 && art.getBoundingClientRect().top < innerHeight) {
+        markShared(art, transition);
+      } else transition.skipTransition();
+      return;
+    }
+    if (!canAnimate() || !lessonMatches(destination, outgoing) || !outgoing?.button.isConnected) {
       transition.skipTransition();
       return;
     }
@@ -121,7 +193,28 @@
   window.addEventListener('pagereveal', event => {
     const transition = event.viewTransition;
     if (!transition) return;
-    const source = window.navigation?.activation?.from?.url || document.referrer || location.href;
+    const source = navigationSource() || location.href;
+    if (!isLessonPage) {
+      const marker = returnJourney(source);
+      if (!canAnimate() || !marker || marker.width !== innerWidth || marker.height !== innerHeight ||
+          marker.top < 0 || marker.top + marker.size > innerHeight) {
+        transition.skipTransition();
+        return;
+      }
+      // The real path is still gated by its usual progress check. Only public art
+      // participates in the snapshot while the map is loading.
+      const preview = document.createElement('div');
+      preview.className = 'node-circle vl-return-preview';
+      preview.setAttribute('aria-hidden', 'true');
+      preview.style.inset = marker.top + 'px auto auto ' + marker.left + 'px';
+      window.MinssemPhase2.setLessonArt(preview, marker.course, marker.lesson);
+      document.body.append(preview);
+      nativeReturn = true;
+      markShared(preview, transition);
+      transition.finished.then(() => preview.remove(), () => preview.remove());
+      transition.ready.catch(() => { nativeReturn = false; preview.remove(); });
+      return;
+    }
     const fromMap = /\/hsk(?:[123]|79)\.html$/.test(new URL(source).pathname);
     if (!canAnimate() || !fromMap || !lessonMatches(location.href, incoming) ||
         incoming.course !== window.MinssemCourse?.id ||
@@ -152,6 +245,7 @@
 
   window.addEventListener('pageshow', event => {
     if (!event.persisted) return;
+    if (!isLessonPage) returnJourney(navigationSource(), true);
     outgoing = null;
     incoming = null;
     const preview = document.getElementById('vlLessonPreview');
@@ -185,10 +279,17 @@
     requestAnimationFrame(() => requestAnimationFrame(tryFade));
   }
 
-  function bindMapNode(button, course, lesson, progress, playable) {
+  function bindMapNode(button, course, lesson, start, progress, playable) {
     if (button.dataset.motionBound) return;
     button.dataset.motionBound = 'true';
-    button.addEventListener('click', () => {
+    button.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      returning = null;
+      restored = false;
+      nativeReturn = false;
+      const rect = button.getBoundingClientRect();
+      writeMarker(mapKey, {map: location.href, course, lesson, start, owner: progress.userId,
+        width: innerWidth, height: innerHeight, top: rect.top, left: rect.left, size: rect.height});
       outgoing = {course, lesson, button};
       writeMarker(lessonKey, {course, lesson});
       const next = lesson + 1;
@@ -198,7 +299,7 @@
     }, {capture: true});
   }
 
-  function showUnlock(nodes, course, progress, playable) {
+  function showUnlock(nodes, svg, course, progress, playable) {
     const marker = readMarker(unlockKey);
     if (!marker || marker.course !== course || marker.owner !== progress.userId) return;
     const target = nodes.find(node => Number(node.dataset.lesson) === marker.lesson);
@@ -210,9 +311,27 @@
     check.className = 'vl-unlock-check';
     check.innerHTML = window.MinssemPhase2Art.icons.check;
     status.prepend(check);
-    stroke(check, 'unlock');
+    const segment = svg.querySelectorAll('[data-vl-route]')[nodes.indexOf(target) - 1];
+    if (!segment || !canAnimate()) return;
+    // The confirmed path is already solid. Cover it briefly with a matching
+    // surface stroke, then uncover only this segment from the completed node.
+    const cover = segment.cloneNode(false);
+    cover.removeAttribute('data-vl-route');
+    cover.setAttribute('class', 'vl-unlock-cover');
+    cover.setAttribute('pathLength', '1');
+    segment.after(cover);
+    const drawing = animate(cover, [
+      {strokeDasharray: '1 1', strokeDashoffset: '0'},
+      {strokeDasharray: '1 1', strokeDashoffset: '-1'}
+    ], 'unlock', 'standard');
+    if (drawing) drawing.finished.then(() => cover.remove(), () => cover.remove());
+    else cover.remove();
   }
 
-  window.MinssemMotion = {fade, stroke, pronounce, lessonReady, bindMapNode, showUnlock,
+  function step(target, direction) {
+    animate(target, [{transform: 'translateX(' + (direction * 8) + 'px)'}, {transform: 'none'}], 'word-flash');
+  }
+
+  window.MinssemMotion = {fade, stroke, pronounce, lessonReady, bindMapNode, showUnlock, returnArea, restoreMap, step, cancel,
     scrollBehavior: () => reduced.matches ? 'instant' : 'smooth'};
 })();
