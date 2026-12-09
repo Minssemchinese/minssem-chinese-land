@@ -89,12 +89,12 @@ function labels() {
   $('language').value = lang;
   for (const [id, ko, en] of [
     ['title','문제은행','Question bank'], ['back','← 학생 관리','← Student management'],
-    ['intro','급수별 시험 현황과 전체 문항을 검토합니다.','Review assessment coverage and browse all questions.'],
+    ['intro','문항을 검토하거나, 파일을 내보내고 문항 ID로 업데이트할 수 있습니다.','Review questions, or export a file and update the questions by ID.'],
     ['publishBank','게시 및 버전 관리','Publishing and versions'],
-    ['newBankQuestion','신규 문항 등록','Add a question'], ['qualityRules','출제 규칙 관리','Selection rules'],
+    ['qualityRules','출제 규칙 관리','Selection rules'],
     ['qualitySimulation','시험지 시뮬레이션','Test simulation'], ['bankQuality','문항 검수','Question review'], ['reviewList','선택 문항 검수','Review selected questions'],
     ['bankExchange','일괄 등록·내보내기','Import and export'], ['exportList','목록 내보내기','Export this list'],
-    ['draftWorkspace','문항 편집·휴지통','Drafts and trash'], ['dashboardTab','대시보드','Dashboard'], ['questionsTab','전체 문제 관리','All questions'],
+    ['draftWorkspace','작업 초안·휴지통','Drafts and trash'], ['dashboardTab','대시보드','Dashboard'], ['questionsTab','전체 문제 관리','All questions'],
     ['dashboardTitle','문제은행 현황','Bank overview'], ['bankTitle','전체 문제 관리','All questions'],
     ['searchLabel','문항 검색','Find a question'], ['courseLabel','급수','HSK level'], ['lessonLabel','과','Lesson'],
     ['typeLabel','문제 유형','Question type'], ['slotLabel','슬롯','Slot'], ['publicationLabel','은행 공개 상태','Bank visibility'],
@@ -494,9 +494,9 @@ function renderDetail(row) {
   const revision = row.bank.revision || row.bank.version;
   if (revision) field(meta,tr('은행 버전','Bank revision'),String(revision));
   const body = $('detailBody');
-  const edit = el('a','qb-edit-link',tr('작업 초안 편집','Edit working draft'));
-  edit.href = 'admin-question-editor.html?' + new URLSearchParams({course:row.item.course,lesson:row.item.lesson,id:row.q.id});
-  body.replaceChildren(edit,meta,window.MinssemAdminQuestionPreview.render(row.q,lang),el('h4','',tr('출제 규칙·충돌 관계','Selection rules and related conflicts')));
+  const draft = el('a','qb-edit-link',tr('문항 상태·이력','Question status and history'));
+  draft.href = 'admin-question-editor.html?' + new URLSearchParams({course:row.item.course,lesson:row.item.lesson,id:row.q.id});
+  body.replaceChildren(draft,meta,window.MinssemAdminQuestionPreview.render(row.q,lang),el('h4','',tr('출제 규칙·충돌 관계','Selection rules and related conflicts')));
   const list = el('ul','qb-rule-list');
   for (const rule of row.rules) {
     const line = el('li');

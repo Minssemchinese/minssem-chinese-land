@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>문항 편집 | 민쌤중국어</title>
+  <title>작업 초안·휴지통 | 민쌤중국어</title>
   <link rel="stylesheet" href="ui.css?v=new-students-1-phase1">
   <link rel="stylesheet" href="language.css?v=ux-1">
   <link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase1">
   <link rel="stylesheet" href="admin-assessments.css?v=question-bank-v2">
-  <link rel="stylesheet" href="admin-question-editor.css?v=phase2">
+  <link rel="stylesheet" href="admin-question-editor.css?v=file-workflow">
 </head>
 <body class="records-page records-management assessment-management">
 <header class="library-header">
@@ -16,14 +16,13 @@
   <select id="language" aria-label="Language / 언어"><option value="ko">한국어</option><option value="en">English</option></select>
 </header>
 <main class="assessment-library">
-  <h1 id="title">문항 편집</h1>
-  <p class="library-intro" id="intro">작업 초안에서만 수정합니다. 운영 문항과 학생 시험은 그대로 유지됩니다.</p>
+  <h1 id="title">작업 초안·휴지통</h1>
+  <p class="library-intro" id="intro">문항 내용을 바꾸려면 파일을 내보내고, 문항 ID를 유지한 채 ‘기존 문항 업데이트’로 등록하세요.</p>
   <p id="workStatus" role="status"></p>
   <button id="retryWork" class="qb-button" type="button" hidden>다시 불러오기</button>
   <div id="workbench" hidden>
     <nav class="qd-toolbar" aria-label="Question draft controls">
       <label><span id="bankLabel">급수·과</span><select id="bankSelect"></select></label>
-      <button id="newQuestion" class="qb-button qd-primary" type="button">신규 문항</button>
       <button id="showTrash" class="qb-button" type="button" aria-pressed="false">휴지통</button>
       <a id="draftExchange" class="qb-button" href="admin-question-exchange.html">일괄 등록·내보내기</a>
       <a id="draftQuality" class="qb-button" href="admin-question-quality.html">출제 품질 검사</a>
@@ -43,20 +42,11 @@
       <section class="qd-editor" aria-labelledby="editorTitle">
         <h2 id="editorTitle" tabindex="-1">문항 선택</h2>
         <p id="itemMeta" class="qd-muted"></p>
-        <form id="questionForm" hidden>
-          <div id="fields" class="qd-fields"></div>
-          <div class="qd-toolbar qd-save">
-            <button id="saveQuestion" class="qb-button qd-primary" type="submit">임시 저장</button>
-            <button id="reloadQuestion" class="qb-button" type="button" hidden>서버 최신본 불러오기</button>
-            <p id="saveStatus" role="status"></p>
-          </div>
-        </form>
         <div id="itemActions" hidden>
           <label class="qd-field"><span id="reasonLabel">작업 사유</span><input id="reason" maxlength="2000" autocomplete="off"></label>
           <div class="qd-toolbar">
             <button class="qb-button" id="reviewQuestion" type="button">검수 상태 변경</button>
             <button class="qb-button" id="toggleActive" type="button">출제 활성화</button>
-            <button class="qb-button" id="cloneQuestion" type="button">문항 복제</button>
             <button class="qb-button" id="deleteQuestion" type="button">휴지통으로</button>
             <button class="qb-button" id="restoreQuestion" type="button">복원</button>
             <button class="qb-button" id="purgeQuestion" type="button">영구 삭제</button>
@@ -91,6 +81,6 @@
 <script src="lesson-test-engine.js?v=google-voices-1"></script>
 <script src="lesson-test-audio.js?v=google-voices-1"></script>
 <script src="admin-question-preview.js?v=phase2"></script>
-<script src="admin-question-editor.js?v=phase5"></script>
+<script src="admin-question-editor.js?v=file-workflow"></script>
 </body>
 </html>

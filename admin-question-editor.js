@@ -5,13 +5,12 @@
 const $ = id => document.getElementById(id);
 const client = window.MinssemBackend.client;
 const preview = window.MinssemAdminQuestionPreview;
-const engine = window.MinssemLessonTest;
 const query = new URLSearchParams(location.search);
 let lang = localStorage.getItem('minssem-language') === 'en' ? 'en' : 'ko';
-let catalog = [], bank = null, data = null, cursor = null, question = null, note = '';
+let catalog = [], bank = null, data = null, cursor = null, question = null;
 let trash = false, draftsOnly = false, selected = new Set(), shown = [];
-let busy = false, dirty = false, edited = 0, hold = 0, generation = 0, conflict = false, checkpoint = false;
-let dialogAction = null, authorized = null, recheckPending = false, saveMessage = '', removeRecording = false, audioSource = '';
+let busy = false, generation = 0;
+let dialogAction = null, authorized = null, recheckPending = false;
 
 const tr = (ko,en) => lang === 'en' ? en : ko;
 const el = (tag,text) => {
@@ -40,19 +39,13 @@ const actionLabels = () => ({
 const readableError = error => {
   const code=error?.message || '';
   const mapping = [
-    [/REVISION_CONFLICT|BASE_CHANGED/,tr('다른 관리자가 수정했거나 운영본이 변경됐습니다. 입력을 확인한 후 최신본을 불러오세요.','Another administrator changed the draft or the published bank changed. Check your input before loading the latest version.')],
-    [/INVALID_SLOT/,tr('이 과에 해당 문제 유형과 맞는 슬롯을 선택하세요.','Select a slot assigned to this question type.')],
-    [/INVALID_TYPE/,tr('지원하는 문제 유형을 선택하세요.','Choose a supported question type.')],
-    [/INVALID_ANSWER/,tr('보기 범위에 있는 정답을 선택하세요.','Choose a valid correct option.')],
-    [/INVALID_OPTIONS|FIXED_OPTION_ORDER/,tr('중복·빈 보기 없이 유형에 맞는 보기와 한영 개수를 확인하세요.','Check the number, order and uniqueness of options in both languages.')],
-    [/MISSING_EXPLANATION/,tr('한국어·영어 해설을 입력하세요.','Enter Korean and English explanations.')],
+    [/CONNECTION_UNAVAILABLE/,tr('저장 서버에 연결할 수 없습니다. 연결을 확인한 뒤 다시 불러오세요.','The draft server is unavailable. Check the connection and reload.')],
+    [/REVISION_CONFLICT|BASE_CHANGED/,tr('다른 관리자가 수정했거나 운영본이 변경됐습니다. 최신 초안을 불러온 뒤 다시 시도하세요.','Another administrator changed the draft or the published bank changed. Reload the latest draft and try again.')],
     [/DRAFT_RULE_REFERENCE/,tr('작업 초안의 출제 규칙에서 이 문항을 참조합니다. 규칙을 먼저 정리하세요.','A working-draft rule references this question. Update the rule first.')],
     [/INVALID_RULE_REFERENCE/,tr('기존 출제 규칙의 문항 참조를 확인하세요.','Check the existing selection rule references.')],
-    [/INVALID_AUDIO/,tr('대본과 등록 음원이 맞는지 확인하세요. 변경된 대본은 등록 음원을 분리해야 합니다.','Check that the transcript matches the recording. Detach the recording if the transcript changed.')],
-    [/MISSING_PROMPT|INVALID_DIALOGUE|INVALID_READING|INVALID_WORD_POSITION/,tr('문제 유형에 필요한 발문·지문·대화·삽입 단어를 확인하세요.','Check the prompt, passage, dialogue or insertion word required by this type.')],
     [/REASON_REQUIRED/,tr('작업 사유를 입력하세요.','Enter a reason for this action.')],
     [/PURGE_REFUSED/,tr('보존 참조가 있는 문항은 영구 삭제할 수 없습니다.','A referenced question cannot be permanently deleted.')],
-    [/QUESTION_IN_TRASH|QUESTION_NOT_FOUND|INVALID_SOURCE/,tr('현재 상태에서 사용할 수 없는 문항입니다.','This question is unavailable in its current state.')],
+    [/QUESTION_IN_TRASH|QUESTION_NOT_FOUND/,tr('현재 상태에서 사용할 수 없는 문항입니다.','This question is unavailable in its current state.')],
   ];
   return mapping.find(([pattern])=>pattern.test(code))?.[1] || tr('작업을 완료하지 못했습니다. 연결을 확인하고 다시 시도하세요.','Unable to finish. Check your connection and try again.');
 };
@@ -63,13 +56,12 @@ const stamp = date => date ? new Intl.DateTimeFormat(lang,{dateStyle:'medium',ti
 
 function clearAccess(message) {
   generation++;
-  clearTimeout(hold);
   preview.stop();
-  authorized=null;catalog=[];bank=null;data=null;cursor=null;question=null;note='';dirty=false;checkpoint=false;busy=false;
+  authorized=null;catalog=[];bank=null;data=null;cursor=null;question=null;busy=false;
   selected.clear();
   if ($('actionDialog').open) $('actionDialog').close();
   dialogAction=null;
-  for (const id of ['bankSelect','itemList','fields','questionPreview','historyList','differences','itemMeta','bankStatus','impact','purgeHint','actionFields']) {
+  for (const id of ['bankSelect','itemList','questionPreview','historyList','differences','itemMeta','bankStatus','impact','purgeHint','actionFields']) {
     $(id).replaceChildren();
   }
   $('reason').value='';
@@ -86,27 +78,18 @@ function rpc(method,payload={},target=bank,revision=data?.revision) {
     p_action:method,p_course:target.course,p_lesson:target.lesson,p_revision:revision ?? null,p_payload:payload,
   });
 }
-function guard() {
-  if (busy) return false;
-  if (!dirty || window.confirm(tr('저장하지 않은 문항 변경을 취소할까요?','Discard unsaved question changes?'))) {
-    clearTimeout(hold);
-    return true;
-  }
-  return false;
-}
 function labels() {
   document.documentElement.lang=lang;
   $('language').value=lang;
   for (const [id,ko,en] of [
-    ['back','← 문제은행','← Question bank'],['title','문항 편집','Question editor'],
-    ['intro','작업 초안에서만 수정합니다. 운영 문항과 학생 시험은 그대로 유지됩니다.','Changes go to a working draft. Published questions and student exams stay intact.'],
-    ['bankLabel','급수·과','Level and lesson'],['newQuestion','신규 문항','New question'],['showTrash','휴지통','Trash'],
+    ['back','← 문제은행','← Question bank'],['title','작업 초안·휴지통','Working drafts and trash'],
+    ['intro','문항 내용을 바꾸려면 파일을 내보내고, 문항 ID를 유지한 채 ‘기존 문항 업데이트’로 등록하세요.','To change question content, export the file, keep the question ID, and choose Update by ID when importing.'],
+    ['bankLabel','급수·과','Level and lesson'],['showTrash','휴지통','Trash'],
     ['draftQuality','출제 품질 검사','Check assessment quality'],
     ['draftExchange','일괄 등록·내보내기','Import and export'],['showDrafts','작업 초안만','Drafts only'],['findLabel','문항 ID 검색','Find question ID'],['allLabel','목록 선택','Select visible items'],
-    ['saveQuestion','임시 저장','Save draft'],['reloadQuestion','서버 최신본 불러오기','Load latest version'],
     ['reasonLabel','작업 사유','Reason'],['previewTitle','문항 미리보기','Question preview'],['comparisonLabel','운영본과 초안 비교','Published vs. draft'],
     ['historyLabel','문항 변경 이력','Question history'],['confirmAction','확인','Confirm'],['cancelAction','취소','Cancel'],
-    ['retryWork','다시 불러오기','Reload'],['cloneQuestion','문항 복제','Duplicate'],['deleteQuestion','휴지통으로','Move to trash'],
+    ['retryWork','다시 불러오기','Reload'],['deleteQuestion','휴지통으로','Move to trash'],
     ['restoreQuestion','복원','Restore'],['purgeQuestion','영구 삭제','Delete permanently'],['reviewQuestion','검수 상태 변경','Change review status'],
   ]) $(id).textContent=tr(ko,en);
 }
@@ -147,7 +130,7 @@ function renderList() {
       renderSelection();
     };
     label.append(check);
-    const open=action(item.id,()=>{if(guard()) openItem(item.id,true);});
+    const open=action(item.id,()=>{if(!busy) openItem(item.id,true);});
     if (cursor===item.id) open.setAttribute('aria-current','true');
     const hint=el('small',stateLabels()[item.status]+' · '+tr('슬롯 ','Slot ')+item.question.slot+
       (item.deleted_at ? ' · '+stamp(item.deleted_at) : ''));
@@ -165,107 +148,9 @@ function renderSelection() {
   $('bulkAction').disabled=!displayed;
   $('bulkAction').textContent=trash ? tr(displayed+'개 복원','Restore '+displayed) : tr(displayed+'개 삭제','Delete '+displayed);
 }
-function slotTypes(type) {
-  return [...new Set(data.bank.questions.filter(q=>q.type===type).map(q=>q.slot))].sort((a,b)=>a-b);
-}
-function createField(name,label,value,{wide=false,select=null,single=false}={}) {
-  const line=el('label'), control=el(select ? 'select' : single ? 'input' : 'textarea');
-  line.className='qd-field'+(wide?' qd-wide':'');
-  control.name=name;
-  if (select) selectEntries(control,select,value);
-  else {
-    control.value=value ?? '';
-    control.maxLength= name==='note' ? 4000 : 8000;
-    control.autocomplete='off';
-  }
-  line.append(el('span',label),control);
-  $('fields').append(line);
-}
-const lines = value => value.split('\n').map(text=>text.trim()).filter(Boolean);
-const commonFields = [
-  ['prompt','중국어 발문','Chinese prompt'],['promptKo','한국어 발문','Korean prompt'],['promptEn','영어 발문','English prompt'],
-  ['contextKo','한국어 문맥','Korean context'],['contextEn','영어 문맥','English context'],['pinyin','병음','Pinyin'],
-  ['explanationKo','한국어 해설','Korean explanation'],['explanationEn','영어 해설','English explanation'],
-  ['skillTag','평가 요소','Skill tag'],['lessonTarget','평가 대상 어휘','Lesson target'],
-];
-function renderFields() {
-  const q=question;
-  $('fields').replaceChildren();
-  const types=[...new Set(data.bank.questions.map(x=>x.type))].map(type=>[type,engine.types[type]?.[lang] || type]);
-  createField('type',tr('문제 유형','Question type'),q.type,{select:types});
-  createField('slot',tr('슬롯','Slot'),q.slot,{select:slotTypes(q.type).map(slot=>[slot,slot])});
-  for(const [key,ko,en] of commonFields) createField(key,tr(ko,en),q[key],{wide:key==='prompt',single:['pinyin','skillTag','lessonTarget'].includes(key)});
-  if(q.type==='reading_comprehension')createField('passage',tr('독해 지문','Reading passage'),q.passage,{wide:true});
-  if(q.type.startsWith('dialogue_'))createField('dialogue',tr('대화문 · 한 줄씩','Dialogue · one line per turn'),q.dialogue?.join('\n'),{wide:true});
-  if(q.type==='word_position')createField('targetWord',tr('넣을 단어','Word to insert'),q.targetWord,{single:true,wide:true});
-  if(q.type!=='listening_judgment') {
-    if (q.type!=='reading_comprehension')createField('options',tr('공통 보기 · 한 줄씩','Shared options · one per line'),q.options?.join('\n'),{wide:true});
-    createField('optionsKo',tr('한국어 보기 · 한 줄씩','Korean options · one per line'),q.optionsKo?.join('\n'));
-    createField('optionsEn',tr('영어 보기 · 한 줄씩','English options · one per line'),q.optionsEn?.join('\n'));
-  }
-  createField('answerIndex',tr('정답 위치 · 1부터','Correct option · starts at 1'),Number.isInteger(q.answerIndex)?q.answerIndex+1:'',{single:true});
-  if(engine.types[q.type]?.audio) {
-    createField('audioText',tr('단일 듣기 대본','Single-speaker transcript'),q.audioText,{wide:true});
-    createField('audioDialogue',tr('듣기 대화 · A: … / B: … 각 줄','Listening dialogue · A: … / B: … per line'),
-      q.audioDialogue?.map(line=>line.speaker+': '+line.text).join('\n'),{wide:true});
-    const recorded=data.bank.questions.filter(item=>item.audioAssets?.length && engine.types[item.type]?.audio);
-    if(recorded.length)createField('audioSource',tr('이 과의 등록 음원 참조','Use a recording from this bank'),audioSource,{select:[
-      ['',tr('현재 참조 또는 브라우저 음성','Current reference or browser voice')],...recorded.map(item=>[item.id,item.id]),
-    ],wide:true});
-    if(q.audioAssets?.length){
-      createField('detachAudio',tr('등록 음원','Recorded audio'),removeRecording?'remove':'keep',{select:[
-        ['keep',tr('기존 참조 유지','Keep trusted recording')],['remove',tr('녹음 참조 분리','Detach recording')],
-      ],wide:true});
-    }
-  }
-  createField('note',tr('내부 검수 메모','Internal review note'),note,{wide:true});
-}
-function readForm() {
-  const values=new FormData($('questionForm'));
-  const patch={};
-  for(const [key] of commonFields)patch[key]=String(values.get(key)||'').trim() || null;
-  patch.type=String(values.get('type'));
-  patch.slot=Number(values.get('slot'));
-  patch.answerIndex=values.get('answerIndex') ? Number(values.get('answerIndex'))-1 : null;
-  for(const key of ['passage','targetWord','audioText'])patch[key]=String(values.get(key)||'').trim() || null;
-  const dialogue=lines(String(values.get('dialogue')||''));
-  patch.dialogue=dialogue.length?dialogue:null;
-  const audioDialogue=lines(String(values.get('audioDialogue')||''));
-  patch.audioDialogue=audioDialogue.length?audioDialogue.map(line=>{
-    const match=line.match(/^([AB])[:：]\s*(.+)$/);
-    return match?{speaker:match[1],text:match[2]}:{speaker:'?',text:line};
-  }):null;
-  for(const key of ['options','optionsKo','optionsEn']){
-    const options=lines(String(values.get(key)||''));
-    patch[key]=options.length?options:null;
-  }
-  if(patch.type==='listening_judgment')patch.options=['正确','错误'];
-  if(patch.options)patch.optionsKo=patch.optionsEn=null;
-  audioSource=String(values.get('audioSource') || '');
-  const detach=values.get('detachAudio')==='remove' || (!!question?.audioAssets?.length && !engine.types[patch.type]?.audio);
-  note=String(values.get('note') || '').trim();
-  removeRecording=detach;
-  return patch;
-}
-function withPatch(patch) {
-  const merged={...(question || {}),...patch};
-  for(const key of Object.keys(merged))if(merged[key]===null)delete merged[key];
-  if(removeRecording){
-    delete merged.audioAssets;
-    delete merged.audioSpeakerStyle;
-    delete merged.audioSourceId;
-  }
-  const recorded=audioSource && original(audioSource);
-  if(recorded?.audioAssets){
-    merged.audioAssets=recorded.audioAssets;
-    merged.audioSpeakerStyle=recorded.audioSpeakerStyle;
-    merged.audioSourceId=recorded.id;
-  }
-  return merged;
-}
 function renderPreview(current) {
   preview.stop();
-  $('questionPreview').replaceChildren(preview.render({...current,id:cursor || 'draft-preview'},lang));
+  $('questionPreview').replaceChildren(preview.render(current,lang));
 }
 function drawDiff(current) {
   const base=original(cursor);
@@ -300,29 +185,23 @@ function drawImpact(item,current) {
     'Impact · slot '+current.slot+' has '+matching+' other active candidates · '+candidates.length+' active candidates for type quota '+quota+' · '+references+' rule references. Published rules and exams are unchanged.'
   );
 }
-function setSaveMessage(value) {
-  saveMessage=value;
-  $('saveStatus').textContent=value;
-  $('reloadQuestion').hidden=!conflict;
-}
 function renderEditor() {
   if(bank)$('draftQuality').href='admin-question-quality.html?bank='+encodeURIComponent(keyOf(bank))+(cursor?'&id='+encodeURIComponent(cursor):'&changed=1');
   const item=editorItem(cursor), has=question!==null;
   const inTrash=Boolean(item?.deleted_at);
-  $('editorTitle').textContent=cursor || (has?tr('신규 문항','New question'):tr('문항 선택','Select a question'));
+  $('editorTitle').textContent=cursor || tr('문항 선택','Select a question');
   $('itemMeta').textContent=!has?'':[
-    stateLabels()[item?.status || (cursor?'published':'draft')],
+    stateLabels()[item?.status || 'published'],
     !cursor || item ? (item?.active?tr('초안 활성','Draft active'):tr('초안 비활성','Draft inactive')) : '',
     item?.updated_at && tr('마지막 저장 ','Last saved ')+stamp(item.updated_at),
     item?.reviewed_by && tr('검수자 ','Reviewer ')+item.reviewed_by,
     item?.deleted_at && tr('삭제 ','Deleted ')+stamp(item.deleted_at)+' · '+item.deleted_by+' · '+item.delete_reason,
   ].filter(Boolean).join(' · ');
-  $('questionForm').hidden=!has || inTrash || trash;
   $('previewSection').hidden=!has;
   $('itemActions').hidden=!cursor;
   $('comparison').hidden=!cursor;
   $('historyPanel').hidden=!cursor;
-  for(const id of ['reviewQuestion','toggleActive','cloneQuestion','deleteQuestion'])$(id).hidden=!cursor||inTrash;
+  for(const id of ['reviewQuestion','toggleActive','deleteQuestion'])$(id).hidden=!cursor||inTrash;
   $('toggleActive').textContent=item?.active || (!item&&cursor) ? tr('출제 비활성화','Deactivate in draft') : tr('출제 활성화','Activate in draft');
   $('restoreQuestion').hidden=$('purgeQuestion').hidden=!inTrash;
   $('purgeQuestion').disabled=Boolean(item?.purgeReason);
@@ -334,40 +213,26 @@ function renderEditor() {
   };
   $('purgeHint').textContent=inTrash?(limitations[item.purgeReason]||tr('보존 참조 없음 · 사유 확인 후 영구 삭제 가능','No protected references. Permanent deletion requires a reason.')):'';
   if(has){
-    if (!inTrash) renderFields();
     renderPreview(question);drawDiff(question);drawImpact(item,question);
   } else {
-    $('fields').replaceChildren();$('questionPreview').replaceChildren();$('differences').replaceChildren();
+    $('questionPreview').replaceChildren();$('differences').replaceChildren();
   }
-  setSaveMessage(saveMessage);
 }
 function openItem(id, focus=false) {
-  preview.stop();clearTimeout(hold);
+  preview.stop();
   const item=editorItem(id), base=original(id);
-  cursor=id || null;question=item?.question || base || null;note=item?.note || '';
+  cursor=id || null;question=item?.question || base || null;
   if(!question)cursor=null;
-  conflict=false;dirty=false;checkpoint=false;removeRecording=false;audioSource='';saveMessage='';
   $('reason').value='';$('historyPanel').open=false;$('historyList').replaceChildren();
   renderList();renderEditor();
   if(focus)$('editorTitle').focus();
 }
-function newDraft() {
-  if(!guard())return;
-  trash=false;openItem(null);
-  const first=data.bank.questions[0];
-  if(!first)return;
-  question={type:first.type,slot:first.slot};
-  if(first.type==='listening_judgment')question.options=['正确','错误'];
-  renderEditor();$('editorTitle').focus();
-}
-
-async function loadBank(target,id,preserve=false) {
+async function loadBank(target,id) {
   const ticket=++generation;
   bank=target;
-  if(!preserve){
-    preview.stop();$('questionForm').hidden=true;$('previewSection').hidden=true;
-    $('itemList').replaceChildren();$('fields').replaceChildren();$('questionPreview').replaceChildren();
-  }
+  preview.stop();
+  $('workbench').hidden=true;
+  $('questionPreview').replaceChildren();
   $('workStatus').textContent=tr('작업 초안을 불러오는 중…','Loading working draft…');
   try {
     const current=await rpc('read',{},target,null);
@@ -378,10 +243,8 @@ async function loadBank(target,id,preserve=false) {
     $('retryWork').hidden=true;
     $('workbench').hidden=false;
     renderBanks();
-    if(!preserve){
-      selected.clear();
-      openItem(id);
-    }else renderList();
+    selected.clear();
+    openItem(id);
     return true;
   } catch(error){
     if(ticket!==generation)return false;
@@ -389,11 +252,9 @@ async function loadBank(target,id,preserve=false) {
     else{
       $('workStatus').textContent=readableError(error);
       $('retryWork').hidden=false;
-      if(!preserve){
-        $('workbench').hidden=true;data=null;cursor=null;question=null;dirty=false;note='';
-        for(const id of ['fields','questionPreview','historyList','differences','itemMeta','itemList','actionFields'])$(id).replaceChildren();
-        $('reason').value='';
-      }
+      $('workbench').hidden=true;data=null;cursor=null;question=null;
+      for(const id of ['questionPreview','historyList','differences','itemMeta','itemList','actionFields'])$(id).replaceChildren();
+      $('reason').value='';
     }
     return false;
   }
@@ -406,6 +267,7 @@ async function access(initial) {
   try {
     const auth=await window.MinssemAuth.getUser();
     if(ticket!==generation)return;
+    if(auth.error?.name==='AuthRetryableFetchError'||auth.error?.status>=500)throw Error('CONNECTION_UNAVAILABLE');
     if(!auth.data?.user)throw Error('AUTH_REQUIRED');
     if(authorized && auth.data.user.id!==authorized)clearAccess('');
     const checkTicket=generation;
@@ -419,8 +281,11 @@ async function access(initial) {
     }
     if(initial||!data){
       const target=catalog.find(b=>b.course===query.get('course')&&String(b.lesson)===query.get('lesson'))||catalog[0];
-      const loaded=await loadBank(target,query.get('id'));
-      if(loaded&&initial&&query.get('new')==='1')newDraft();
+      if(query.get('new')==='1'){
+        location.replace('admin-question-exchange.html?draft='+encodeURIComponent(keyOf(target)));
+        return;
+      }
+      await loadBank(target,query.get('id'));
     }
   }catch(error){
     if(ticket!==generation)return;
@@ -428,61 +293,8 @@ async function access(initial) {
     $('retryWork').hidden=denied(error);
   }finally{recheckPending=false;}
 }
-function schedule() {
-  clearTimeout(hold);
-  if(!conflict && dirty)hold=setTimeout(()=>void save(true),1300);
-}
-function plausible(q) {
-  const opts=q.options||q.optionsKo;
-  return !!(opts?.length>=2&&Number.isInteger(q.answerIndex)&&q.answerIndex>=0&&q.answerIndex<opts.length&&
-    q.explanationKo&&q.explanationEn&&(q.options||opts.length===q.optionsEn?.length)&&
-    (q.prompt||q.promptKo||q.passage||q.dialogue||q.audioText||q.audioDialogue));
-}
-async function save(auto) {
-  clearTimeout(hold);
-  if (busy || conflict || (!dirty && (auto || !checkpoint)) || !question) return;
-  const patch=readForm();
-  if(auto&&!plausible(patch)){
-    setSaveMessage(tr('필수값 입력 후 자동 저장합니다.','Auto-save waits for the required fields.'));
-    return;
-  }
-  const sequence=edited, ticket=generation, target=bank, id=cursor;
-  const proposed=withPatch(patch);
-  busy=true;$('saveQuestion').disabled=true;
-  setSaveMessage(tr('저장 중…','Saving…'));
-  try {
-    const result=await rpc(id?'save':'create',{id,question:patch,note,auto,removeRecording,audioSource},target);
-    if(ticket!==generation)return;
-    cursor=result.ids[0];data.revision=result.revision;
-    dirty=sequence!==edited;
-    checkpoint=auto&&Boolean(id);
-    if(!dirty){question=proposed;removeRecording=false;audioSource='';}
-    if(await loadBank(target,cursor,true)){
-      if(!dirty){
-        setSaveMessage(tr('저장됨 ','Saved ')+stamp(result.updatedAt));
-        const current=editorItem(cursor);
-        question=current.question;
-        note=current.note;
-        renderEditor();
-      }else{
-        setSaveMessage(tr('저장되지 않은 변경','Unsaved changes'));
-        schedule();
-      }
-    }
-  }catch(error){
-    if(ticket!==generation)return;
-    if(denied(error))clearAccess(tr('관리자 권한이 필요합니다.','Administrator access is required.'));
-    else {
-      conflict=/REVISION_CONFLICT|BASE_CHANGED/.test(error.message);
-      setSaveMessage(readableError(error));
-    }
-  }finally{
-    busy=false;$('saveQuestion').disabled=false;
-  }
-}
-
 function openAction(kind,ids) {
-  if(!guard())return;
+  if(busy)return;
   dialogAction={kind,ids};
   $('actionTitle').textContent=actionLabels()[kind];
   $('actionStatus').textContent='';
@@ -491,13 +303,6 @@ function openAction(kind,ids) {
     const label=el('label');label.className='qd-field';
     control.name=name;label.append(el('span',caption),control);output.append(label);
     return control;
-  }
-  if(kind==='clone'){
-    const dest=add('bank',tr('대상 급수·과','Destination bank'),el('select'));
-    selectEntries(dest,catalog.map(b=>[keyOf(b),displayBank(b)]),keyOf(bank));
-    const slot=add('slot',tr('대상 슬롯','Destination slot'),el('input'));
-    slot.type='number';slot.min=1;slot.required=true;slot.value=question.slot || 1;
-    output.append(el('p',tr('대상 과의 같은 문제 유형 슬롯을 선택하세요. 원본 충돌 규칙은 복사되지 않습니다.','Choose a destination slot with the same question type. Conflict rules are not copied.')));
   }
   if(kind==='review'){
     const status=add('status',tr('검수 상태','Review status'),el('select'));
@@ -533,8 +338,7 @@ async function applyAction() {
   const {kind,ids}=dialogAction;
   const values=new FormData($('actionForm'));
   const payload={id:ids[0],ids,reason:String(values.get('reason')||$('reason').value||'').trim()};
-  const target=kind==='clone'?catalog.find(b=>keyOf(b)===values.get('bank')):bank;
-  let revision=data.revision;
+  const target=bank, revision=data.revision;
   if(kind==='active')payload.active=!(editorItem(cursor)?.active ?? Boolean(original(cursor)));
   if(kind==='review'){
     payload.status=values.get('status');
@@ -544,25 +348,25 @@ async function applyAction() {
     }
     if(payload.status==='reviewed')payload.checksConfirmed=true;
   }
-  if(kind==='clone'){
-    payload.source={course:bank.course,lesson:bank.lesson,id:cursor};
-    payload.slot=Number(values.get('slot'));
-  }
   const ticket=generation;
   busy=true;$('confirmAction').disabled=true;
   try{
-    if(keyOf(target)!==keyOf(bank))revision=(await rpc('read',{},target,null)).revision;
-    if(ticket!==generation)return;
     const result=await rpc(kind,payload,target,revision);
     if(ticket!==generation)return;
     $('actionDialog').close();
-    if(kind==='restore'||kind==='clone')trash=false;
+    if(kind==='restore')trash=false;
     const targetId=['delete','purge'].includes(kind)?null:result.ids[0];
     await loadBank(target,targetId);
   }catch(error){
     if(ticket!==generation)return;
     if(denied(error))clearAccess(tr('관리자 권한이 필요합니다.','Administrator access is required.'));
-    else $('actionStatus').textContent=readableError(error);
+    else{
+      $('actionStatus').textContent=readableError(error);
+      if(/REVISION_CONFLICT|BASE_CHANGED/.test(error.message)){
+        $('workStatus').textContent=readableError(error);
+        $('retryWork').hidden=false;
+      }
+    }
   }finally{
     busy=false;$('confirmAction').disabled=false;
   }
@@ -603,57 +407,30 @@ async function history() {
 
 $('bankSelect').onchange=event=>{
   const target=catalog.find(b=>keyOf(b)===event.currentTarget.value);
-  if(!guard()){renderBanks();return;}
+  if(busy){renderBanks();return;}
   trash=false;void loadBank(target,null);
 };
-$('newQuestion').onclick=newDraft;
-$('showTrash').onclick=()=>{if(guard()){trash=!trash;selected.clear();openItem(null);}};
-$('showDrafts').onclick=()=>{if(guard()){draftsOnly=!draftsOnly;selected.clear();openItem(null);}};
+$('showTrash').onclick=()=>{if(!busy){trash=!trash;selected.clear();openItem(null);}};
+$('showDrafts').onclick=()=>{if(!busy){draftsOnly=!draftsOnly;selected.clear();openItem(null);}};
 $('findItem').oninput=renderList;
 $('selectAll').onchange=event=>{
   for(const item of shown)if(event.currentTarget.checked)selected.add(item.id);else selected.delete(item.id);
   renderList();
 };
 $('bulkAction').onclick=()=>openAction(trash?'restore':'delete',shown.filter(item=>selected.has(item.id)).map(item=>item.id));
-$('questionForm').oninput=event=>{
-  if(!question)return;
-  const patch=readForm();
-  if(event.target.name==='audioSource' && audioSource){
-    const recorded=original(audioSource);
-    patch.audioText=recorded?.audioText || null;
-    patch.audioDialogue=recorded?.audioDialogue || null;
-    question=withPatch(patch);
-    renderFields();
-  }
-  if(event.target.name==='type'){
-    patch.slot=slotTypes(patch.type)[0];
-    question=withPatch(patch);
-    renderFields();
-  }
-  dirty=true;edited++;
-  const current=withPatch(patch);
-  renderPreview(current);drawDiff(current);
-  setSaveMessage(tr('저장되지 않은 변경','Unsaved changes'));
-  schedule();
-};
-$('questionForm').onsubmit=event=>{event.preventDefault();void save(false);};
-$('reloadQuestion').onclick=()=>{if(guard())void loadBank(bank,cursor);};
-$('retryWork').onclick=()=>{if(!guard())return;if(authorized&&bank)void loadBank(bank,cursor);else void access(true);};
-for(const [id,kind] of [['reviewQuestion','review'],['toggleActive','active'],['cloneQuestion','clone'],
+$('retryWork').onclick=()=>{if(busy)return;if(authorized&&bank)void loadBank(bank,cursor);else void access(true);};
+for(const [id,kind] of [['reviewQuestion','review'],['toggleActive','active'],
  ['deleteQuestion','delete'],['restoreQuestion','restore'],['purgeQuestion','purge']])$(id).onclick=()=>openAction(kind,[cursor]);
 $('actionForm').onsubmit=event=>{event.preventDefault();void applyAction();};
 $('cancelAction').onclick=()=>{if(!busy)$('actionDialog').close();};
 $('actionDialog').addEventListener('cancel',event=>{if(busy)event.preventDefault();});
 $('historyPanel').ontoggle=()=>void history();
 $('language').onchange=()=>{
-  const patch=dirty&&question?readForm():null;
-  if(patch)question=withPatch(patch);
   lang=$('language').value;
   localStorage.setItem('minssem-language',lang);
   labels();
   if(data){renderBanks();renderList();renderEditor();void history();}
 };
-window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=true;}});
 window.addEventListener('pagehide',()=>clearAccess(''));
 window.addEventListener('pageshow',event=>{if(event.persisted)void access(true);});
 client.auth.onAuthStateChange((event,session)=>{
