@@ -221,7 +221,6 @@ main.container:has(> .phase3-study:not([hidden])) {
   stroke-width: var(--vl-icon-quiet-stroke);
 }
 
-.phase3-study #flashCard.study-swipe-enabled { touch-action: pan-y pinch-zoom; }
 
 /* Keep the same reading rhythm for the word and reveal surfaces. */
 .phase3-study :is(.hanzi, .flash-hanzi) { line-break: strict; }

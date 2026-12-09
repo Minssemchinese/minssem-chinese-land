@@ -75,61 +75,8 @@
     sync();
   }
 
-  function enableFlashSwipe(move) {
-    if (new URLSearchParams(location.search).get('motionSwipe') !== '1') return;
-    const card = element('flashCard');
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let gesture;
-    let suppressClick = false;
-    card.classList.add('study-swipe-enabled');
-
-    card.addEventListener('pointerdown', event => {
-      suppressClick = false;
-      if (!event.isPrimary || event.pointerType !== 'touch' ||
-          event.clientX < 24 || event.clientX > innerWidth - 24) return;
-      gesture = {id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false};
-    });
-    card.addEventListener('pointermove', event => {
-      if (gesture?.id !== event.pointerId) return;
-      const dx = event.clientX - gesture.x;
-      const dy = event.clientY - gesture.y;
-      if (!gesture.horizontal && Math.max(Math.abs(dx), Math.abs(dy)) >= 10) {
-        if (Math.abs(dx) < Math.abs(dy) * 1.3) { gesture = null; return; }
-        gesture.horizontal = true;
-        window.MinssemMotion.cancel(card);
-        card.setPointerCapture(event.pointerId);
-      }
-      if (gesture.horizontal && !reduced.matches) {
-        card.style.transform = 'translateX(' + Math.max(-72, Math.min(72, dx)) + 'px)';
-      }
-    });
-    function end(event) {
-      if (gesture?.id !== event.pointerId) return;
-      const dx = event.clientX - gesture.x;
-      const offset = Math.max(-72, Math.min(72, dx));
-      const dragged = gesture.horizontal;
-      gesture = null;
-      card.style.removeProperty('transform');
-      if (!dragged || event.type !== 'pointerup') return;
-      suppressClick = true;
-      const threshold = Math.max(44, card.clientWidth * .18);
-      if (Math.abs(dx) < threshold || !move(dx < 0 ? 1 : -1)) {
-        window.MinssemMotion.step(card, offset / 8);
-      }
-    }
-    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-      card.addEventListener(type, end);
-    }
-    card.addEventListener('click', event => {
-      if (!suppressClick || !event.detail) return;
-      suppressClick = false;
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }, true);
-  }
-
   const flashSoundNote = element('flashSoundNote');
   showAudioState(element('soundBtn'), element('soundNote'));
   showAudioState(element('flashSoundBtn'), flashSoundNote);
-  window.MinssemStudyUI = {render, showFace, enableFlashSwipe};
+  window.MinssemStudyUI = {render, showFace};
 })();

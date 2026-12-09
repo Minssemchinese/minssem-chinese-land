@@ -866,8 +866,8 @@ h1 {
 <link rel="stylesheet" href="design-system.css?v=studio-polish-1-phase6"><link rel="stylesheet" href="phase2.css?v=1">
 <script src="phase2-art.js?v=units-final-1"></script>
 <script src="phase2-design.js?v=motion-evolution-1"></script>
-<link rel="stylesheet" href="phase3-study.css?v=learning-ux-1">
-<script defer src="phase3-study.js?v=learning-ux-1"></script>
+<link rel="stylesheet" href="phase3-study.css?v=learning-ux-2">
+<script defer src="phase3-study.js?v=learning-ux-2"></script>
 <link rel="stylesheet" href="phase4-assessment.css?v=learning-ux-1">
 <script src="phase4-assessment-ui.js?v=final-symbols-1"></script>
 <script src="phase6-motion.js?v=motion-evolution-1"></script><link rel="stylesheet" href="phase6-navigation.css?v=motion-evolution-1"></head>
@@ -1932,9 +1932,6 @@ function moveFlash(direction, animate) {
 el("flashPrevBtn").addEventListener("click", event => moveFlash(-1, Boolean(event.detail)));
 el("flashNextBtn").addEventListener("click", event => {
   if (!moveFlash(1, Boolean(event.detail))) finishFlash();
-});
-document.addEventListener("DOMContentLoaded", () => {
-  window.MinssemStudyUI.enableFlashSwipe(direction => moveFlash(direction, true));
 });
 
 el("flashSoundBtn").addEventListener(
