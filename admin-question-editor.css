@@ -7,7 +7,7 @@
 .qd-primary{background:#285140;color:white;border-color:#285140}
 .qd-browser,.qd-editor{border:1px solid #dbe6df;border-radius:12px;padding:16px;background:white;min-width:0;overflow-wrap:anywhere}
 .qd-layout h2{margin:0 0 8px;font-size:1.2rem}
-.qd-muted,#saveStatus{color:#52675e;font-size:.84rem;line-height:1.6}
+.qd-muted{color:#52675e;font-size:.84rem;line-height:1.6}
 .qd-bulk{justify-content:space-between}
 .qd-bulk label,.qd-item label{display:flex;gap:6px;min-height:44px;align-items:center}
 .qd-item input,.qd-bulk input{width:18px;height:18px;accent-color:#285140}
@@ -15,9 +15,6 @@
 .qd-item{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px;padding:4px 2px;border-top:1px solid #e3ebe4}
 .qd-item button{background:none;border:0;display:grid;gap:4px;min-height:44px;text-align:start;color:#285140;cursor:pointer;font:inherit;padding:6px}
 .qd-item button[aria-current=true]{background:#dfEae1;border-radius:6px}
-.qd-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
-.qd-wide{grid-column:1/-1}
-.qd-save{align-items:center}
 .qd-editor .bank-question{margin:0;padding:12px}
 .qd-editor .bank-options [lang=zh-CN]{font-size:1.1rem}
 .qd-editor details{margin-top:14px;border-top:1px solid #e3ebe4;padding:10px 0}
@@ -28,4 +25,4 @@
 #actionDialog::backdrop{background:#142b225c}
 #actionFields{display:grid;gap:8px}
 @media(max-width:760px){.qd-layout{grid-template-columns:1fr}#itemList{max-height:32vh}}
-@media(max-width:480px){.qd-fields{grid-template-columns:1fr}.qd-browser,.qd-editor{padding:12px}}
+@media(max-width:480px){.qd-browser,.qd-editor{padding:12px}}

@@ -57,7 +57,7 @@ function setValues(control,values){
 }
 function action(text,fn){const button=el('button',text);button.type='button';button.onclick=fn;return button;}
 function linkQuestion(id){
- const link=el('a',tr('문항 편집','Edit question'));
+ const link=el('a',tr('문항 상태·이력','Question status and history'));
  link.href='admin-question-editor.html?'+new URLSearchParams({course:bank.course,lesson:bank.lesson,id});
  return link;
 }
