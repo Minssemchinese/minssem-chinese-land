@@ -354,7 +354,7 @@ if (!["admin", "student"].includes(profile.role)) {
 
       showMessage(t("success"), "success");
 
-      window.location.replace("index.html");
+      window.location.replace(new URLSearchParams(location.search).get("next")==="ib" ? "ib.html" : "index.html");
 
     } catch (error) {
       console.error("Login error:", error);

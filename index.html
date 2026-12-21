@@ -336,16 +336,10 @@
         <a href="hsk79.html" id="hsk79Link" class="course-link">코스 안내 보기</a>
       </article>
 
-      <article class="course disabled">
-        <h3>IB Chinese</h3>
-
-        <p id="ibDescription">
-          IB Chinese B 어휘 학습 코스
-        </p>
-
-        <p class="comingSoon">
-          추후 오픈
-        </p>
+      <article class="course">
+        <h3>IB Chinese B SL</h3>
+        <p id="ibDescription">주제별 단어 학습과 플래시카드</p>
+        <a href="ib.html" id="ibLink" class="course-link">IB 학습하기 →</a>
       </article>
 
       <article class="course disabled">
@@ -405,7 +399,8 @@
       hsk79Description: "35개 주제로 배우는 고급 어휘와 성어·표현",
       hsk79Link: "코스 안내 보기",
       startLink: "학습 시작하기 →",
-      ibDescription: "IB Chinese B 어휘 학습 코스",
+      ibDescription: "주제별 단어 학습과 플래시카드",
+      ibLink: "IB 학습하기 →",
       apDescription: "AP Chinese 어휘 학습 코스",
       comingSoon: "추후 오픈",
       footer: "© 2026 민쌤중국어 어휘랜드",
@@ -430,7 +425,8 @@
       hsk79Link: "Explore the Course",
       startLink: "Start Learning →",
       ibDescription:
-        "Vocabulary learning course for IB Chinese B",
+        "Study vocabulary by theme with flashcards",
+      ibLink: "Start IB learning →",
       apDescription:
         "Vocabulary learning course for AP Chinese",
       comingSoon: "Coming Soon",
@@ -497,6 +493,7 @@
       "hsk79Description",
       "hsk79Link",
       "ibDescription",
+      "ibLink",
       "apDescription",
       "footer"
     ].forEach(id => {
@@ -644,10 +641,14 @@
     if (entry.state === 'pending' || entry.state === 'guest') {
       button.href = 'login.html';
       button.textContent = nav.tr('로그인하고 시작','Log in to start');
+    } else if (entry.state === 'ib') {
+      button.href = 'ib.html';
+      button.textContent = nav.tr('IB 학습하기','Start IB learning');
+      status.textContent = 'IB Chinese B SL';
     } else if (entry.state === 'empty') {
       button.textContent = nav.tr('배정 상태 확인','Check assignment');
-      status.textContent = nav.tr('아직 배정된 급수가 없어요. 선생님에게 학습 급수 지정을 요청해 주세요.',
-        'Your level has not been assigned. Ask your teacher to assign it.');
+      status.textContent = nav.tr('아직 배정된 과정이 없어요. 선생님에게 HSK 급수나 IB 주제 배정을 요청해 주세요.',
+        'Ask your teacher to assign an HSK level or IB theme.');
     } else if (entry.state === 'error') {
       retry.textContent = nav.tr('다시 확인','Try again');
       status.textContent = nav.tr('학습 정보를 불러오지 못했어요. 연결을 확인하고 다시 시도해 주세요.',
@@ -682,7 +683,12 @@
           const allowed = await nav.assignments(userId);
           const selected = allowed.length > 1 ? await nav.latestCourse(userId, allowed) : allowed[0];
           if (revision !== authRevision) return;
-          if (!allowed.length) entry = {state:'empty'};
+          if (!allowed.length) {
+            const ib = await supabaseClient.from('ib_sl_access').select('course').eq('user_id',userId).limit(1);
+            if (revision !== authRevision) return;
+            if (ib.error) throw ib.error;
+            entry = {state:ib.data?.length ? 'ib' : 'empty'};
+          }
           else if (selected) {
             const stats = await nav.progress(userId, selected);
             if (revision !== authRevision) return;
